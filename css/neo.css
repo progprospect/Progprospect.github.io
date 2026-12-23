@@ -122,19 +122,6 @@ input:focus,select:focus,textarea:focus{outline:0;box-shadow:5px 5px 0 var(--acc
   margin-top: 5px;
 }
 
-/* Free consultation checkbox */
-.tick {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.tick input {
-  width: auto;
-  accent-color: #6366f1;
-}
-
 /* Submission status */
 .st {
   font-size: 14px;
