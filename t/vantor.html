@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vantor</title>
+<meta name="claude:search" content="A sample website design for Vantor, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Sora;font-weight:300;color:#e8ebee;background:#060708}
+#st{height:100svh;position:relative;overflow:hidden;cursor:none;touch-action:pan-y}#st canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:30px 40px;font-size:17px}header a{text-decoration:none}
+#st h1{position:absolute;left:40px;bottom:92px;font-weight:200;font-size:clamp(40px,6vw,96px);line-height:.98;letter-spacing:-.055em}#st p{position:absolute;right:40px;bottom:100px;max-width:26ch;text-align:right}
+#nb{background:#c3c8cc;color:#0b0d0f;padding:15vh 40px}#nb ul{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}#nb b{display:block;font-weight:200;font-size:clamp(48px,7.4vw,120px);letter-spacing:-.07em;line-height:1}
+#cl{padding:15vh 40px;transition:background .6s;background:var(--p)}#cl h2{font-weight:200;font-size:clamp(36px,5.4vw,84px);letter-spacing:-.05em;line-height:1;margin-bottom:34px}#cs{display:flex;gap:10px;flex-wrap:wrap}#cs button{height:54px;padding:0 24px;border:1px solid #fff;background:none;color:#fff}#cs [aria-pressed=true]{background:#fff;color:#000}
+#dr{padding:14vh 40px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}#dr h2{font-weight:200;font-size:clamp(32px,4.4vw,66px);letter-spacing:-.05em;line-height:1.02;max-width:16ch}#dr a{border:1px solid;padding:20px 30px;text-decoration:none}footer{padding:20px 40px}
+@media(max-width:760px){#nb ul{grid-template-columns:1fr 1fr}#st p{left:20px;right:auto;text-align:left;bottom:auto;top:84px}#st h1{left:20px}header,#nb,#cl,#dr{padding-inline:20px}}
+</style>
+</head>
+<body>
+<section id="st" aria-label="Move the light across the car"><canvas id="cv"></canvas><header><a href="#">Vantor</a><a href="#dr">Arrange a drive</a></header><h1>See it when<br>you are ready</h1><p>Move the light. The rest of the car can wait.</p></section>
+<section id="nb"><ul><li><b>612</b>horsepower</li><li><b>3.1</b>seconds to 100 km/h</li><li><b>780</b>kilometres of range</li><li><b>4</b>real seats</li></ul></section>
+<section id="cl"><h2 id="cn"></h2><div id="cs"></div></section>
+<section id="dr"><h2>It comes to you, with a full charge and no salesman</h2><a href="mailto:drive@vantor.example">drive@vantor.example</a></section><footer>Vantor is an invented marque. Figures are samples.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const C=[['Harbour grey',[118,128,138],'#39424a'],['Oxide red',[190,34,24],'#7a140d'],['Deep green',[20,104,76],'#0c4a36'],['Bone',[226,216,196],'#6d6452']];let k=1;
+const cv=$('#cv'),x=cv.getContext('2d');let W,H,L=[.3,.35],T=[.42,.3];
+const body='M40 236C46 206 70 190 120 180C200 164 262 158 318 152C392 104 470 74 566 72C664 70 736 98 800 142C868 148 932 158 958 178C976 194 978 222 966 240L912 246A74 74 0 0 0 766 246L300 250A74 74 0 0 0 154 250L60 250Q40 248 40 236Z',gls='M350 150C412 112 476 90 552 88L556 148ZM574 88C650 88 712 108 760 142L578 148Z';
+const bp=new Path2D(body),gp=new Path2D(gls),ln=new Path2D('M66 208C240 176 520 172 950 190M566 90L560 238M346 156C340 200 352 226 366 246M560 176h34M770 160C840 158 900 164 950 178'),sh=new Path2D('M90 190C300 160 600 158 940 176');
+const wh=(cx)=>{x.save();x.translate(cx,252);x.fillStyle='#050505';x.beginPath();x.arc(0,0,66,0,7);x.fill();x.strokeStyle='#8d949a';x.lineWidth=3;x.beginPath();x.arc(0,0,48,0,7);x.stroke();for(let i=0;i<10;i++){x.rotate(Math.PI/5);x.fillStyle='#9aa1a7';x.beginPath();x.moveTo(-3,-8);x.lineTo(-7,-46);x.lineTo(2,-46);x.lineTo(4,-8);x.fill()}x.fillStyle='#d9dde0';x.beginPath();x.arc(0,0,8,0,7);x.fill();x.restore()};
+const draw=()=>{const s=Math.min(W/1060,H/520)*(W<760?1.5:1),ox=(W-1000*s)/2-(W<760?W*.12:0),oy=H*.43-160*s,lx=(L[0]*W-ox)/s,ly=(L[1]*H-oy)/s;x.setTransform(1,0,0,1,0,0);x.fillStyle='#060708';x.fillRect(0,0,W,H);
+const fg=x.createRadialGradient(L[0]*W,oy+320*s,0,L[0]*W,oy+320*s,W*.5);fg.addColorStop(0,'rgba(150,160,170,.34)');fg.addColorStop(1,'rgba(150,160,170,0)');x.save();x.beginPath();x.rect(0,oy+300*s,W,H);x.clip();x.fillStyle=fg;x.fillRect(0,0,W,H);x.restore();
+const car=(ref)=>{x.save();x.translate(ox,oy);x.scale(s,s);if(ref){x.translate(0,638);x.scale(1,-1);x.globalAlpha=.16}const c=C[k][1],R=430;
+x.fillStyle='#090a0b';x.fill(bp);let g=x.createRadialGradient(lx,ly,0,lx,ly,R);const q=(m,a)=>`rgba(${c.map(v=>Math.min(255,v*m|0))},${a})`;g.addColorStop(0,q(1.6,1));g.addColorStop(.3,q(1,.95));g.addColorStop(.65,q(.45,.7));g.addColorStop(1,q(.1,0));x.fillStyle=g;x.fill(bp);
+x.save();x.clip(bp);g=x.createLinearGradient(0,150,0,250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.42,'rgba(0,0,0,.05)');g.addColorStop(.6,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,.92)');x.fillStyle=g;x.fillRect(0,150,1000,120);g=x.createRadialGradient(lx,ly,0,lx,ly,330);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.filter='blur(3px)';x.lineWidth=7;x.stroke(sh);x.filter='none';x.restore();
+x.fillStyle='#050607';x.fill(gp);g=x.createLinearGradient(lx-120,0,lx+120,120);g.addColorStop(0,'rgba(200,215,230,0)');g.addColorStop(.5,'rgba(200,215,230,.55)');g.addColorStop(.52,'rgba(200,215,230,.1)');g.addColorStop(1,'rgba(200,215,230,0)');x.fillStyle=g;x.fill(gp);
+g=x.createRadialGradient(lx,ly,0,lx,ly,480);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,.07)');x.strokeStyle=g;x.lineWidth=2.4;x.stroke(bp);x.strokeStyle='rgba(0,0,0,.75)';x.lineWidth=2;x.stroke(ln);wh(227);wh(839);
+x.fillStyle='#fff';x.shadowColor='#cfe6ff';x.shadowBlur=30;x.fillRect(66,196,56,4);x.fillStyle='#ff2a1a';x.shadowColor='#ff2a1a';x.fillRect(934,186,36,4);x.restore()};car(1);car(0);
+x.globalCompositeOperation='lighter';const g=x.createRadialGradient(L[0]*W,L[1]*H,0,L[0]*W,L[1]*H,90);g.addColorStop(0,'rgba(255,250,240,.9)');g.addColorStop(.08,'rgba(255,250,240,.35)');g.addColorStop(1,'rgba(255,250,240,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'};
+let run=false;const lp=()=>{const dx=T[0]-L[0],dy=T[1]-L[1];L[0]+=dx*.14;L[1]+=dy*.14;draw();if(Math.abs(dx)+Math.abs(dy)>.001)requestAnimationFrame(lp);else run=false},go=()=>{if(!run){run=true;lp()}};
+const fit=()=>{const d=Math.min(devicePixelRatio,1.5);W=cv.width=cv.clientWidth*d;H=cv.height=cv.clientHeight*d;go()};addEventListener('resize',fit);$('#st').onpointermove=e=>{T=[e.clientX/innerWidth,(e.clientY-$('#st').getBoundingClientRect().top)/innerHeight];go()};
+$('#cs').innerHTML=C.map(c=>`<button>${c[0]}</button>`).join('');const pk=i=>{k=i;$('#cn').textContent=C[i][0]+' suits you';$('#cl').style.setProperty('--p',C[i][2]);$$('#cs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));W&&go()};$$('#cs button').forEach((b,i)=>b.onclick=()=>pk(i));pk(1);fit();
+}
+</script>
+</body>
+</html>

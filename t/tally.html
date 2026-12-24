@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally and Rowe Accountants</title>
+<meta name="claude:search" content="A sample website design for Tally and Rowe Accountants, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Libre Franklin";color:#0f2350;background:#fff}
+#yr{height:420vh;background:#ffcf3f}.st{position:sticky;top:0;height:100svh;overflow:hidden}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px 32px;font-weight:700}header a{text-decoration:none}
+#wh{position:absolute;right:-22vh;top:50%;height:104vh;width:104vh;max-width:none;transform:translateY(-50%)}
+.tx{position:absolute;left:32px;top:50%;transform:translateY(-52%);width:min(520px,42vw)}h1{font-weight:800;font-size:clamp(36px,4.4vw,64px);line-height:1;letter-spacing:-.045em}
+#mo{font-weight:800;font-size:clamp(28px,3vw,42px);letter-spacing:-.03em;margin-top:5vh;line-height:1.05}#md{font-size:20px;margin-top:10px;min-height:5em}
+#f{padding:14vh 0}h2{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.045em;line-height:1.02;font-weight:800;max-width:18ch}
+#calc{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:7vh}#calc label{display:block;font-weight:600;font-size:19px;margin-bottom:26px}#calc input[type=range]{width:100%;display:block;margin-top:10px}
+#fee{background:#0f2350;color:#fff;padding:34px}#fee b{display:block;font-size:clamp(60px,8vw,110px);letter-spacing:-.06em;line-height:1;color:#ffcf3f}
+.ck{display:flex!important;gap:12px;align-items:center;margin:0!important;min-height:44px}.ck input{width:22px;height:22px;accent-color:#0f2350}
+footer{padding-top:30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+@media(max-width:800px){#wh{right:50%;top:auto;bottom:-46vh;transform:translateX(50%);height:92vh;width:92vh}.tx{top:90px;left:20px;right:20px;width:auto;transform:none}header{padding:18px 20px}#calc{grid-template-columns:1fr}#mo{margin-top:22px}#md{min-height:0}}
+</style>
+</head>
+<body>
+<section id="yr"><div class="st"><header><a href="#">Tally and Rowe</a><a href="#f">What we charge</a></header><div class="tx"><h1>Your tax year, turned for you</h1><p id="mo"></p><p id="md"></p></div><svg id="wh" viewBox="-500 -500 1000 1000" role="img" aria-label="A wheel of the twelve months of the business tax year"></svg></div></section>
+<section id="f" class="in"><h2>One monthly fee, worked out in front of you</h2><div id="calc"><div><label for="inv">Invoices a month: <b id="iv"></b><input id="inv" type="range" min="5" max="200" step="5" value="40"></label><label for="stf">People on payroll: <b id="sv"></b><input id="stf" type="range" min="0" max="50" value="6"></label><label class="ck"><input type="checkbox" id="vt" checked> File our sales tax</label><label class="ck"><input type="checkbox" id="cf"> Monthly cash forecast</label></div><div id="fee" aria-live="polite"><p>You would pay</p><b id="tt"></b><p>a month, with the year-end accounts included.</p></div></div></section>
+<footer class="in"><p>Tally and Rowe, 6 Exchange Yard</p><a href="mailto:books@tallyrowe.example">books@tallyrowe.example</a><p>Dates and fees are samples.</p></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const M=[['January','Personal returns are due','We file yours in November, so January is just January.'],['February','Year-end stock count','We send a sheet that takes an hour, not a weekend.'],['March','Last month to spend well','A 30-minute call about equipment, pensions and timing.'],['April','New year opens','Payroll codes change. Your team notices nothing.'],['May','Staff forms go out','Every payslip summary lands in their inbox.'],['June','Quarter one closes','You get one page: what came in, what went out, what to watch.'],['July','Benefits report','We ask three questions and file it.'],['August','Quiet month','We tidy the ledger while you are away.'],['September','Quarter two closes','Sales tax is filed and paid from the pot we helped you set aside.'],['October','Company tax is due','You have known the figure since June.'],['November','Personal returns, early','Finished before the shops put lights up.'],['December','Quarter three closes','Bonus timing, sorted before the party.']];
+const pt=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r],big=[0,3,5,8,9,11];
+$('#wh').innerHTML='<g id="sp">'+M.map((m,i)=>{const a=i*Math.PI/6+Math.PI-Math.PI/12,b=a+Math.PI/6,[x1,y1]=pt(a,490),[x2,y2]=pt(b,490),[x3,y3]=pt(b,220),[x4,y4]=pt(a,220),c=(a+b)/2,[tx,ty]=pt(c,470);let tk='';for(let k=0;k<30;k++){const q=a+k/30*Math.PI/6,[p1,p2]=pt(q,240),[p3,p4]=pt(q,k%5?256:270);tk+=`M${p1} ${p2}L${p3} ${p4}`}
+return `<g class="sg"><path d="M${x1} ${y1}A490 490 0 0 1 ${x2} ${y2}L${x3} ${y3}A220 220 0 0 0 ${x4} ${y4}Z" fill="${i%2?'#fff':'#fff0bd'}" stroke="#0f2350" stroke-width="4"/><path d="${tk}" stroke="#0f2350" stroke-width="2"/><g transform="translate(${tx} ${ty}) rotate(${c*180/Math.PI-180})"><text y="10" font-family="Libre Franklin" font-weight="800" font-size="32" fill="#0f2350">${m[0]}</text>${big.includes(i)?'<circle cx="186" cy="0" r="13" fill="#e8452c"/>':''}</g></g>`}).join('')+'</g><circle r="200" fill="#0f2350"/><path d="M-214 -22L-250 0L-214 22Z" fill="#0f2350"/><text id="hb" text-anchor="middle" y="38" font-family="Libre Franklin" font-weight="800" font-size="110" letter-spacing="-6" fill="#ffcf3f">Jan</text>';
+let o=-1;const sg=$$('.sg');pin($('#yr'),p=>{const f=p*11,i=Math.round(f),s=i+Math.sign(f-i)*Math.pow(Math.abs(f-i)*2,3)/2;$('#sp').setAttribute('transform',`rotate(${-s*30})`);if(i!==o){o=i;$('#mo').textContent=M[i][1];$('#md').textContent=M[i][2];$('#hb').textContent=M[i][0].slice(0,3);sg.forEach((g,k)=>$('path',g).setAttribute('fill',k===i?'#ffcf3f':k%2?'#fff':'#fff0bd'))}});
+const c=()=>{const i=+$('#inv').value,s=+$('#stf').value;$('#iv').textContent=i;$('#sv').textContent=s;$('#tt').textContent=money(60+i*1.5+s*8+($('#vt').checked?45:0)+($('#cf').checked?90:0))};$('#calc').oninput=c;c();
+}
+</script>
+</body>
+</html>

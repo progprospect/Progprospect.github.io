@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northgate Freight</title>
+<meta name="claude:search" content="A sample website design for Northgate Freight, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Public Sans";color:#0c1c33;background:#fff}
+#t{background:#0d3a6b;color:#fff}#t .in{min-height:min(calc(100svh - 118px),820px);display:flex;flex-direction:column}header{display:flex;justify-content:space-between;padding:22px 0;font-weight:700;font-size:19px}header a{text-decoration:none}
+h1{font-weight:750;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.04em;max-width:16ch;margin-top:2vh}
+#f{display:flex;gap:0;margin:26px 0 8px;max-width:640px}#f input{flex:1;height:64px;border:0;background:#fff;color:#0c1c33;padding:0 20px;font-size:20px;font-weight:600}#f button{height:64px;border:0;background:#ff7a1c;color:#0c1c33;font-weight:750;padding:0 28px}
+.eg button{border:0;background:none;color:#fff;text-decoration:underline;padding:8px 14px 8px 0}
+#mp{width:100%;flex:1;min-height:280px;overflow:visible}
+#rs{background:#ff7a1c;padding:26px 0}#rs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}#rs b{display:block;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;line-height:1.1}
+#sv{padding:13vh 0;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:end}h2{font-weight:750;font-size:clamp(30px,3.8vw,54px);line-height:1.02;letter-spacing:-.04em;margin-bottom:34px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 10px 14px 0;border-bottom:1px solid #0c1c3333}td:last-child{text-align:right;font-weight:700}
+#bx{width:100%}footer{background:#0c1c33;color:#fff;padding:34px max(20px,calc(50vw - 620px));display:flex;gap:40px;flex-wrap:wrap}
+@media(max-width:800px){#rs .in{grid-template-columns:1fr 1fr}#sv{grid-template-columns:1fr}#mp{min-height:210px}}
+</style>
+</head>
+<body>
+<section id="t"><div class="in"><header><a href="#">Northgate Freight</a><a href="#sv">Schedules</a></header><h1>Where is it now?</h1><form id="f"><input id="q" aria-label="Container number" value="NGFU 204418" autocomplete="off"><button>Track</button></form><div class="eg">Try <button>NGFU 204418</button><button>NGFU 771902</button><button>NGFU 350066</button></div><svg id="mp" viewBox="0 0 1240 420" role="img" aria-label="Route of the container"></svg></div></section>
+<section id="rs" aria-live="polite"><div class="in"></div></section>
+<section id="sv" class="in"><div><h2>Sailings that leave when they say</h2><table><tr><th>Route</th><th>Leaves</th><th style="text-align:right">Days</th></tr><tr><td>Port Avel to Kestrel Bay</td><td>Mon, Thu</td><td>19</td></tr><tr><td>Kestrel Bay to Marrow Quay</td><td>Tue</td><td>8</td></tr><tr><td>Port Avel to Marrow Quay</td><td>Fri</td><td>26</td></tr><tr><td>Tessaly to Port Avel</td><td>Wed, Sat</td><td>11</td></tr></table></div><svg id="bx" viewBox="0 0 560 400" aria-hidden="true"></svg></section>
+<footer><span>Bookings: 555 0110, all hours</span><span>Sample company, ports and data</span></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const land=['M-20 60C80 20 190 40 250 90S330 190 270 230S190 260 200 320S120 430 -20 440Z','M470 -20C520 60 640 50 700 90S760 160 700 180S560 170 520 120S420 40 440 -20Z','M560 300C640 260 740 290 770 340S740 440 660 440H540Z','M930 -20C900 70 980 120 960 190S1040 300 1010 440H1260V-20Z'],
+D={'NGFU 204418':['M262 215C420 330 600 210 760 235S900 300 1000 285',.62,'Port Avel','Marrow Quay','At sea','6 January','21 tonnes, 40 ft','Arrives a day early'],'NGFU 771902':['M262 215C360 150 420 190 540 158',1,'Port Avel','Tessaly','Unloaded','Today, 09:40','14 tonnes, 20 ft','Ready to collect at gate 4'],'NGFU 350066':['M965 170C860 250 780 230 700 292',.22,'Kestrel Bay','Halden Roads','At sea','30 December','26 tonnes, 40 ft, chilled','Two days late: fog at the bar']};
+const go=k=>{k=k.toUpperCase().trim();const d=D[k];if(!d){$('#rs .in').innerHTML='<p style="grid-column:1/-1;font-weight:650">We do not know that number. Check it against the bill of lading, or try one of the three samples.</p>';return}$('#q').value=k;$('#mp').setAttribute('viewBox',innerWidth<700?'190 90 880 300':'0 0 1240 420');
+$('#mp').innerHTML=`<defs><pattern id="dt" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.7" fill="#5f97d1"/></pattern></defs>${land.map(l=>`<path d="${l}" fill="url(#dt)"/>`).join('')}<path d="${d[0]}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path id="ro" d="${d[0]}" fill="none" stroke="#ff7a1c" stroke-width="6" stroke-linecap="round"/><g id="sh"><path d="M-34 -4H30L38 4L28 14H-28Z" fill="#fff"/><path d="M-22 -20h14v14h-14zM-6 -20h14v14h-14zM10 -14h14v8h-14z" fill="#ff7a1c"/><path d="M-32 -24h7v18h-7z" fill="#fff"/></g>`;
+const p=$('#ro'),n=p.getTotalLength(),a=p.getPointAtLength(0),b=p.getPointAtLength(n);p.style.strokeDasharray=n;$('#mp').insertAdjacentHTML('beforeend',[[a,d[2]],[b,d[3]]].map(([q,t])=>`<circle cx="${q.x}" cy="${q.y}" r="10" fill="#0d3a6b" stroke="#fff" stroke-width="4"/><text x="${q.x}" y="${q.y-26}" text-anchor="middle" font-family="Public Sans" font-weight="700" font-size="21" fill="#fff" stroke="#0d3a6b" stroke-width="7" paint-order="stroke">${t}</text>`).join(''));
+const t0=performance.now(),st=t=>{const e=calm?1:clamp((t-t0)/1400),v=d[1]*(1-Math.pow(1-e,3)),q=p.getPointAtLength(n*v);p.style.strokeDashoffset=n*(1-v);$('#sh').setAttribute('transform',`translate(${q.x} ${q.y-6})${b.x<a.x?' scale(-1 1)':''}`);if(e<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+$('#rs .in').innerHTML=[['Status',d[4]],['Expected',d[5]],['Load',d[6]],['Note',d[7]]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')};
+$('#f').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();go($('#q').value)});$$('.eg button').forEach(b=>b.onclick=()=>go(b.textContent));go('NGFU 204418');
+const cl=['#ff7a1c','#0d3a6b','#5f97d1','#c9d6e4','#c23b22'];$('#bx').innerHTML=[[0,3],[1,3],[2,3],[0,2],[1,2],[2,2],[1,1],[0,1],[1,0]].map(([c,r],i)=>`<g transform="translate(${c*184+(r%2?0:4)} ${r*98+4})"><rect width="178" height="92" fill="${cl[i*3%5]}"/>${Array.from({length:14},(_,k)=>`<rect x="${8+k*12}" y="8" width="5" height="76" fill="#000" opacity=".14"/>`).join('')}</g>`).join('');
+}
+</script>
+</body>
+</html>

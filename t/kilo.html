@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kilo Gym</title>
+<meta name="claude:search" content="A sample website design for Kilo Gym, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Big Shoulders";font-weight:700;background:#f3260f;color:#000;font-size:20px;line-height:1.3}
+header{display:flex;justify-content:space-between;padding:18px 24px;font-size:26px;font-weight:900}header a{text-decoration:none}
+h1{font-weight:900;font-size:27vw;line-height:.76;letter-spacing:-.02em;text-align:center;color:#fff;margin:3vh 0 0;text-transform:uppercase}
+#bar{position:relative;margin-top:-1.5vw;height:min(48vh,31vw);min-height:270px;overflow-x:auto;scrollbar-width:none}#rk{position:relative;height:100%;min-width:900px;display:flex;align-items:center;justify-content:center;gap:12px}#rk:before{content:"";position:absolute;inset:calc(50% - 11px) 0;background:linear-gradient(#fff,#a9a9a9 40%,#555)}
+.dy{position:relative;display:flex;align-items:center;gap:4px;height:100%}.pl{border:0;height:var(--h);width:clamp(26px,3.1vw,46px);border-radius:9px;background:var(--c);color:var(--t);writing-mode:vertical-rl;font-weight:800;font-size:clamp(15px,1.5vw,21px);display:flex;align-items:center;justify-content:center;transition:transform .25s;box-shadow:inset -5px 0 #0003,inset 4px 0 #fff3}.pl:hover,.pl.on{transform:translateY(-14px)}.pl.on{outline:4px solid #fff}
+.dy em{position:absolute;left:0;bottom:2px;font-style:normal;font-weight:900;font-size:20px;color:#000}
+#inf{background:#000;color:#fff;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:26px 24px}#inf b{font-size:clamp(34px,4.6vw,72px);font-weight:900;line-height:.95;display:block}#inf button,.b{background:#fff;color:#000;border:0;height:62px;padding:0 30px;font-weight:900;font-size:24px}
+#ru{background:#fff;padding:12vh 24px}#ru li{font-weight:900;font-size:clamp(46px,9.4vw,150px);line-height:.88;letter-spacing:-.015em}#ru li span{color:#f3260f}
+#pr{display:grid;grid-template-columns:repeat(3,1fr)}#pr div{padding:44px 24px}#pr b{display:block;font-size:clamp(70px,11vw,170px);line-height:.8;font-weight:900;margin-bottom:18px}footer{background:#000;color:#fff;padding:26px 24px}
+@media(max-width:760px){#pr,#inf{grid-template-columns:1fr}h1{font-size:33vw}}
+</style>
+</head>
+<body>
+<header><a href="#">Kilo</a><a href="#pr">Join from $39</a></header><h1>Lift it</h1><section id="bar" aria-label="Weekly classes"><div id="rk"></div></section>
+<section id="inf" aria-live="polite"><div><b id="cn"></b><span id="cd"></span></div><button id="bk">Save my spot</button></section>
+<section id="ru"><ul><li>No mirrors</li><li>No juice bar</li><li><span>Chalk is free</span></li><li>Ask for a spot</li></ul></section>
+<section id="pr"><div style="background:#ffc400"><b>$39</b>Off-peak. Weekdays before 4.</div><div style="background:#f3260f;color:#fff"><b>$64</b>All hours, all classes.</div><div style="background:#0b51d8;color:#fff"><b>$12</b>One day. Decide later.</div></section><footer>Sample gym. Dock Road, under the railway arches, 5:30 to 22:00.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const T={'Heavy squat':['#d80f1e','#fff',94,'Five sets, long rests. Bring a belt if you have one.'],'Press day':['#0b51d8','#fff',82,'Bench and overhead. Pairs only.'],'Pull':['#ffc400','#000',70,'Deadlift, rows, chins. Straps allowed after set three.'],'First bar':['#0f8a3c','#fff',56,'Never lifted? Start here with an empty bar.'],'Engine':['#fff','#000',46,'Sled, bike, rope. Twenty minutes, done.']};
+const W={Mon:['Heavy squat','First bar','Engine'],Tue:['Press day','Engine'],Wed:['Pull','First bar'],Thu:['Heavy squat','Press day','Engine'],Fri:['Pull','Press day','First bar'],Sat:['Heavy squat','Pull','First bar','Engine']},H=['6:30','12:15','18:00','19:30'];
+$('#rk').innerHTML=Object.entries(W).map(([d,c])=>`<div class="dy"><em>${d}</em>${c.map((n,i)=>`<button class="pl" data-n="${n}" data-d="${d}" data-h="${H[(i+d.length+d.charCodeAt(0))%4]}" style="--h:${T[n][2]}%;--c:${T[n][0]};--t:${T[n][1]}">${n}</button>`).join('')}</div>`).join('');
+const pk=b=>{$$('.pl').forEach(p=>p.classList.toggle('on',p===b));$('#cn').textContent=`${b.dataset.n}, ${b.dataset.d} ${b.dataset.h}`;$('#cd').textContent=T[b.dataset.n][3];$('#bk').textContent='Save my spot'};$('#rk').onclick=e=>{const b=e.target.closest('.pl');b&&pk(b)};pk($$('.pl')[5]);$('#bk').onclick=e=>e.target.textContent='Spot saved (demo)';
+}
+</script>
+</body>
+</html>

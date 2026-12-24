@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbour Mutual</title>
+<meta name="claude:search" content="A sample website design for Harbour Mutual, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Schibsted Grotesk";color:#1d1b3a;background:#fff}
+#h{background:#ffb8a3}header{display:flex;justify-content:space-between;padding:22px 0;font-weight:700;font-size:19px}header a{text-decoration:none}
+#g{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:4vw;align-items:center;padding-bottom:100px;min-height:calc(100svh - 80px)}h1{font-weight:800;font-size:clamp(38px,4.6vw,66px);line-height:.96;letter-spacing:-.05em}
+#op{margin:22px 0}#op label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;min-height:50px;border-top:2px solid #1d1b3a;font-weight:600;cursor:pointer}#op input{width:22px;height:22px;accent-color:#1d1b3a}
+#tt{display:flex;justify-content:space-between;align-items:end;border-top:2px solid;padding-top:14px}#tt b{font-size:52px;letter-spacing:-.05em;line-height:1}#tt button{height:56px;border:0;background:#1d1b3a;color:#fff;padding:0 24px;font-weight:700}
+#v{width:100%;max-height:78svh;overflow:visible}.k{transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1);opacity:0;transform:translateY(-50px)}.k.on{opacity:1;transform:none}
+#cl{padding:13vh 0;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw}h2{font-weight:800;font-size:clamp(32px,4vw,58px);line-height:.98;letter-spacing:-.05em}#cl li{padding:18px 0;border-top:2px solid;font-size:20px;display:grid;grid-template-columns:130px 1fr;gap:16px}#cl b{font-weight:750}
+#mu{background:#2f4bd8;color:#fff;padding:13vh 0}#mu p{font-size:clamp(26px,3.6vw,52px);line-height:1.1;letter-spacing:-.035em;font-weight:650;max-width:24ch}footer{background:#2f4bd8;color:#fff;padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:860px){#g,#cl{grid-template-columns:1fr}#v{order:-1;max-height:44svh}}
+</style>
+</head>
+<body>
+<section id="h"><div class="in"><header><a href="#">Harbour Mutual</a><a href="#cl">Make a claim</a></header><div id="g"><div><h1>Cover the parts that would hurt</h1><div id="op"></div><div id="tt" aria-live="polite"><p>A month<br><b id="t"></b></p><button id="go">Email me this quote</button></div></div><svg id="v" viewBox="0 0 700 600" role="img" aria-label="A small bakery with your cover drawn around it"></svg></div></div></section>
+<section id="cl" class="in"><h2>If something goes wrong today</h2><ol><li><b>First hour</b>Call 555 0188. A person answers, and stays on.</li><li><b>Same day</b>We pay up to $2,000 to stop it getting worse.</li><li><b>Within a week</b>One visit from one assessor.</li><li><b>Within a month</b>Settled, or we explain in writing why not.</li></ol></section>
+<section id="mu"><div class="in"><p>We have no shareholders. In a good year, members get some of it back.</p></div></section><footer>Sample insurer. Prices are examples, not quotes.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const O=[['Building and roof',31,1],['Stock and equipment',18,1],['Someone gets hurt',12,1],['Staff off sick',22,0],['The van',27,0],['Closed for repairs',16,0]];
+const iso=(x,y,z)=>[350+(x-y)*.866,430+(x+y)*.5-z],pl=(a,f,e='')=>`<path d="M${a.map(q=>iso(...q).map(n=>n.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" ${e}/>`,box=(x,y,z,w,d,h,c1,c2,c3,e)=>pl([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c1,e)+pl([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c2,e)+pl([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c3,e);
+const ppl=(x,y,c)=>{const[a,b]=iso(x,y,0);return`<g transform="translate(${a} ${b})"><path d="M-9 0V-24Q0 -34 9 -24V0Z" fill="${c}"/><circle cy="-38" r="8" fill="#8a5a3c"/></g>`};let s=box(-190,-190,-26,380,380,26,'#c98a7a','#b67565','#f7e2d3')+pl([[-190,110,.5],[190,110,.5],[190,190,.5],[-190,190,.5]],'#8b86a8');
+s+=box(-120,-130,0,210,190,130,'#fff','#e2dcf3','#5a56a0');for(let i=0;i<3;i++)s+=pl([[-104+i*66,60.5,46],[-54+i*66,60.5,46],[-54+i*66,60.5,100],[-104+i*66,60.5,100]],i===2?'#1d1b3a':'#ffd77a');s+=pl([[28,60.6,0],[78,60.6,0],[78,60.6,100],[28,60.6,100]],'#2f4bd8');for(let i=0;i<7;i++)s+=pl([[-120+i*30,60,122],[-90+i*30,60,122],[-90+i*30,96,102],[-120+i*30,96,102]],i%2?'#fff':'#e4442e');for(let i=0;i<2;i++)s+=pl([[90.5,-100+i*78,50],[90.5,-50+i*78,50],[90.5,-50+i*78,96],[90.5,-100+i*78,96]],'#ffd77a');s+=box(-90,-100,130,34,34,46,'#e9b5a0','#cf9684','#1d1b3a');
+const van=box(96,120,10,84,42,42,'#2f4bd8','#2239ab','#6c82f0')+pl([[150,162.5,30],[174,162.5,30],[174,162.5,48],[150,162.5,48]],'#dfe7ff')+[116,160].map(x=>{const[a,b]=iso(x,162,8);return`<ellipse cx="${a}" cy="${b}" rx="8" ry="11" fill="#1d1b3a"/>`}).join('');
+const gl='stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round" fill-opacity=".3"';
+s+=`<g class="k">${box(-136,-146,0,242,222,206,'#fff','#fff','#fff',gl)}</g>`;
+s+=`<g class="k">${box(-176,66,0,44,44,34,'#c98f4e','#a87236','#e5b673')+box(-176,112,0,44,36,30,'#c98f4e','#a87236','#e5b673')+box(-172,70,34,36,36,30,'#c98f4e','#a87236','#e5b673')}</g>`;
+s+=`<g class="k">${ppl(0,118,'#e4442e')+pl([[-26,140,1],[26,140,1],[26,96,1],[-26,96,1]],'#ffd23e','opacity=".0"')}${(()=>{const[a,b]=iso(0,118,0);return`<path d="M${a-40} ${b-62}A40 34 0 0 1 ${a+40} ${b-62}Q${a+27} ${b-72} ${a+14} ${b-62}Q${a} ${b-72} ${a-14} ${b-62}Q${a-27} ${b-72} ${a-40} ${b-62}Z" fill="#ffd23e" stroke="#1d1b3a" stroke-width="3"/>`})()}</g>`;
+s+=`<g class="k">${ppl(-70,104,'#fff')+ppl(-44,116,'#fff')+(()=>{const[a,b]=iso(-57,110,0);return`<path d="M${a-6} ${b-86}h12v10h10v12h-10v10h-12v-10h-10v-12h10z" fill="#e4442e"/>`})()}</g>`;
+s+=van+`<g class="k">${box(86,110,0,104,62,66,'#fff','#fff','#fff',gl)}</g>`;s+=`<g class="k">${(()=>{const[a,b]=iso(53,62,70);return`<g transform="translate(${a} ${b}) skewY(30)"><rect x="-34" y="-16" width="68" height="32" fill="#ffd23e" stroke="#1d1b3a" stroke-width="3"/><text text-anchor="middle" y="7" font-family="Schibsted Grotesk" font-weight="800" font-size="19" fill="#1d1b3a">PAID</text></g>`})()}</g>`;$('#v').innerHTML=s;
+$('#op').innerHTML=O.map((o,i)=>`<label><input type="checkbox" ${o[2]?'checked':''} data-i="${i}"><span>${o[0]}</span><span>$${o[1]}</span></label>`).join('');const u=()=>{let t=0;$$('#op input').forEach((c,i)=>{$$('.k')[i].classList.toggle('on',c.checked);if(c.checked)t+=O[i][1]});$('#t').textContent='$'+t;$('#go').textContent='Email me this quote'};$('#op').onchange=u;u();$('#go').onclick=e=>e.target.textContent='Sent (demo)';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilt Ceramics</title>
+<meta name="claude:search" content="A sample website design for Tilt Ceramics, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Familjen Grotesk";--g:#2f5fa8;--l:#dfe8f3;--d:#132f5a;background:var(--l);color:var(--d);transition:background .6s,color .6s}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:19px}header b{font-size:30px;letter-spacing:-.05em;display:inline-block;transform:rotate(-9deg)}
+#sh{min-height:calc(100svh - 80px);display:flex;flex-direction:column}
+#pots{flex:1;width:100%;max-height:62svh;margin-top:auto;overflow:visible}.pot{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:80% 100%}.pot:hover,.pot.on{transform:rotate(9deg)}
+.pot path,.pot ellipse{transition:fill .6s}
+.bar{border-top:12px solid var(--d);padding:26px 0 90px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:30px;align-items:start}
+h1{font-size:clamp(32px,3.6vw,50px);line-height:1;letter-spacing:-.04em;font-weight:600}
+#gl{display:flex;gap:10px;flex-wrap:wrap}#gl button{width:52px;height:52px;border-radius:50%;border:0;background:var(--c);box-shadow:inset -7px -9px 14px #0004,inset 6px 7px 10px #fff6}#gl [aria-pressed=true]{outline:3px solid var(--d);outline-offset:4px}
+#nm{width:100%;font-size:19px;margin-top:6px}.buy{background:var(--d);color:#fff;border:0;padding:0 26px;height:58px;font-size:19px;font-weight:600}
+#how{background:var(--g);color:#fff;padding:14vh 0;transition:background .6s}#how p{font-size:clamp(28px,4.4vw,60px);line-height:1.08;letter-spacing:-.035em;max-width:21ch}
+#how div{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end}#how p+p{font-size:19px;letter-spacing:0;line-height:1.5}
+footer{padding-top:50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:19px}
+@media(max-width:800px){.bar,#how div{grid-template-columns:1fr}#pots{max-height:none}}
+</style>
+</head>
+<body>
+<section id="sh" class="in"><header><b>tilt</b><a href="#how">How we glaze</a></header>
+<svg id="pots" viewBox="0 0 1240 500" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Shelf of pots"></svg>
+<div class="bar"><div><h1 id="pn"></h1><p id="pd" style="font-size:19px;margin-top:8px"></p></div><div id="gl" role="group" aria-label="Choose a glaze"></div><button class="buy" id="buy"></button></div></section>
+<section id="how"><div class="in"><p>Fired twice, dipped once, never the same edge.</p><p>We mix five glazes from local ash and stone. Each pot leans a little, because it was made by a person on a wheel and not poured into a mould.</p></div></section>
+<footer class="in"><p>Seconds sale on the first Saturday of the month</p><a href="mailto:shop@tilt.example">shop@tilt.example</a></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const G=[['Deep water','#2f5fa8','#dfe8f3','#132f5a'],['Persimmon','#e2632b','#fbe3d3','#5b1f08'],['Moss ash','#7d8f4a','#e9edd9','#313b16'],['Plum','#8a3f74','#f3dfec','#43173a'],['Soot','#3b3d42','#e3e3e1','#16171a']];
+const K=[['Tall bottle',148,'Holds one stem, or none.',110,'M-22 -460C-22 -400 -20 -360 -24 -330C-32 -270 -92 -230 -88 -120C-86 -50 -62 0 -50 0H50C62 0 86 -50 88 -120C92 -230 32 -270 24 -330C20 -360 22 -400 22 -460Z',22,460],['Bowl',64,'Soup for one, salad for two.',330,'M-120 -120C-116 -50 -70 -14 -46 -10V0H46V-10C70 -14 116 -50 120 -120Z',120,120],['Moon jar',210,'Thrown in two halves and joined by hand.',600,'M-56 -290C-60 -280 -150 -240 -150 -145C-150 -50 -70 0 -60 0H60C70 0 150 -50 150 -145C150 -240 60 -280 56 -290Z',56,290],['Cup',38,'Dented where your thumb goes.',810,'M-50 -110C-50 -60 -46 -10 -36 0H36C46 -10 50 -60 50 -110Z',50,110],['Pitcher',126,'Pours without a drip. We tested a hundred.',1040,'M-60 -370C-50 -300 -52 -280 -80 -210C-106 -130 -90 -20 -66 0H66C90 -20 106 -130 80 -210C52 -280 50 -300 64 -384Z',60,372]];
+$('#pots').innerHTML='<defs><linearGradient id="sh1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>'+K.map((k,i)=>`<g transform="translate(${k[3]} 500)"><g class="pot" tabindex="0" role="button" data-i="${i}" aria-label="${k[0]}, $${k[1]}">${i===4?'<path d="M60 -330C190 -330 170 -120 84 -110" fill="none" stroke="var(--g)" stroke-width="24"/>':''}<path d="${k[4]}" fill="#cdb59a"/><clipPath id="cp${i}"><path d="${k[4]}"/></clipPath><path clip-path="url(#cp${i})" d="M-170 -480H170V-${40+i*7}C120 -${70+i*5} 90 -${14+i*4} 40 -${44+i*3}S-60 -${20+i*6} -100 -${56+i*3}L-170 -40Z" fill="var(--g)"/><path d="${k[4]}" fill="url(#sh1)"/><ellipse cy="-${k[6]}" rx="${k[5]}" ry="${k[5]*.13+2}" fill="var(--d)"/></g></g>`).join('');
+let g=0,k=2;const show=()=>{const q=G[g],b=document.body.style;b.setProperty('--g',q[1]);b.setProperty('--l',q[2]);b.setProperty('--d',q[3]);$('#pn').textContent=`${K[k][0]} in ${q[0].toLowerCase()}`;$('#pd').textContent=K[k][2];$('#buy').textContent=`Add for $${K[k][1]}`;$$('.pot').forEach((e,i)=>e.classList.toggle('on',i===k));$$('#gl button').forEach((e,i)=>e.setAttribute('aria-pressed',i===g))};
+$('#gl').innerHTML=G.map(q=>`<button style="--c:${q[1]}" aria-label="${q[0]}" title="${q[0]}"></button>`).join('');$$('#gl button').forEach((b,i)=>b.onclick=()=>{g=i;show()});
+$$('.pot').forEach((p,i)=>{p.onclick=()=>{k=i;show()};p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();k=i;show()}}});$('#buy').onclick=()=>$('#buy').textContent='Added to basket';show();
+}
+</script>
+</body>
+</html>

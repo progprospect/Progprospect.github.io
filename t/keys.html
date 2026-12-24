@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alder Keys</title>
+<meta name="claude:search" content="A sample website design for Alder Keys, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"DM Sans";color:#fff;background:#2c2450}
+h1,h2{font-family:"Young Serif",serif;font-weight:400;line-height:1.02;letter-spacing:-.02em}
+#top{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#2c2450,#6f4a7e 45%,#f09a7a 78%);overflow:hidden}
+header{display:flex;justify-content:space-between;padding:22px 0;font-weight:600}header a{text-decoration:none}
+.hd{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-top:3vh}h1{font-size:clamp(40px,5.6vw,84px);max-width:12ch}
+#inf{background:#fff;color:#2c2450;padding:22px 24px;width:min(360px,100%);flex:none}#inf h2{font-size:30px;margin-bottom:4px}#inf b{font-size:24px}#inf p{margin:6px 0 14px}#inf button{background:#2c2450;color:#fff;border:0;height:50px;width:100%;font-weight:600}
+#str{overflow-x:auto;margin-top:auto;scrollbar-width:none}#str svg{width:100%;min-width:1060px;height:auto}
+.h{cursor:pointer}.h .w{fill:#40355f;transition:fill .5s}.h:hover .w,.h.on .w{fill:#ffd76a}.h.on .dr{fill:#ffd76a}
+#srv{background:#fff;color:#2c2450;padding:14vh 0}#srv .in{display:grid;grid-template-columns:1fr 1fr;gap:8vw}#srv h2{font-size:clamp(34px,4.4vw,62px)}#srv li{font-size:20px;padding:18px 0;border-bottom:1px solid #2c245033}#srv li b{display:block;font-size:22px}
+#val{background:#ffd76a;color:#2c2450;padding:11vh 0}#val h2{font-size:clamp(32px,4vw,54px);margin-bottom:26px}#val form{display:flex;gap:10px;flex-wrap:wrap}#val input{flex:1 1 280px;height:60px;border:2px solid #2c2450;background:#fff;padding:0 18px;font-size:18px}#val button{height:60px;border:0;background:#2c2450;color:#fff;padding:0 28px;font-weight:600}
+footer{padding-top:34px}
+@media(max-width:800px){.hd{flex-direction:column;align-items:start}#inf{width:100%}#srv .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="top"><div class="in"><header><a href="#">Alder Keys</a><a href="#val">Value my home</a></header><div class="hd"><h1>Someone is home already</h1><div id="inf" aria-live="polite"><h2></h2><b></b><p></p><button>Arrange a viewing</button></div></div></div><div id="str"></div></section>
+<section id="srv"><div class="in"><h2>One agent, one street at a time</h2><ul><li><b>We only take homes within two miles</b>So we know the bus, the school run and the noisy pub.</li><li><b>Viewings in the evening too</b>You will live there after work, so see it after work.</li><li><b>1.2% when it sells, nothing before</b>Photos, floor plan and boards are included.</li></ul></div></section>
+<section id="val"><div class="in"><h2>What is yours worth?</h2><form data-done="Thanks. In this demo nothing is sent."><input id="adr" aria-label="Your address" placeholder="House number and street" required><button>Send me a range</button></form></div></section>
+<footer class="in">Sample listings on an invented street.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const H=[['2 Alder Street','$412,000','Two bedrooms, south garden, a cat that comes with it (negotiable).',150,250,'#b5534f',0,2],['4 Alder Street','$685,000','Four storeys and a roof room with a view of the hill.',170,380,'#e3c7a4',1,2],['6 Alder Street','$298,000','One-bedroom cottage, new boiler, no chain.',140,180,'#8e9fc0',0,2],['8 Alder Street','$540,000','A former bakery. The oven still works.',220,270,'#cf7b4f',2,3],['10 Alder Street','$735,000','Five bedrooms, tall windows, cellar.',190,350,'#94616f',1,3],['12 Alder Street','$455,000','Three bedrooms and a workshop at the back.',165,240,'#5f7f92',0,2],['14 Alder Street','$620,000','Corner house with light on three sides.',205,320,'#ddb9a8',2,3]];
+let x=30,s='';H.forEach((h,i)=>{const [,,,w,t,c,rf,n]=h,y=480-t;let g=rf===0?`<path d="M${x-8} ${y}L${x+w/2} ${y-80}L${x+w+8} ${y}Z" fill="#3a2f5c"/><rect x="${x+w*.68}" y="${y-86}" width="24" height="60" fill="${c}"/>`:rf===1?`<path d="M${x} ${y}V${y-34}H${x+w*.25}V${y-56}H${x+w*.75}V${y-34}H${x+w}V${y}Z" fill="${c}"/><rect x="${x-6}" y="${y-8}" width="${w+12}" height="12" fill="#3a2f5c"/>`:`<path d="M${x-6} ${y}L${x+18} ${y-60}H${x+w-18}L${x+w+6} ${y}Z" fill="#3a2f5c"/><rect class="w" x="${x+w/2-20}" y="${y-46}" width="40" height="36" rx="20"/>`;
+g+=`<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${c}"/><rect x="${x+w*.72}" y="${y}" width="${w*.28}" height="${t}" fill="#2c2450" opacity=".16"/>`;const ww=26,gp=(w-n*ww)/(n+1);for(let r=0;r<Math.floor((t-90)/72);r++)for(let k=0;k<n;k++){const a=x+gp+k*(ww+gp),b=y+22+r*72;g+=`<rect class="w" x="${a}" y="${b}" width="${ww}" height="44" ${rf===2?'rx="13"':''}/><path d="M${a+ww/2} ${b}v44M${a} ${b+20}h${ww}M${a-4} ${b+46}h${ww+8}" stroke="#fff" stroke-width="3" opacity=".75"/>`}
+g+=`<rect class="dr" x="${x+w*.18}" y="412" width="38" height="68" fill="#2c2450"/><rect class="w" x="${x+w*.55}" y="416" width="${w*.3}" height="42"/>`;s+=`<g class="h" tabindex="0" role="button" aria-label="${h[0]}">${g}</g>`;x+=w});
+$('#str').innerHTML=`<svg viewBox="0 0 1300 520"><g fill="#fff">${Array.from({length:0}).join('')}</g>${s}<rect y="480" width="1300" height="40" fill="#1c1636"/>${[210,700,1130].map(a=>`<path d="M${a} 490V350q0-16 16-16" stroke="#1c1636" stroke-width="6" fill="none"/><circle cx="${a+18}" cy="342" r="26" fill="#ffd76a" opacity=".28"/><circle cx="${a+18}" cy="342" r="9" fill="#fff3c4"/>`).join('')}</svg>`;
+const h=$$('.h'),sh=i=>{h.forEach((e,k)=>e.classList.toggle('on',k===i));$('#inf h2').textContent=H[i][0];$('#inf b').textContent=H[i][1];$('#inf p').textContent=H[i][2];$('#inf button').textContent='Arrange a viewing'};h.forEach((e,i)=>{e.onclick=()=>sh(i);e.onkeydown=q=>q.key==='Enter'&&sh(i)});$('#inf button').onclick=e=>e.target.textContent='Requested (demo)';sh(3);
+}
+</script>
+</body>
+</html>

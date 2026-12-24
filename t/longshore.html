@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longshore Photography</title>
+<meta name="claude:search" content="A sample website design for Longshore Photography, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Spectral,serif;color:#1c1f22;background:#fff}
+#roll{height:100vh;height:100svh;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:24px;padding:84px 24px 118px;scrollbar-width:none}
+#roll figure{flex:none;height:100%;display:flex;flex-direction:column;gap:10px;scroll-snap-align:center}#roll svg{height:calc(100svh - 246px);min-height:300px;width:auto;max-width:none}figcaption{gap:20px}
+figcaption{font-size:17px;display:flex;justify-content:space-between}
+.first{flex:none;width:min(410px,78vw);display:flex;flex-direction:column;justify-content:flex-end;padding-right:30px;scroll-snap-align:start}
+h1{font-weight:400;font-size:clamp(50px,5.2vw,76px);line-height:.98;letter-spacing:-.03em}.first p{margin:22px 0 30px;font-size:20px}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px 24px;font-size:20px;background:#fff}header a{text-decoration:none;margin-left:22px}
+.bt{position:absolute;right:24px;top:calc(100svh - 84px);display:flex;gap:8px}.bt button{height:46px;padding:0 18px;border:1px solid;background:#fff}
+#pr{padding:14vh 0;display:grid;grid-template-columns:1fr 1.3fr;gap:7vw}h2{font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font-size:20px}td{padding:15px 0;border-bottom:1px solid #1c1f2233}td:last-child{text-align:right}
+footer{font-size:20px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+@media(max-width:760px){#pr{grid-template-columns:1fr}.first{width:64vw}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<header><strong>Longshore</strong><nav><a href="#pr">Prints</a><a href="#ct">Contact</a></nav></header>
+<section id="roll" tabindex="0" aria-label="Photographs, scroll sideways"><div class="first"><h1>Eleven weeks on one coast</h1><p>Photographs by Mara Lindqvist, made on foot between October and January. The roll runs sideways.</p></div></section>
+<div class="bt"><button id="pv">Back</button><button id="nx">Next frame</button></div>
+<section id="pr" class="in"><h2>Printed by hand, on cotton paper, in editions of thirty</h2><table><tr><td>30 × 40 cm</td><td>$180</td></tr><tr><td>50 × 70 cm</td><td>$340</td></tr><tr><td>100 × 140 cm, framed in ash</td><td>$1,250</td></tr><tr><td>The full roll, boxed</td><td>$1,900</td></tr></table></section>
+<footer id="ct" class="in"><p>Commissions for places, not weddings.</p><a href="mailto:mara@longshore.example">mara@longshore.example</a></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+/* [caption, place, aspect, sky top, sky bottom, far colour, near colour, sun x, sun y, sun size, sun colour, sea?] */
+const F=[['First light','Hollow Bay',1.5,'#f7c9a8','#fbe9d4','#c78f8c','#3a2f45',.7,.44,52,'#fff6e0',1],['Fog, 40 minutes','The Narrows',.8,'#cfd6d8','#e9ecea','#b9c3c5','#56666b',.4,.3,30,'#f8faf9',0],['Salt road','Pell Marsh',1.9,'#5e7fa3','#e8d2b5','#7b8294','#1f2a3a',.2,.5,40,'#ffe2a8',1],['Before the storm','Gannet Head',1.25,'#29323f','#8c9298','#4a5663','#0f151d',.6,.62,0,'#fff',1],['Red tide','Hollow Bay',.8,'#d5453a','#f6b26c','#a23340','#2b1024',.5,.52,90,'#ffe0a1',1],['Snow to the waterline','Orm Point',1.6,'#b8cbe0','#f3f5f8','#dfe8f1','#8fa6bf',.8,.25,26,'#fff',1],['Last bus','The Narrows',1.3,'#1b2347','#7a5a86','#38335f','#0b0d20',.3,.28,24,'#f7ecd0',0]];
+$('#roll').insertAdjacentHTML('beforeend',F.map((f,i)=>{const h=700,w=Math.round(h*f[2]),hz=h*(f[11]?.6:.98),L=4;let g='';
+for(let k=0;k<L;k++){const t=k/(L-1);g+=`<path d="${ridge(i*3.1+k*1.7+1,hz-20-(L-1-k)*46*(1-t*.3)+(f[11]?6:-90*(1-t)),(70-k*12)*(f[11]?1:1.7),w,f[11]?hz:h,5)}" fill="color-mix(in srgb,${f[6]} ${t*100}%,${f[5]})" opacity="${.65+.35*t}"/>`}
+let sea='';if(f[11]){sea=`<rect y="${hz}" width="${w}" height="${h-hz}" fill="url(#s${i})"/>`;for(let y=0;y<46;y++){const q=y/46,yy=hz+3+q*q*(h-hz);for(let n=0;n<5;n++){const x=f[7]*w+Math.sin(y*12.9+n*78.2+i)*w*(.05+q*.35),l=10+q*70;sea+=`<path d="M${x-l/2} ${yy}h${l}" stroke="${f[10]}" stroke-width="${1+q*4}" opacity="${.5-.35*q}"/>`}}}
+return `<figure><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${f[0]}, ${f[1]}"><defs><linearGradient id="k${i}" x2="0" y2="1"><stop stop-color="${f[3]}"/><stop offset=".62" stop-color="${f[4]}"/></linearGradient><linearGradient id="s${i}" x2="0" y2="1"><stop stop-color="${f[4]}"/><stop offset="1" stop-color="${f[6]}"/></linearGradient><filter id="b${i}"><feGaussianBlur stdDeviation="34"/></filter><filter id="n${i}"><feTurbulence baseFrequency=".85" numOctaves="2" seed="${i}"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 -.3"/></filter></defs>
+<rect width="${w}" height="${h}" fill="url(#k${i})"/><circle cx="${f[7]*w}" cy="${f[8]*h}" r="${f[9]*2.2}" fill="${f[10]}" opacity=".6" filter="url(#b${i})"/><circle cx="${f[7]*w}" cy="${f[8]*h}" r="${f[9]}" fill="${f[10]}"/>${g}${sea}<rect width="${w}" height="${h}" filter="url(#n${i})" opacity=".28"/></svg><figcaption><span>${f[0]}</span><span>${f[1]}</span></figcaption></figure>`}).join(''));
+const r=$('#roll'),go=d=>r.scrollBy({left:d*innerWidth*.6,behavior:calm?'auto':'smooth'});$('#nx').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);
+}
+</script>
+</body>
+</html>

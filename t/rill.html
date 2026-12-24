@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rill electric bikes</title>
+<meta name="claude:search" content="A sample website design for Rill electric bikes, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Urbanist;font-weight:500;color:#062b33;background:#7fe0df}
+#rd{height:460vh}.st{position:sticky;top:0;height:100svh;overflow:hidden}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;font-weight:800;font-size:22px}header a{text-decoration:none}
+#bike{position:absolute;left:50%;bottom:13vh;width:min(960px,96vw,128vh);transform:translateX(-50%);overflow:visible}
+#gd{position:absolute;left:0;right:0;bottom:0;height:calc(13vh + 4px);background:#062b33}#sc{position:absolute;bottom:13vh;left:0;height:46vh;width:400vw;max-width:none}
+.m{position:absolute;z-index:2;left:30px;right:30px;top:11vh;font-weight:800;font-size:clamp(46px,8.6vw,140px);line-height:.86;letter-spacing:-.055em;opacity:0;transition:opacity .35s}.m.on{opacity:1}.m small{display:block;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.01em;font-weight:600;line-height:1.35;margin-top:18px;max-width:30ch}
+#od{position:absolute;right:30px;bottom:2.6vh;color:#fff;font-weight:800;font-size:clamp(24px,3vw,44px);letter-spacing:-.03em}
+#sp{background:#ffe14a;padding:13vh 0}#sp table{width:100%;border-collapse:collapse;font-size:clamp(18px,2vw,26px);font-weight:600}#sp td,#sp th{padding:18px 0;border-bottom:3px solid;text-align:left}#sp td{text-align:right}#sp h2{font-weight:800;font-size:clamp(40px,6vw,92px);line-height:.9;letter-spacing:-.05em;margin-bottom:40px}
+#co{background:#fff;padding:13vh 0}#co .in{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:end}#co h2{font-weight:800;font-size:clamp(36px,5vw,76px);letter-spacing:-.05em;line-height:.92}#sw{display:flex;gap:12px}#sw button{width:60px;height:60px;border-radius:50%;border:0;background:var(--c)}#sw [aria-pressed=true]{outline:4px solid;outline-offset:4px}#mini{width:min(560px,100%)}footer{background:#fff;padding:20px max(20px,calc(50vw - 620px))}
+</style>
+</head>
+<body>
+<section id="rd"><div class="st"><header><a href="#">rill</a><a href="#sp">From $2,190</a></header><p class="m on">Uphill is over<small>Scroll to ride. The motor adds what your legs do not.</small></p><p class="m">18 kilos, lifted with one hand<small>The battery hides in the down tube.</small></p><p class="m">110 km on one charge<small>That is a week of commuting for most people.</small></p><p class="m">Stops in the rain<small>Sealed brakes, front and back, that need no adjusting.</small></p><svg id="sc" viewBox="0 0 4800 420" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="bike" viewBox="0 0 960 560" role="img" aria-label="A Rill electric bike"></svg><div id="gd"></div><div id="od"></div></div></section>
+<section id="sp"><div class="in"><h2>Two frames, same motor</h2><table><tr><th></th><td>Rill Step</td><td>Rill Straight</td></tr><tr><th>Weight</th><td>19.2 kg</td><td>18.0 kg</td></tr><tr><th>Range</th><td>95 km</td><td>110 km</td></tr><tr><th>Rider height</th><td>150 to 182 cm</td><td>168 to 198 cm</td></tr><tr><th>Price</th><td>$2,190</td><td>$2,390</td></tr></table></div></section>
+<section id="co"><div class="in"><div><h2>Paint it</h2><p style="font-size:20px;margin:14px 0 22px">The bike above changes too.</p><div id="sw"></div></div><svg id="mini" viewBox="0 0 960 560" aria-hidden="true"><use href="#bk"/></svg></div></section><footer>Sample brand. Test rides every Saturday.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const w=(x,id)=>`<g transform="translate(${x} 390)"><circle r="160" fill="none" stroke="#062b33" stroke-width="17"/><circle r="146" fill="none" stroke="#fff" stroke-width="5"/><g class="sp">${Array.from({length:18},(_,i)=>{const a=i*Math.PI/9;return`<path d="M0 0L${Math.cos(a)*144} ${Math.sin(a)*144}" stroke="#062b33" stroke-width="2"/>`}).join('')}<path d="M126 60A140 140 0 0 1 60 126" fill="none" stroke="#ffe14a" stroke-width="9"/></g><circle r="${id?26:40}" fill="#062b33"/></g>`;
+$('#bike').innerHTML=`<g id="bk">${w(190,0)}${w(770,1)}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M190 390L400 400L330 170Z" stroke="var(--f)" stroke-width="17"/><path d="M400 400L672 178" stroke="var(--f)" stroke-width="44"/><path d="M338 194L664 158" stroke="var(--f)" stroke-width="22"/><path d="M400 400L318 122" stroke="var(--f)" stroke-width="22"/><path d="M654 128L690 232Q716 330 770 390" stroke="#062b33" stroke-width="20"/><path d="M660 150L648 92L700 80M648 92C690 70 752 74 752 108S716 142 700 134" stroke="#062b33" stroke-width="15"/><path d="M258 116C300 100 340 116 384 112" stroke="#062b33" stroke-width="28"/><path d="M190 372L400 356M190 408L400 444" stroke="#062b33" stroke-width="5"/></g><g id="cr" transform="translate(400 400)"><circle r="46" fill="#ffe14a" stroke="#062b33" stroke-width="8"/><path d="M0 0L84 0M0 0L-84 0" stroke="#062b33" stroke-width="14" stroke-linecap="round"/><path d="M62 0H108M-62 0H-108" stroke="#062b33" stroke-width="20" stroke-linecap="round"/></g><circle cx="744" cy="196" r="17" fill="#fff" stroke="#062b33" stroke-width="7"/></g>`;
+let s='';for(let i=0;i<40;i++){const x=i*122,h=90+((i*83)%7)*36;s+=i%3===2?`<path d="M${x+30} 420V${330-h/4}" stroke="#3aa9ac" stroke-width="12"/><circle cx="${x+30}" cy="${310-h/4}" r="54" fill="#4fc0bf"/>`:`<rect x="${x}" y="${420-h}" width="104" height="${h}" fill="#5fcccb"/>${Array.from({length:Math.floor(h/44)},(_,k)=>`<path d="M${x+18} ${440-h+k*44}h22m22 0h22" stroke="#c9f6f3" stroke-width="16"/>`).join('')}`}$('#sc').innerHTML=s;
+const ms=$$('.m');pin($('#rd'),p=>{$$('.sp').forEach(g=>g.setAttribute('transform',`rotate(${p*2200})`));$('#cr').setAttribute('transform',`translate(400 400) rotate(${p*1100})`);$('#sc').style.transform=`translateX(${-p*75}%)`;$('#bike').style.transform=`translateX(-50%) rotate(${-Math.sin(p*Math.PI*2)*2.4}deg)`;const i=Math.min(3,p*4|0);ms.forEach((m,k)=>m.classList.toggle('on',k===i));$('#od').textContent=(p*110).toFixed(1)+' km'});
+const C=['#ff5533','#fff','#7a4ff0','#062b33'],set=i=>{document.body.style.setProperty('--f',C[i]);$$('#sw button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};$('#sw').innerHTML=C.map((c,i)=>`<button style="--c:${c};${i===1?'box-shadow:inset 0 0 0 2px #062b33':''}" aria-label="${['Coral','White','Violet','Ink'][i]}"></button>`).join('');$$('#sw button').forEach((b,i)=>b.onclick=()=>set(i));set(0);
+}
+</script>
+</body>
+</html>

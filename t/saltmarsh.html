@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Saltmarsh</title>
+<meta name="claude:search" content="A sample website design for The Saltmarsh, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Figtree;color:#fff;background:#0b1330}
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+header{display:flex;justify-content:space-between;padding:30px 40px;font-size:18px}header a{text-decoration:none}
+section{min-height:100svh;padding:14vh 40px;display:flex;flex-direction:column;justify-content:flex-start}h1,h2{font-family:Italiana;font-weight:400;line-height:.98}h1{font-size:clamp(60px,12vw,190px);text-align:center;letter-spacing:-.02em;color:#3b2440}#s1{padding-top:4vh;color:#3b2440;text-align:center}
+h2{font-size:clamp(44px,6.4vw,100px)}section:not(.k):not(#s1){text-shadow:0 1px 16px #0b1330b0}form{text-shadow:none}section p{font-size:20px;max-width:36ch;margin-top:20px}.r{align-items:flex-end;text-align:right}.k{color:#12304a}
+.rm{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;font-size:19px}.rm b{display:block;font-family:Italiana;font-weight:400;font-size:38px;line-height:1.1}
+form{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}input,select,form button{height:58px;padding:0 18px;border:1px solid #fff9;background:#0b133088;color:#fff;color-scheme:dark}form button{background:#fff;color:#0b1330;padding:0 30px}label{display:grid;gap:6px;font-size:16px}form button{align-self:end}
+footer{padding:20px 40px}@media(max-width:700px){section{padding-inline:20px}header{padding:22px 20px}}
+</style>
+</head>
+<body>
+<svg id="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><header style="color:#3b2440"><a href="#">Twelve rooms on the tide line</a><a href="#s4">Reserve</a></header>
+<section id="s1"><h1>The Saltmarsh</h1><p style="margin-inline:auto">Low tide at 6:12. Boots and flasks are by the back door.</p></section>
+<section class="k"><h2>Ten in the morning</h2><p>Breakfast goes on until nobody is hungry. Eggs from the lane, bread from the kitchen, butter with too much salt.</p></section>
+<section class="r k"><h2>Four, with the tide in</h2><p>The marsh fills to the terrace wall. Swim from the steps, then the sauna, then the steps again.</p></section>
+<section><h2>Dusk, one long table</h2><p>Dinner is at eight and there is one menu. Tell us in the morning what you do not eat.</p><div class="rm"><span><b>Reed room</b>$240 a night</span><span><b>Corner room</b>$310 a night</span><span><b>The boathouse</b>$520, sleeps four</span></div></section>
+<section id="s4"><h2>Stay the night</h2><form data-done="This is a demo. On your site the request goes to the front desk."><label>Arrive<input id="a" type="date" required></label><label>Nights<select id="n"><option>1<option selected>2<option>3<option>5<option>7</select></label><label>Room<select id="r"><option>Reed room<option>Corner room<option>The boathouse</select></label><button>Ask for these dates</button></form></section><footer>Sample hotel on an invented coast.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const K=[[0,'#f7b9a5','#fde4c4','#e2937f','#7c5a72'],[.25,'#7fc1e0','#e2f3f3','#8fb7b0','#4f7d6e'],[.5,'#5fa8d8','#ffe9bd','#c9b27a','#56713f'],[.75,'#3a2c66','#ff7d55','#7a3d5e','#2b1c3e'],[1,'#060b22','#1c2c5c','#131c40','#050817']],hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mc=(a,b,t)=>`rgb(${hx(a).map((v,i)=>Math.round(mix(v,hx(b)[i],t)))})`;
+let st='';for(let i=0;i<150;i++)st+=`<circle cx="${Math.abs(Math.sin(i*127.1)*43758.5)%1200}" cy="${Math.abs(Math.sin(i*311.7)*24634.6)%480}" r="${.7+(i%5)*.3}"/>`;let rd='';for(let i=0;i<210;i++){const x=(i*61.7)%1200,h=60+(i*37)%110,b=14*Math.sin(i);rd+=`M${x} 810Q${x+b*.3} ${800-h*.6} ${x+b} ${800-h}`}
+$('#sky').innerHTML=`<defs><linearGradient id="g" x2="0" y2="1"><stop id="c1"/><stop id="c2" offset=".68"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop id="c3"/><stop id="c4" offset="1"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><g id="st" fill="#fff">${st}</g><circle id="su" r="46"/><circle id="mo" r="34" fill="#f3efdc"/><path id="hl" d="${ridge(1.4,520,26,1200,800)}"/><rect y="540" width="1200" height="260" fill="url(#w)"/><g id="gl" stroke-width="3" stroke-linecap="round" opacity=".7"></g><path id="is" d="M0 640Q160 610 330 636T700 640Q500 664 300 656T0 664ZM620 700Q800 676 980 694T1200 690V730Q900 744 620 712Z"/><g transform="translate(860 470)"><path id="ho" d="M0 70V26L46 0L92 26V70ZM92 70V38H190V70Z"/><path id="wi" d="M16 40h14v16H16zM40 40h14v16H40zM64 40h14v16H64zM108 46h12v12h-12zM132 46h12v12h-12zM156 46h12v12h-12z"/></g><path id="rd" d="${rd}" fill="none" stroke-width="3.4" stroke-linecap="round"/>`;
+const F=(q,c)=>$(q).setAttribute('fill',c),j=()=>{const p=clamp(scrollY/(document.documentElement.scrollHeight-innerHeight||1)),i=Math.min(3,p*4|0),t=p*4-i,a=K[i],b=K[i+1],c=k=>mc(a[k],b[k],t);$('#c1').setAttribute('stop-color',c(1));$('#c2').setAttribute('stop-color',c(2));$('#c3').setAttribute('stop-color',c(2));$('#c4').setAttribute('stop-color',c(3));F('#hl',c(3));F('#is',c(4));F('#ho',mc('#fff4e6','#0a0f26',clamp(p*1.3-.3)));$('#rd').setAttribute('stroke',c(4));F('#wi',p>.6?'#ffd66e':'#7d8b99');$('#st').style.opacity=clamp((p-.72)*4);const an=Math.PI*(1-p/.8),x=600+Math.cos(an)*420,y=540-Math.sin(an)*400;$('#su').setAttribute('cx',x);$('#su').setAttribute('cy',y+10);F('#su',mc('#fff6dc','#ff5a3c',clamp((p-.45)*3)));$('#mo').setAttribute('cx',880);$('#mo').setAttribute('cy',mix(760,130,clamp((p-.72)/.28)));const gx=p>.8?880:x;$('#gl').innerHTML=Array.from({length:14},(_,k)=>`<path d="M${gx-10-k*4+Math.sin(k*9+p*30)*14} ${548+k*17}h${20+k*8}"/>`).join('');$('#gl').setAttribute('stroke',p>.8?'#f3efdc':'#fff3d6')};jobs.push(j);j();
+}
+</script>
+</body>
+</html>

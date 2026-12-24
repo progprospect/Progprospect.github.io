@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ines Okafor, structural engineer</title>
+<meta name="claude:search" content="A sample website design for Ines Okafor, structural engineer, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Geologica;font-weight:350;color:#1b1d2a;background:#fff}
+#cv{height:560vh}.st{position:sticky;top:0;height:100svh;overflow:hidden;background:#e4e9ec;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;padding:24px 0}header a{text-decoration:none}
+.hd{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;padding-top:2vh}h1{font-weight:300;font-size:clamp(36px,5vw,74px);line-height:1;letter-spacing:-.045em}
+#j{min-height:9.5em}#j b{display:block;font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;margin-bottom:8px}#j span{font-size:18px}
+#yr{position:absolute;right:max(20px,calc(50vw - 620px));bottom:88px;font-size:clamp(60px,12vw,190px);line-height:.8;font-weight:700;letter-spacing:-.06em;color:#fff}
+#bg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+#sk{padding:14vh 0;display:grid;grid-template-columns:1fr 1fr;gap:7vw}h2{font-weight:300;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.04em;line-height:1.05}
+#sk li{padding:15px 0;border-bottom:1px solid #1b1d2a33;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+#hr{background:#d8232f;color:#fff;padding:13vh 0}#hr h2{max-width:20ch;margin-bottom:28px}#hr a{font-size:clamp(22px,3vw,40px);overflow-wrap:anywhere}
+footer{padding-top:30px}
+@media(max-width:800px){.hd,#sk{grid-template-columns:1fr;gap:20px}#yr{bottom:auto;top:43%;right:20px}}
+</style>
+</head>
+<body>
+<section id="cv"><div class="st"><div class="in"><header><a href="#">Ines Okafor</a><a href="#hr">Hire me</a></header><div class="hd"><h1>I make things that people stand on</h1><p id="j" aria-live="polite"><b></b><span></span></p></div></div><div id="yr"></div><svg id="bg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A bridge built further with every job"></svg></div></section>
+<section id="sk" class="in"><h2>What clients call me for</h2><ul><li><span>Second opinions on a frame</span><span>1 to 2 weeks</span></li><li><span>Footbridges up to 90 metres</span><span>Concept to handover</span></li><li><span>Old buildings, new loads</span><span>Survey and report</span></li><li><span>Expert witness</span><span>By arrangement</span></li></ul></section>
+<section id="hr"><div class="in"><h2>Free for one new project from March</h2><a href="mailto:ines@okafor.example">ines@okafor.example</a></div></section>
+<footer class="in">Sample CV for an invented person.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const J=[[2009,'Graduate engineer, Bellwether Ltd','Checked other people’s sums for two years. Found one that mattered.'],[2012,'Site engineer, Kesh River crossing','Eleven months in a cabin. Learned what a drawing looks like in the rain.'],[2015,'Chartered engineer','Led the steelwork for three schools and a swimming pool.'],[2018,'Senior engineer, Tamsin Yard','A 62-metre footbridge that weighs less than the crane that lifted it.'],[2021,'Technical director','Twelve engineers, forty projects, no overruns past ten days.'],[2024,'Independent','I work alone, with a checker I trust, on one project at a time.']];
+const X=i=>40+i*304,deck=300;let s=`<path d="M0 470C200 440 300 500 520 480S900 450 1100 486S1500 450 1600 470V560H0Z" fill="#9db4bf"/>`;
+for(let i=0;i<5;i++){const a=X(i),b=X(i+1),m=(a+b)/2;let tr='';for(let k=1;k<8;k++){const x=a+k*(b-a)/8,q=(x-m)/((b-a)/2),y=deck-150*(1-q*q);tr+=`M${x} ${deck}V${y}`}s+=`<g class="sp"><path class="l" pathLength="1" d="M${a} ${deck}Q${m} ${deck-300} ${b} ${deck}" stroke-width="13"/><path class="l" pathLength="1" d="${tr}" stroke-width="4"/><path class="l" pathLength="1" d="M${a} ${deck}H${b}" stroke-width="18"/></g>`}
+for(let i=0;i<6;i++)s+=`<g class="pr"><path d="M${X(i)-15} ${deck+8}H${X(i)+15}L${X(i)+24} 520H${X(i)-24}Z" fill="#1b1d2a"/></g>`;
+s+='<g id="me"><circle r="9" cy="-52" fill="#1b1d2a"/><path d="M0 -44V-20M0 -20L-8 0M0 -20L8 0M0 -38L-9 -26M0 -38L10 -30" stroke="#1b1d2a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-11 -54A11 11 0 0 1 11 -54Z" fill="#d8232f"/></g>';$('#bg').innerHTML=s;
+$$('.l').forEach(l=>{l.setAttribute('fill','none');l.setAttribute('stroke','#d8232f');l.style.strokeDasharray='1 1'});const sp=$$('.sp'),pr=$$('.pr');let o=-1;
+pin($('#cv'),p=>{const f=.8+p*4.2;sp.forEach((g,i)=>{const t=clamp(f-i);$$('.l',g).forEach(l=>l.style.strokeDashoffset=1-t)});pr.forEach((g,i)=>g.setAttribute('transform',`translate(0 ${(1-clamp((f-i+1)*2-1))*280})`));$('#me').setAttribute('transform',`translate(${Math.min(X(0)+f*304,1560)} ${deck-9})`);if(innerWidth<800)$('#bg').setAttribute('viewBox',`${clamp(X(0)+f*304-330,0,1100)} 0 500 560`);else $('#bg').setAttribute('viewBox','0 0 1600 560');const i=Math.min(5,Math.floor(f+.02));$('#yr').textContent=Math.round(2009+f*3);if(i!==o){o=i;$('#j b').textContent=J[i][1];$('#j span').textContent=J[i][2]}});
+}
+</script>
+</body>
+</html>

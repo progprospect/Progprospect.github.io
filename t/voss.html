@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurel Voss</title>
+<meta name="claude:search" content="A sample website design for Aurel Voss, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Tenor Sans";color:#1b2130;background:#d4d8db}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:30px 40px}header a{text-decoration:none}
+#d{height:300vh}.st{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 42%,#eef0f1,#c4cace 75%)}
+#dial{position:absolute;left:50%;top:50%;height:min(84svh,92vw);width:auto;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 40px 40px #1b213055)}
+.c{position:absolute;bottom:100px;font-size:18px;max-width:25ch;line-height:1.5}.c.l{left:40px}.c.r{right:40px;text-align:right}
+h1,h2{font-family:Cormorant,serif;font-weight:400;line-height:1;letter-spacing:-.015em}.c h1{font-size:clamp(34px,3.4vw,52px);margin-bottom:12px}
+#pt{background:#15284a;color:#e9edf2;padding:18vh 0}#pt h2{font-size:clamp(40px,6vw,92px);max-width:16ch}#pt dl{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:12vh}#pt dt{font-family:Cormorant;font-size:clamp(46px,5.4vw,80px);line-height:1}#pt dd{margin-top:8px;max-width:20ch}
+#wr{padding:18vh 20px;text-align:center}#wr h2{font-size:clamp(36px,4.8vw,70px);max-width:18ch;margin:0 auto 26px}#wr p{max-width:50ch;margin:0 auto 34px}#wr a{display:inline-block;border:1px solid;padding:18px 38px;text-decoration:none}#wr a:hover{background:#15284a;color:#fff}footer{padding:30px 40px;text-align:center}
+@media(max-width:800px){.c{bottom:90px;max-width:none}.c.l{left:20px;right:20px}.c.r{display:none}#dial{top:40%}#pt dl{grid-template-columns:1fr 1fr}header{padding:22px 20px}}
+</style>
+</head>
+<body>
+<section id="d"><div class="st"><header><a href="#">Aurel Voss</a><a href="#wr">By appointment</a></header><svg id="dial" viewBox="-300 -300 600 600" role="img" aria-label="A watch showing the current time"></svg><div class="c l"><h1>It is <span id="tm"></span></h1><p>The Calibre Nine, reference 9.02, set to your own clock.</p></div><p class="c r">Scroll to lift the dial and see what keeps it honest.</p></div></section>
+<section id="pt"><div class="in"><h2>One watchmaker, start to finish, eleven weeks</h2><dl><div><dt>172</dt><dd>parts, all but the springs made here</dd></div><div><dt>38</dt><dd>millimetres across, in steel</dd></div><div><dt>9</dt><dd>days of running from one winding</dd></div><div><dt>24</dt><dd>made each year, and no more</dd></div></dl></div></section>
+<section id="wr"><h2>We open the door for one visitor at a time</h2><p>Tell us when you are passing. Coffee is made, the bench is cleared and nobody mentions price unless you do.</p><a href="mailto:bench@aurelvoss.example">bench@aurelvoss.example</a></section><footer>Sample maison. The Calibre Nine is invented.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const gear=(r,n,t)=>{let d='';for(let i=0;i<n*4;i++){const a=i/(n*4)*Math.PI*2,q=i%4<2?r:r-t;d+=(i?'L':'M')+(Math.cos(a)*q).toFixed(1)+' '+(Math.sin(a)*q).toFixed(1)}return d+'Z'},G=[[-70,-70,92,46,1],[58,-40,56,28,-1.64],[70,72,78,39,1.18],[-50,88,64,32,-1.4],[8,18,34,17,2.7],[-128,30,30,15,-3]];
+$('#dial').innerHTML=`<defs><radialGradient id="b"><stop stop-color="#2d4d86"/><stop offset=".75" stop-color="#15284a"/><stop offset="1" stop-color="#0b1630"/></radialGradient><linearGradient id="s" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#9aa3ab"/><stop offset=".55" stop-color="#f2f4f5"/><stop offset=".8" stop-color="#7b858e"/><stop offset="1" stop-color="#dfe3e6"/></linearGradient><linearGradient id="br" x2="1" y2="1"><stop stop-color="#f0d9a0"/><stop offset="1" stop-color="#a9813c"/></linearGradient></defs>
+<path d="M-120 -260L-104 -420H104L120 -260ZM-120 260L-104 420H104L120 260Z" fill="#2a2320"/><rect x="284" y="-22" width="30" height="44" rx="6" fill="url(#s)"/><circle r="290" fill="url(#s)"/><circle r="262" fill="#c9ced2"/>
+<clipPath id="cc"><circle r="258"/></clipPath><g><g clip-path="url(#cc)">${Array.from({length:22},(_,i)=>`<path d="M-250 ${-250+i*24}H250" stroke="#b3bac0" stroke-width="10" opacity=".5"/>`).join('')}</g>${G.map(g=>`<g transform="translate(${g[0]} ${g[1]})"><g class="g" data-s="${g[4]}"><path d="${gear(g[2],g[3],7)}" fill="url(#br)" stroke="#7b5b22"/><circle r="${g[2]*.66}" fill="#c9ced2"/>${[0,1,2,3,4].map(k=>`<path d="M0 0V${-g[2]*.8}" transform="rotate(${k*72})" stroke="url(#br)" stroke-width="${g[2]*.13}"/><path d="M0 0V${-g[2]*.76}" transform="rotate(${k*72})" stroke="#c89f55" stroke-width="${g[2]*.11}"/>`).join('')}<circle r="${g[2]*.2}" fill="#b8883c"/></g><circle r="5" fill="#d2214a"/></g>`).join('')}</g>
+<g id="fc"><circle r="252" fill="url(#b)"/>${Array.from({length:60},(_,i)=>`<path d="M0 -240V${i%5?-232:-196}" transform="rotate(${i*6})" stroke="#eef1f4" stroke-width="${i%5?1.4:i%15?5:9}"/>`).join('')}<text y="-118" text-anchor="middle" font-family="Tenor Sans" font-size="21" fill="#eef1f4">Aurel Voss</text><g transform="translate(0 112)"><circle r="54" fill="#10203e" stroke="#eef1f4" stroke-opacity=".4"/>${Array.from({length:12},(_,i)=>`<path d="M0 -50V-43" transform="rotate(${i*30})" stroke="#eef1f4"/>`).join('')}<path id="sh" d="M0 12V-44" stroke="#e9b44c" stroke-width="2.4"/></g></g>
+<g id="hh"><path d="M-6 24L-9 -90L0 -146L9 -90L6 24Z" fill="url(#s)"/></g><g id="mh"><path d="M-5 32L-7 -150L0 -222L7 -150L5 32Z" fill="url(#s)"/></g><circle r="11" fill="url(#s)"/><path d="M-190 -170A255 255 0 0 1 60 -248C-60 -200 -150 -120 -200 10A255 255 0 0 1 -190 -170Z" fill="#fff" opacity=".09"/>`;
+const tk=()=>{const n=new Date,s=n.getSeconds()+n.getMilliseconds()/1000,m=n.getMinutes()+s/60,h=n.getHours()%12+m/60;$('#sh').setAttribute('transform',`rotate(${Math.floor(s*6)/6*6})`);$('#mh').setAttribute('transform',`rotate(${m*6})`);$('#hh').setAttribute('transform',`rotate(${h*30})`);$('#tm').textContent=n.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});const a=n.getTime()/1000%3600*8;$$('.g').forEach(g=>g.setAttribute('transform',`rotate(${(a*g.dataset.s)%360})`));if(calm)setTimeout(tk,1000);else requestAnimationFrame(tk)};tk();
+pin($('#d'),p=>{const e=clamp((p-.1)/.75);$('#fc').setAttribute('transform',`translate(${e*e*760} ${-e*90}) rotate(${e*50})`);$('#dial').style.transform=`translate(-50%,-50%) scale(${1+e*.35})`;$$('.c').forEach(c=>c.style.opacity=1-clamp(e*2.5))});
+}
+</script>
+</body>
+</html>

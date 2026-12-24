@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocketful</title>
+<meta name="claude:search" content="A sample website design for Pocketful, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Onest;color:#23104a;background:#ff7a3d}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:700;font-size:20px}header a{text-decoration:none}
+.gt{background:#23104a;color:#fff!important;border-radius:14px;padding:14px 22px;font-size:17px;text-decoration:none;font-weight:600;display:inline-block}
+#h{overflow:clip}#h .in{min-height:100svh;display:flex;flex-direction:column}#hh{flex:1;display:grid;grid-template-columns:1.1fr 400px;gap:50px;align-items:center;padding-bottom:90px}
+h1{font-size:clamp(52px,7.6vw,118px);line-height:.88;letter-spacing:-.065em;font-weight:800}#hh p.l{font-size:21px;max-width:30ch;margin:28px 0}
+#ph{background:#f4eefc;border:11px solid #23104a;border-radius:54px;height:650px;max-height:82svh;min-height:590px;display:flex;flex-direction:column;overflow:hidden;transform:rotate(4deg);box-shadow:-26px 30px 0 #d9561c;transition:transform .5s}#ph:hover,#ph:focus-within{transform:none}
+#scr{flex:1;padding:26px 22px 10px;overflow:auto;scrollbar-width:none}#scr small{font-size:15px}#bal{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.pots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.pt{border:0;border-radius:22px;height:112px;text-align:left;padding:14px 16px;position:relative;overflow:hidden;background:#fff;font-weight:600}.pt i{position:absolute;inset:auto 0 0;height:var(--f);background:var(--c);transition:height .5s cubic-bezier(.3,1.5,.5,1)}.pt span,.pt b{position:relative;display:block}.pt b{font-size:25px;letter-spacing:-.03em}
+.rw{display:flex;justify-content:space-between;padding:10px 0;font-weight:500}.rw b{font-weight:700}
+.tb{display:flex;background:#fff;padding:8px}.tb button{flex:1;border:0;background:none;height:52px;border-radius:18px;font-weight:650}.tb [aria-pressed=true]{background:#23104a;color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp button{height:58px;border:0;border-radius:18px;background:#fff;font-size:24px;font-weight:650}.kp button:active{background:#ffb48f}
+.chart{display:flex;align-items:flex-end;gap:9px;height:210px;margin:20px 0}.chart div{flex:1;background:#8c5cf6;border-radius:12px 12px 4px 4px;font-size:14px;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-weight:700}
+#why{background:#f4eefc;padding:14vh 0;border-radius:60px 60px 0 0}#why h2,#pr h2{font-size:clamp(36px,5.4vw,80px);letter-spacing:-.06em;line-height:.94;font-weight:800}
+.big{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:50px}.big div{border-radius:34px;padding:30px;font-size:19px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}.big b{font-size:32px;letter-spacing:-.04em;line-height:1}
+#pr{background:#8c5cf6;color:#fff;padding:13vh 20px;text-align:center}#pr p{font-size:21px;margin:20px auto 30px;max-width:40ch}footer{background:#23104a;color:#fff;padding:34px 20px;text-align:center}
+@media(max-width:900px){#hh{grid-template-columns:1fr;gap:20px}#ph{width:min(380px,100%);margin:auto;max-height:none}.big div{grid-column:1/-1!important;min-height:190px}}
+</style>
+</head>
+<body>
+<section id="h"><div class="in"><header><a href="#">pocketful</a><a class="gt" href="#pr">Get the app</a></header><div id="hh"><div><h1>Money in pots. Nerves in peace.</h1><p class="l">Split your pay the second it lands. The phone works, so try spending some.</p><a class="gt" href="#pr">Get the app</a></div>
+<div id="ph"><div id="scr" aria-live="polite"></div><div class="tb" role="group" aria-label="App screens"><button>Pots</button><button>Spend</button><button>Week</button></div></div></div></div></section>
+<section id="why"><div class="in"><h2>Rent can’t be brunch</h2><div class="big"><div style="grid-column:span 4;background:#ffcf5c"><b>Payday splits itself</b><span>Set it once. Rent, food and fun each get their share before you wake up.</span></div><div style="grid-column:span 2;background:#23104a;color:#fff"><b>Lock a pot</b><span>Give the key to a friend. Really.</span></div><div style="grid-column:span 2;background:#ff7a3d"><b>Round-ups</b><span>Every coffee leaves small change in Holiday.</span></div><div style="grid-column:span 4;background:#fff"><b>Shared pots for shared flats</b><span>Bills come out of one place, and nobody has to send the message.</span></div></div></div></section>
+<section id="pr"><h2>Free. Then $3 if you share.</h2><p>One person, unlimited pots, no charge. Shared pots cost $3 a month for the whole household.</p><a class="gt" href="#">Back to the phone</a></section><footer>Pocketful is an invented app. Balances are samples.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+let bal=1284.5,tab=0,amt='',sel=1;const pots=[['Rent',620,800,'#8c5cf6'],['Food',212,300,'#ffcf5c'],['Fun',96.5,200,'#ff7a3d'],['Holiday',356,900,'#6fd6b8']],log=[['Corner bakery',6.4,'Food'],['Tram pass',24,'Fun'],['Green grocer',31.2,'Food']],f=n=>'$'+n.toFixed(2);
+const S=[()=>`<small>Total in pots</small><div id="bal">${f(pots.reduce((a,p)=>a+p[1],0))}</div><div class="pots">${pots.map((p,i)=>`<button class="pt" data-p="${i}" style="--c:${p[3]};--f:${p[1]/p[2]*100}%"><i></i><span>${p[0]}</span><b>${f(p[1])}</b></button>`).join('')}</div>${log.slice(0,4).map(l=>`<div class="rw"><span>${l[0]}</span><b>−${f(l[1])}</b></div>`).join('')}`,
+()=>`<small>Spend from ${pots[sel][0]}</small><div id="bal">$${amt||'0'}</div><p style="margin:2px 0 14px">${f(pots[sel][1])} left in this pot</p><div class="kp">${[1,2,3,4,5,6,7,8,9,'.',0,'Del'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><button class="gt" id="pay" style="width:100%;border:0;margin-top:12px">Pay</button>`,
+()=>`<small>Spent this week</small><div id="bal">${f(log.reduce((a,l)=>a+l[1],90))}</div><div class="chart">${[30,55,22,70,95,48,Math.min(100,20+log.slice(0,-3).reduce((a,l)=>a+l[1],0))].map((v,i)=>`<div style="height:${v}%">${'MTWTFSS'[i]}</div>`).join('')}</div><p>Friday did the damage again.</p>`];
+const draw=()=>{$('#scr').innerHTML=S[tab]();$$('.tb button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab))};
+$$('.tb button').forEach((b,i)=>b.onclick=()=>{tab=i;draw()});$('#scr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){sel=+b.dataset.p;tab=1}else if(b.id==='pay'){const v=Math.min(+amt||0,pots[sel][1]);if(v){pots[sel][1]-=v;log.unshift(['You, just now',v,'']);amt='';tab=0}}else if(b.dataset.k==='Del')amt=amt.slice(0,-1);else if(amt.length<6&&!(b.dataset.k==='.'&&amt.includes('.')))amt+=b.dataset.k;draw()};draw();
+}
+</script>
+</body>
+</html>

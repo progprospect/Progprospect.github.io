@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farther small-group travel</title>
+<meta name="claude:search" content="A sample website design for Farther small-group travel, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Outfit;color:#1d1440;background:#160f33}
+#mt{height:230vh}.st{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#ffb59c,#ffd9b8 55%,#fff0dc)}.st svg{position:absolute;left:-3%;bottom:0;width:106%;height:100%;max-width:none;will-change:transform}
+header{position:absolute;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px 30px;font-weight:600;font-size:20px}header a{text-decoration:none}
+h1{position:absolute;left:0;right:0;top:9vh;text-align:center;font-weight:800;font-size:20vw;line-height:.8;letter-spacing:-.065em;color:#fff}
+#su{position:absolute;border-radius:50%;width:22vh;height:22vh;background:#ff5a4f;left:62%;top:20vh}
+#tr{background:#160f33;color:#fff;padding:4vh 0 12vh}#tr h2{font-weight:600;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.045em;max-width:17ch;margin-bottom:50px}
+.t{display:grid;grid-template-columns:90px 1.2fr 1fr 170px;gap:24px;align-items:center;padding:18px 0;border-top:1px solid #ffffff40;font-size:18px}.t b{font-size:clamp(26px,3vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}.t svg{height:64px;width:100%}.t button{height:52px;border-radius:26px;border:0;background:#ff5a4f;color:#160f33;font-weight:650}
+.s{display:flex;gap:4px;flex-wrap:wrap}.s i{width:12px;height:12px;border-radius:50%;background:#fff}.s i.e{background:none;box-shadow:inset 0 0 0 2px #fff}
+#ab{background:#ffb59c;padding:13vh 0}#ab p{font-weight:500;font-size:clamp(27px,3.8vw,54px);line-height:1.08;letter-spacing:-.035em;max-width:24ch}footer{background:#ffb59c;padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:800px){.t{grid-template-columns:1fr auto;gap:12px}.t svg{display:none}.t>:first-child{display:none}h1{top:20vh;font-size:23vw}}
+</style>
+</head>
+<body>
+<section id="mt"><div class="st"><div id="su"></div><h1>farther</h1><header><a href="#">Walks for ten</a><a href="#tr">2027 trips</a></header></div></section>
+<section id="tr"><div class="in"><h2>Six routes, ten people each, one guide who grew up there</h2><div id="ls"></div></div></section><section id="ab"><div class="in"><p>We carry the tents. You carry water, a jumper and an opinion about cheese.</p></div></section><footer>Sample trips to invented places.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const C=['#f79a94','#dd7690','#a9548b','#6f3b7d','#40265f','#160f33'],st=$('.st');
+C.forEach((c,i)=>{const seed=i*2.3+.6;let d='M0 700';for(let x=0;x<=1200;x+=12){const y=385+i*49-(135-i*14)*(Math.abs(Math.sin(x*.0052+seed))*.8+Math.abs(Math.sin(x*.0137+seed*3))*.34+Math.sin(x*.07+seed)*.035);d+=`L${x} ${y.toFixed(1)}`}d+='L1200 700Z';let tr='';if(i>3)for(let x=0;x<1200;x+=i===5?17:12){const y=385+i*49-(135-i*14)*(Math.abs(Math.sin(x*.0052+seed))*.8+Math.abs(Math.sin(x*.0137+seed*3))*.34)+8,h=(i===5?34:18)*(1+Math.sin(x*3)*.35);tr+=`M${x-h*.2} ${y}L${x} ${y-h}L${x+h*.2} ${y}Z`}
+st.insertAdjacentHTML('beforeend',`<svg class="ly" style="z-index:${i+1}" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice"><path d="${d}${tr}" fill="${c}"/>${i===4?'<g transform="translate(700 470)"><path d="M-18 8L0 -20L18 8Z" fill="#ffd9b8"/><path d="M0 -20V8" stroke="#40265f" stroke-width="2"/></g>':''}</svg>`)});
+const ly=$$('.ly');let mx=0;const dr=p=>{ly.forEach((l,i)=>l.style.transform=`translate(${mx*(i+1)*-7}px,${p*(34-i*6.6)}vh)`);$('h1').style.transform=`translateY(${p*42}vh)`;$('#su').style.transform=`translateY(${p*52}vh)`};let P0=0;pin($('#mt'),p=>{P0=p;dr(p)});addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;dr(P0)});
+$('#ls').innerHTML=[['Mar','The Salt Stair','6 days, 71 km',7,.4],['Apr','Orchard Pass','5 days, 48 km',10,.2],['Jun','Nine Lakes','9 days, 122 km',4,.7],['Jul','The Shepherd Road','7 days, 90 km',6,.5],['Sep','Fire Larches','6 days, 66 km',2,.35],['Oct','Down to the Sea','8 days, 110 km',9,.9]].map((t,k)=>`<div class="t"><span>${t[0]}</span><div><b>${t[1]}</b><div>${t[2]}</div><div class="s" role="img" aria-label="${t[3]} of 10 places taken" style="margin-top:8px">${Array.from({length:10},(_,i)=>`<i class="${i<t[3]?'':'e'}"></i>`).join('')}</div></div><svg viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M0 ${60}${Array.from({length:31},(_,i)=>`L${i*10} ${(56-46*Math.abs(Math.sin(i*.17*(1+t[4])+k))*(.5+t[4]/2)-4*Math.sin(i*2)).toFixed(1)}`).join('')}" fill="none" stroke="#ff8f80" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><button>${t[3]>9?'Join waitlist':'Hold a place'}</button></div>`).join('');$('#ls').onclick=e=>{if(e.target.tagName==='BUTTON')e.target.textContent='Held (demo)'};
+}
+</script>
+</body>
+</html>

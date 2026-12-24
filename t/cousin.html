@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loud Cousin</title>
+<meta name="claude:search" content="A sample website design for Loud Cousin, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Rubik;font-weight:500;color:#10100f;background:#ffc9ec}
+#h{height:100svh;min-height:620px;position:relative;overflow:hidden;background:#0c8f5a}header{position:absolute;z-index:80;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px 26px;color:#fff;font-weight:700;font-size:19px}header a{text-decoration:none}
+h1{position:absolute;inset:0;display:grid;place-content:center;font-family:"Climate Crisis";font-weight:400;font-size:17.5vw;line-height:.84;text-align:center;color:#ffc9ec;user-select:none}
+.k{position:absolute;touch-action:none;cursor:grab;border:0;background:none;padding:0;width:var(--w);filter:drop-shadow(0 5px 0 #0004);transition:filter .15s}.k:active{cursor:grabbing;filter:drop-shadow(0 20px 8px #0005)}.k svg{width:100%;pointer-events:none;overflow:visible}.k text{font-family:Rubik;font-weight:800;text-anchor:middle}
+#w{padding:12vh 26px}#w li{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:5px solid;padding:10px 0;font-family:"Climate Crisis";font-size:clamp(26px,6.4vw,100px);line-height:1.1}#w li i{width:clamp(60px,11vw,170px);aspect-ratio:3/2;background:var(--b)}#w li:hover{background:#ff5b1f;padding-inline:16px}#w p{font-size:clamp(24px,3vw,42px);line-height:1.12;letter-spacing:-.03em;max-width:26ch;margin-bottom:7vh}
+#c{background:#2b3bff;color:#fff;padding:13vh 26px}#c h2{font-family:"Climate Crisis";font-weight:400;font-size:clamp(38px,9vw,150px);line-height:.9}#c a{display:inline-block;margin-top:34px;font-size:clamp(22px,3vw,42px)}footer{background:#2b3bff;color:#fff;padding:10px 26px}
+</style>
+</head>
+<body>
+<section id="h"><header><a href="#">Loud Cousin</a><a href="#c">Say something</a></header><h1><span>LOUD</span><span>COUSIN</span></h1></section>
+<section id="w"><p>We make brands for people who get told to turn it down. Go on, move the stickers.</p><ul><li style="--b:radial-gradient(circle at 30% 50%,#2b3bff 28%,#ffe600 29%)"><span>Pickle Bank</span><i></i></li><li style="--b:repeating-linear-gradient(45deg,#ff5b1f 0 14px,#fff 14px 28px)"><span>Mum’s Taxi</span><i></i></li><li style="--b:conic-gradient(#0c8f5a 25%,#ffe600 0 50%,#0c8f5a 0 75%,#ffe600 0) 0 0/40px 40px"><span>Night Bus</span><i></i></li><li style="--b:radial-gradient(circle,#ff2d6f 5px,#10100f 6px) 0 0/22px 22px"><span>Damp</span><i></i></li><li style="--b:linear-gradient(#ffe600 50%,#2b3bff 0)"><span>Two Spoons</span><i></i></li></ul></section>
+<section id="c"><h2>GOT A QUIET BRAND?</h2><a href="mailto:oi@loudcousin.example">oi@loudcousin.example</a></section><footer>Sample studio. Those clients do not exist, sadly.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const burst=(n,a,b)=>'M'+Array.from({length:n*2},(_,i)=>{const r=i%2?a:b,t=i/n*Math.PI;return`${(100+Math.cos(t)*r).toFixed(1)} ${(100+Math.sin(t)*r).toFixed(1)}`}).join('L')+'Z',tx=(y,s,t,c)=>`<text x="100" y="${y}" font-size="${s}" fill="${c}">${t}</text>`,o='stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"';
+const K=[[12,16,190,-12,`<path d="${burst(16,76,98)}" fill="#ff5b1f" ${o}/>${tx(94,38,'MAKE IT','#fff')}${tx(130,38,'WORSE','#fff')}`],[72,10,170,9,`<circle cx="100" cy="100" r="92" fill="#ffe600" ${o}/><circle cx="70" cy="78" r="11"/><circle cx="130" cy="78" r="11"/><path d="M52 112Q100 176 148 112Z" fill="#10100f"/><path d="M78 134Q100 172 122 134Q100 122 78 134Z" fill="#ff2d6f"/>`],[8,64,180,8,`<rect x="4" y="50" width="192" height="100" rx="50" fill="#2b3bff" ${o}/>${tx(114,42,'bigger','#fff')}`],[78,60,190,-8,`<path d="M100 184C-20 104 20 22 72 26Q94 28 100 54Q106 28 128 26C180 22 220 104 100 184Z" fill="#ff2d6f" ${o}/>${tx(110,31,'love it,','#fff')}${tx(140,31,'hate it','#fff')}`],[42,76,150,14,`<path d="M100 6L190 184H10Z" fill="#ffc9ec" ${o}/>${tx(166,76,'!','#10100f')}`],[44,8,150,-6,`<path d="M60 8H140V96H186L100 192L14 96H60Z" fill="#10100f" ${o}/>${tx(98,30,'nope','#ffe600')}`],[26,40,130,20,`<path d="M100 10C130 60 190 60 190 110S140 190 100 190S10 160 10 110S70 60 100 10Z" fill="#76d7ff" ${o}/><circle cx="76" cy="112" r="9"/><circle cx="124" cy="112" r="9"/><path d="M84 144Q100 130 116 144" stroke="#10100f" stroke-width="7" fill="none"/>`]];
+const h=$('#h');let z=10;h.insertAdjacentHTML('beforeend',K.map((k,i)=>`<button class="k" aria-label="Sticker, drag to move" style="left:${k[0]}%;top:${k[1]}%;--w:${innerWidth<700?k[2]*.62:k[2]}px;z-index:${i};rotate:${k[3]}deg"><svg viewBox="0 0 200 200">${k[4]}</svg></button>`).join(''));
+$$('.k').forEach((e,i)=>{let x=0,y=0,sx,sy,r=K[i][3];const mv=()=>e.style.translate=`${x}px ${y}px`;e.onpointerdown=q=>{e.setPointerCapture(q.pointerId);sx=q.clientX-x;sy=q.clientY-y;e.style.zIndex=++z;e.style.scale=1.12};e.onpointermove=q=>{if(sx==null)return;const nx=q.clientX-sx;r+=(nx-x)*.12;e.style.rotate=r+'deg';x=nx;y=q.clientY-sy;mv()};e.onpointerup=e.onpointercancel=()=>{sx=null;e.style.scale=1};e.onkeydown=q=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[q.key];if(d){q.preventDefault();x+=d[0];y+=d[1];mv()}}});
+}
+</script>
+</body>
+</html>

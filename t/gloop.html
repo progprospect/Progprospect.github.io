@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gloop</title>
+<meta name="claude:search" content="A sample website design for Gloop, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Fredoka;font-weight:500;color:#5a1238;background:#ffd3e4}
+#h .in{min-height:100svh;display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;gap:20px;align-items:end;position:relative}header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 0;font-size:20px;font-weight:600}header a{text-decoration:none}
+h1{font-family:"Bagel Fat One";font-weight:400;font-size:clamp(60px,9vw,140px);line-height:.8;color:#ff3d7f;align-self:center}#cn{width:100%;height:88svh;overflow:visible}
+#fl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-self:center}#fl button{border:0;background:none;font-size:15px;line-height:1.15;display:grid;justify-items:center;gap:6px}#fl i{width:clamp(56px,6.4vw,84px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset -8px -10px 0 #0000001c,inset 8px 9px 0 #fff6;transition:transform .2s cubic-bezier(.3,2,.5,1)}#fl button:hover i{transform:scale(1.12) rotate(8deg)}
+#to{font-size:20px;margin-top:24px}#to b{display:block;font-family:"Bagel Fat One";font-weight:400;font-size:46px;line-height:1;color:#5a1238}.b{border:0;border-radius:30px;height:54px;padding:0 22px;background:#5a1238;color:#fff;font-weight:600;margin:14px 6px 0 0}.b.l{background:#fff;color:#5a1238}
+.s{animation:dr .55s cubic-bezier(.3,1.5,.5,1)}@keyframes dr{from{transform:translateY(-400px)}}
+.drp{width:100%;height:110px;margin-bottom:-1px}#w{background:#7ed6c1;padding:4vh 0 12vh}h2{font-family:"Bagel Fat One";font-weight:400;font-size:clamp(42px,7vw,110px);line-height:.88}#w .g{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}#w li{font-size:clamp(20px,2.2vw,30px);padding:10px 0;font-weight:600;line-height:1.15}
+#v{background:#ffe66b;padding:12vh 20px;text-align:center}#v p{font-size:22px;margin:18px auto 0;max-width:34ch}footer{background:#ffe66b;text-align:center;padding:10px 20px}
+@media(max-width:860px){#h .in{grid-template-columns:1fr 1fr;padding-top:76px;align-items:start}h1{grid-column:1/-1}#cn{height:60svh}#w .g{grid-template-columns:1fr}#fl{grid-column:1/-1;grid-template-columns:repeat(5,1fr);gap:10px 4px;padding-bottom:90px}#fl button{font-size:13px;justify-items:center}#fl i{width:50px}#cn{height:50svh}}
+</style>
+</head>
+<body>
+<section id="h"><div class="in"><header><a href="#">Gloop</a><a href="#v">Find the van</a></header><div><h1>Pile it up</h1><div id="to" aria-live="polite"></div><button class="b" id="od">Order this one</button><button class="b l" id="un">Lick the top off</button></div><svg id="cn" viewBox="0 0 440 820" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Your ice cream cone"></svg><div id="fl" role="group" aria-label="Add a scoop"></div></div></section>
+<svg class="drp" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#7ed6c1" d="M0 110V60C40 20 80 20 110 60S170 100 210 50S300 0 350 50S420 90 470 60S560 10 610 50S700 104 740 60S830 10 890 50S960 96 1010 50S1120 10 1200 60V110Z"/></svg>
+<section id="w"><div class="in g"><h2>Churned at five in the morning</h2><ul><li>Milk from eleven cows. We know their names.</li><li>Fruit goes in the day it is picked.</li><li>Four of the nine have no dairy at all.</li><li>If it runs out, it runs out.</li></ul></div></section>
+<section id="v"><h2>Listen for the bell</h2><p>Saturday at the duck pond, Sunday on Mill Green. Weekdays at the shop until ten.</p></section><footer>Sample shop. No cows were invented without their consent.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const F=[['Strawberry','#ff8fae',3],['Pistachio','#b7d682',3.5],['Mango','#ffb52e',3],['Blueberry','#7f78d2',3],['Burnt sugar','#c97b3a',3.5],['Mint chip','#8fe0c2',3],['Vanilla','#fff0c2',2.5],['Chocolate','#6b3a28',3],['Beetroot','#c2185b',4]];let st=[0,6,5];
+const sc=(i,k,n)=>{const f=F[i],s=1-Math.min(.35,n*.02)*k/n*.6,y=505-k*92*(n>6?6/n*.98:1),w=Math.sin(k*2.1)*(k*3.2);let e='';for(let q=0;q<9;q++)e+=i===5||i===4?`<rect x="${Math.cos(q*2.4)*70}" y="${-50+Math.sin(q*2.4)*44}" width="14" height="6" rx="3" transform="rotate(${q*40} ${Math.cos(q*2.4)*70} ${-50+Math.sin(q*2.4)*44})" fill="#4a2417"/>`:'';return`<g transform="translate(${220+w} ${y}) scale(${s})"><g class="${k===n-1?'s':''}"><path d="M-116 0C-124 -80 -70 -132 0 -132S124 -80 116 0C122 22 98 30 88 14C78 40 50 38 44 16C32 44 2 42 -6 18C-20 42 -48 36 -54 14C-66 36 -112 28 -116 0Z" fill="${f[1]}"/><path d="M-84 -40C-82 -80 -50 -104 -20 -108" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" opacity=".6"/><path d="M114 -10C110 -70 70 -118 20 -130C60 -90 80 -50 70 14Q90 30 114 -10Z" fill="#000" opacity=".07"/>${e}</g></g>`};
+const d=()=>{const n=st.length;$('#cn').innerHTML=`<defs><pattern id="w" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="#f0ae5a"/><path d="M0 0H34M0 0V34" stroke="#c97b2f" stroke-width="7"/></pattern></defs><path d="M112 500H328L228 810Q220 822 212 810Z" fill="url(#w)"/><path d="M100 486H340L330 530H110Z" fill="#d98f3f"/>`+st.map((i,k)=>sc(i,k,n)).join('');$('#to').innerHTML=n?`<b>$${st.reduce((a,i)=>a+F[i][2],1).toFixed(2)}</b>${n} ${n===1?'scoop':'scoops'}${n>6?'. Your funeral.':n>4?'. Brave.':', cone included'}`:'<b>$1.00</b>Just a cone. Sad.';$('#od').textContent='Order this one'};
+$('#fl').innerHTML=F.map((f,i)=>`<button data-i="${i}" style="--c:${f[1]}"><i></i>${f[0]}</button>`).join('');$('#fl').onclick=e=>{const b=e.target.closest('button');if(b&&st.length<9){st.push(+b.dataset.i);d()}};$('#un').onclick=()=>{st.pop();d()};$('#od').onclick=e=>e.target.textContent='Ordered (demo)';d();
+}
+</script>
+</body>
+</html>

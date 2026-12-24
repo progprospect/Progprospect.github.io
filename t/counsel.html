@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Counsel</title>
+<meta name="claude:search" content="A sample website design for Meridian Counsel, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Newsreader,serif;background:#fff;color:#2a0716;font-size:19px}
+#ask{min-height:100svh;background:#5c0f2e;color:#fff;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;padding:26px 0;font-size:21px}header a{text-decoration:none}
+#ask form{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0 110px}
+h1{font-weight:400;font-size:clamp(36px,6.2vw,92px);line-height:1.16;letter-spacing:-.03em}
+h1 select{appearance:none;border:0;border-bottom:3px solid #f3b9c6;background:transparent;color:#f3b9c6;font:italic 400 1em Newsreader,serif;letter-spacing:-.03em;padding:0 .08em;max-width:100%;cursor:pointer;field-sizing:content;line-height:1.1}h1 option{font-size:18px;color:#2a0716;background:#fff}
+#an{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:30px;align-items:end;margin-top:7vh;border-top:1px solid #ffffff55;padding-top:22px}#an b{display:block;font-weight:500;font-size:23px;line-height:1.2}
+.b{background:#fff;color:#5c0f2e;border:0;padding:0 28px;height:56px;font-size:20px;text-decoration:none;display:grid;place-items:center}
+#ppl{padding:15vh 0;display:grid;grid-template-columns:1fr 2fr;gap:6vw}h2{font-weight:400;font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.02em}
+#ppl li{padding:26px 0;border-top:1px solid #2a071644;display:grid;grid-template-columns:1fr 1.4fr;gap:26px}#ppl li b{font-weight:500;font-size:26px;line-height:1.1}#ppl li.hit{background:#f3b9c6;padding-inline:20px;margin-inline:-20px}
+#fee{background:#f3b9c6;padding:13vh 0}#fee p{font-size:clamp(26px,3.4vw,46px);line-height:1.2;max-width:28ch;letter-spacing:-.02em}
+footer{padding-top:44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+@media(max-width:860px){#an,#ppl,#ppl li{grid-template-columns:1fr;gap:14px}}
+</style>
+</head>
+<body>
+<section id="ask"><header class="in"><a href="#">Meridian Counsel</a><a href="tel:+15550142">555 0142</a></header>
+<form class="in" data-done="Request sent in this demo. On your site it reaches the lawyer directly."><h1>I am <label><select id="who" aria-label="Who you are"><option>a founder<option>an employee<option>a landlord<option>a family</select></label> and I need help with <label><select id="what" aria-label="What you need"></select></label></h1>
+<div id="an" aria-live="polite"><p>You would speak to<b id="n1"></b></p><p>First step<b id="n2"></b></p><p>First meeting<b id="n3"></b></p><button class="b">Ask for a call</button></div></form></section>
+<section id="ppl" class="in"><h2>Four partners. You always deal with one of them.</h2><ul id="pp"></ul></section>
+<section id="fee"><div class="in"><p>We agree a fixed fee in writing before any work starts. If the work grows, we ask first.</p></div></section>
+<footer class="in"><p>11 Assize Court, second floor</p><p>Monday to Friday, 8:30 to 18:00</p><p>General information only, not legal advice.</p></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const M={'a founder':[['a shareholder split',0,'Send us the shareholder agreement','Free, 30 minutes'],['a supplier contract',1,'We read it and mark the risks','$180, within 2 days'],['hiring my first team',2,'A set of contracts you can reuse','Free, 30 minutes']],'an employee':[['a redundancy offer',2,'Do not sign yet. Send us the letter','Free, same day'],['a non-compete clause',2,'We tell you what it really stops','$120, within 3 days']],'a landlord':[['a tenant dispute',3,'Gather the lease and the messages','$150, within 2 days'],['selling a building',3,'We order the title search','Free, 30 minutes']],'a family':[['a will',1,'A one-page list of what you own','$180, one hour'],['an inheritance',1,'Send us the will if you have it','Free, 45 minutes']]};
+const N=[['Adaeze Whitlock','Company and shareholder disputes. Settles more than she litigates.'],['Tomas Brandreth','Contracts, wills and estates. Writes in short sentences.'],['Priyanka Solheim','Employment, for both sides of the table.'],['Hugh Castellane','Property, leases and planning.']];
+$('#pp').innerHTML=N.map(n=>`<li><b>${n[0]}</b><span>${n[1]}</span></li>`).join('');
+const fill=()=>{$('#what').innerHTML=M[$('#who').value].map((m,i)=>`<option value="${i}">${m[0]}`).join('');res()},res=()=>{const m=M[$('#who').value][$('#what').value];$('#n1').textContent=N[m[1]][0];$('#n2').textContent=m[2];$('#n3').textContent=m[3];$$('#pp li').forEach((l,i)=>l.classList.toggle('hit',i===m[1]))};
+$('#who').onchange=fill;$('#what').onchange=res;fill();
+}
+</script>
+</body>
+</html>

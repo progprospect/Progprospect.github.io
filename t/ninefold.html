@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninefold</title>
+<meta name="claude:search" content="A sample website design for Ninefold, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Marcellus,serif;color:#f2e3d5;background:#3a1218}
+#c{height:1000vh}.st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr min(64svh,44vw) 1fr;align-items:center;gap:40px;padding:0 40px}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:28px 40px;font-size:20px}header a{text-decoration:none}
+#pl{width:100%;overflow:visible;filter:drop-shadow(0 34px 26px #16040788)}h1{font-weight:400;font-size:clamp(34px,4vw,62px);line-height:1.02;text-align:right}#ds{font-size:20px;line-height:1.55;max-width:26ch}
+#ct{position:absolute;left:40px;right:40px;bottom:86px;display:flex;justify-content:center;gap:10px}#ct i{width:13px;height:13px;border-radius:50%;border:1.5px solid}#ct i.on{background:#f2e3d5}
+#bk{background:#f2e3d5;color:#3a1218;padding:16vh 40px;display:grid;grid-template-columns:1fr 1fr;gap:6vw}h2{font-weight:400;font-size:clamp(38px,4.8vw,72px);line-height:1}#bk p{font-size:19px;margin-bottom:16px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form input,form select,form button{height:58px;border:1px solid #3a1218;background:none;padding:0 16px;width:100%}form button{grid-column:1/-1;background:#3a1218;color:#f2e3d5}footer{background:#f2e3d5;color:#3a1218;padding:10px 40px}
+@media(max-width:820px){.st{grid-template-columns:1fr;align-content:center;gap:18px;padding:0 20px;text-align:center}#pl{width:min(76vw,44svh);margin:auto}h1{text-align:center}#ds{margin:auto;font-size:18px;min-height:5em}#bk{grid-template-columns:1fr;padding-inline:20px}header{padding:22px 20px}}
+</style>
+</head>
+<body>
+<section id="c"><div class="st"><header><a href="#">Ninefold</a><a href="#bk">Take a seat</a></header><h1 id="nm"></h1><svg id="pl" viewBox="-250 -250 500 500" role="img" aria-label="The current course, seen from above"></svg><p id="ds" aria-live="polite"></p><div id="ct" aria-hidden="true"></div></div></section>
+<section id="bk"><div><h2>Nine courses, eighteen seats, one sitting</h2></div><div><p>Dinner begins at 19:30, Wednesday to Saturday, and takes about three hours. $165 each, with a glass at the start. Tell us about allergies when you book.</p><form data-done="This is a demo booking. No table is held."><input id="d" type="date" aria-label="Date" required><select id="g" aria-label="Guests"><option>1 guest<option selected>2 guests<option>3 guests<option>4 guests</select><button>Ask for a table</button></form></div></section><footer>Sample restaurant and menu.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i,i/n*Math.PI*2)).join(''),c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const D=[['Oyster, green apple','One bite, very cold. The shell is the spoon.','#e9e4da',`<path d="M-70 30C-90 -50 -10 -100 50 -70S90 40 30 70S-55 80 -70 30Z" fill="#7c8088"/><path d="M-52 26C-66 -36 -6 -78 40 -54S70 30 24 54S-42 64 -52 26Z" fill="#dfe3e6"/><path d="M-30 16C-34 -20 0 -44 24 -30S40 18 12 32S-26 40 -30 16Z" fill="#b9b3a6"/>${R(9,(i)=>`<rect x="${-20+i*5}" y="${-14+(i*13)%30}" width="7" height="7" fill="#b7d66a" transform="rotate(${i*31} ${-20+i*5} 0)"/>`)}`],
+['Bread, burnt butter','Baked at six o’clock. The butter took longer.','#2d2a2b',c(-20,0,84,'#a8652c')+c(-20,0,72,'#c98743')+`<path d="M-76 -10Q-20 -46 36 -10M-70 22Q-20 -10 30 22" stroke="#f0d3a0" stroke-width="7" fill="none"/>`+c(92,56,28,'#f3d683')+`<path d="M78 56q14 -14 28 0" stroke="#8a5a22" stroke-width="5" fill="none"/>`],
+['Tomato water, basil oil','Clear as a window and tastes like August.','#dfe9ec',c(0,0,120,'#f4d9b4')+R(26,(i)=>c(Math.cos(i*2.4)*(16+i*3.7),Math.sin(i*2.4)*(16+i*3.7),3+i%5,'#5f9a3c'))+c(20,-12,18,'#e2452f')+c(-34,30,13,'#f0a02c')],
+['Carrot, cooked like meat','Four hours over coals, then carved at the table.','#c7b6a2',`<g transform="rotate(-28)"><path d="M-120 -18Q0 -46 112 -8Q122 0 112 8Q0 46 -120 18Z" fill="#d9641e"/>${R(8,i=>`<path d="M${-90+i*24} -24q6 24 0 48" stroke="#7a2c0c" stroke-width="5" fill="none"/>`)}<path d="M-120 0q-40 -30 -60 -14M-120 0q-46 0 -66 18" stroke="#547a35" stroke-width="7" fill="none"/></g>`],
+['Trout, beurre blanc','From the lake you can see if you lean.','#ece6dc',c(0,10,112,'#f3dc9c')+`<path d="M-90 20C-60 -50 60 -56 96 -6C60 46 -50 60 -90 20Z" fill="#ee8f6d"/>${R(7,i=>`<path d="M${-62+i*22} -26q14 32 0 62" stroke="#f9c7ae" stroke-width="5" fill="none"/>`)}${R(12,(i,a)=>c(Math.cos(a)*92,10+Math.sin(a)*92,6,'#d8432c'))}`],
+['Duck, sour cherry','Aged twelve days. Pink, crisp and slightly rude.','#26343b',[-1,0,1].map(k=>`<g transform="translate(${k*56} ${k*10}) rotate(-12)"><rect x="-24" y="-62" width="48" height="124" rx="22" fill="#8c3527"/><rect x="-15" y="-53" width="38" height="106" rx="17" fill="#d2605c"/></g>`).join('')+[[-70,86],[6,92],[84,74],[104,-40]].map(q=>c(...q,15,'#7a0f22')).join('')],
+['A small cheese','One cow, one valley, one spoon of quince.','#d8d3c6',`<path d="M-70 50L10 -80L84 50Z" fill="#f3e2b0"/><path d="M-70 50H84V68H-70Z" fill="#d9bd74"/>`+c(6,-14,8,'#d9bd74')+c(26,22,11,'#d9bd74')+c(-22,26,6,'#d9bd74')+c(-96,-40,24,'#c9522c')],
+['Cucumber ice','To make you sit up again.','#f4efe6',c(0,0,62,'#a9cf8c')+c(-14,-16,40,'#c5e2ab')+R(16,(i,a)=>`<ellipse cx="${Math.cos(a)*96}" cy="${Math.sin(a)*96}" rx="17" ry="9" transform="rotate(${i*22.5} ${Math.cos(a)*96} ${Math.sin(a)*96})" fill="#4f8a4a"/>`)],
+['Chocolate, salt, smoke','The lights go down for this one.','#191415',c(0,0,96,'#4a241a')+c(0,0,96,'none','stroke="#e8b04a" stroke-width="5"')+R(5,(i,a)=>`<path d="M0 0Q${Math.cos(a)*60} ${Math.sin(a)*60} ${Math.cos(a+.7)*92} ${Math.sin(a+.7)*92}" stroke="#7a4030" stroke-width="7" fill="none"/>`)+R(22,i=>`<rect x="${Math.cos(i*2.4)*(10+i*3.4)}" y="${Math.sin(i*2.4)*(10+i*3.4)}" width="5" height="5" fill="#fff"/>`)]];
+$('#pl').innerHTML=D.map((d,i)=>`<g class="p">${c(0,0,236,d[2])}${c(0,0,236,'none','stroke="#000" stroke-opacity=".16" stroke-width="4"')}${c(0,0,162,'#000','opacity=".07"')}${c(0,-3,158,d[2])}<g transform="scale(1.12)">${d[3]}</g></g>`).join('');$('#ct').innerHTML=D.map(()=>'<i></i>').join('');const ps=$$('.p');let o=-1;
+pin($('#c'),p=>{const f=p*8;ps.forEach((g,i)=>{const t=f-i,e=t<0?Math.pow(clamp(-t*1.7-.35),.8):0,q=t>0?clamp(t*1.7-.35):0;g.setAttribute('transform',`translate(${e*900-q*q*900} 0) rotate(${e*160-q*160})`);g.style.display=Math.abs(t)>1.1?'none':''});const i=Math.round(f);if(i!==o){o=i;$('#nm').textContent=D[i][0];$('#ds').textContent=D[i][1];$$('#ct i').forEach((e,k)=>e.classList.toggle('on',k<=i))}});
+}
+</script>
+</body>
+</html>

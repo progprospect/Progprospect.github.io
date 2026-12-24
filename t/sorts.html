@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorts Type Foundry</title>
+<meta name="claude:search" content="A sample website design for Sorts Type Foundry, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Anybody;background:#fff;color:#000;font-variation-settings:normal}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;padding:22px 28px;font-weight:600}header a{text-decoration:none}
+#big{height:100svh;position:relative;overflow:hidden;cursor:crosshair;touch-action:pan-y;display:grid;place-items:center}
+#ltr{font-size:min(92vh,62vw);line-height:.8;user-select:none;margin:-.08em 14vw 0 0;white-space:nowrap}
+#rd{position:absolute;left:28px;bottom:92px;font-weight:500;font-size:19px}#rd b{display:inline-block;min-width:3.2ch}
+#abc{position:absolute;right:28px;bottom:92px;display:flex;flex-wrap:wrap;gap:0;max-width:min(400px,46vw);justify-content:flex-end}#abc button{border:0;background:none;width:36px;height:36px;font-size:20px;font-weight:600}#abc button:hover,#abc [aria-pressed=true]{background:#ff6fb1}
+::selection{background:#ff6fb1}
+#ty{background:#ff6fb1;padding:12vh 0}#ty textarea{width:100%;border:0;background:none;resize:none;outline-offset:10px;font-size:clamp(40px,8vw,120px);line-height:1;height:3.1em;font-weight:800}
+#ty label{display:inline-flex;align-items:center;gap:14px;margin:0 34px 14px 0;font-weight:600}
+#fm{padding:12vh 0}#fm li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:2px solid;padding:8px 0;white-space:nowrap;overflow:hidden}#fm li span{font-size:clamp(34px,7vw,104px);line-height:1.15}#fm li em{font-style:normal;font-weight:600}
+footer{padding:40px 0;font-weight:500;font-size:19px}
+@media(max-width:700px){#ltr{font-size:88vw;margin-right:0}#abc{max-width:none;left:20px;right:20px;bottom:130px;justify-content:flex-start}#abc button{width:12.5%}#rd{left:20px;bottom:88px}}
+</style>
+</head>
+<body>
+<header><a href="#">Sorts</a><a href="#fm">Buy Elbow, from $40</a></header>
+<section id="big" aria-label="Move across the letter to change its weight and width"><div id="ltr">g</div><p id="rd">Weight <b id="a">500</b> Width <b id="b">100</b></p><div id="abc"></div></section>
+<section id="ty"><div class="in"><label for="wt">Weight <input id="wt" type="range" min="100" max="900" value="800"></label><label for="wd">Width <input id="wd" type="range" min="50" max="150" value="70"></label><textarea id="tx" aria-label="Type to test Elbow" spellcheck="false">Type here. It stretches further than you think.</textarea></div></section>
+<section id="fm" class="in"><h1 style="font-size:clamp(24px,2.4vw,34px);font-weight:600;max-width:30ch;line-height:1.15;margin-bottom:8vh">Elbow is one file that holds every width from a whisper to a billboard.</h1><ul id="ls"></ul></section>
+<footer class="in">Licences cover print, web and apps for one company. <a href="mailto:type@sorts.example">type@sorts.example</a></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const L=$('#ltr'),set=(x,y)=>{const w=Math.round(mix(100,900,1-y)),d=Math.round(mix(50,150,x));L.style.fontWeight=w;L.style.fontStretch=d+'%';$('#a').textContent=w;$('#b').textContent=d};
+$('#big').onpointermove=e=>set(clamp(e.clientX/innerWidth),clamp(e.clientY/innerHeight));set(.92,.12);
+$('#abc').innerHTML=[...'aegkmqrswy&?258Q'].map(c=>`<button aria-pressed="${c==='g'}">${c}</button>`).join('');$('#abc').onclick=e=>{const b=e.target.closest('button');if(b){L.textContent=b.textContent;$$('#abc button').forEach(q=>q.setAttribute('aria-pressed',q===b))}};
+const up=()=>{$('#tx').style.fontWeight=$('#wt').value;$('#tx').style.fontStretch=$('#wd').value+'%'};$('#wt').oninput=$('#wd').oninput=up;up();
+$('#ls').innerHTML=[['Hairline crowd',100,50,40],['Regular person',400,100,40],['Elbow room',700,120,40],['Wide load',900,150,40]].map(f=>`<li><span style="font-weight:${f[1]};font-stretch:${f[2]}%">${f[0]}</span><em>$${f[3]}</em></li>`).join('')+'<li><span style="font-weight:600;font-stretch:80%">All of it</span><em>$120</em></li>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Orrin</title>
+<meta name="claude:search" content="A sample website design for Maison Orrin, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Jost;color:#3a0f1c;background:#e9b9b4}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0}main,header,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;padding:30px 40px;font-size:19px}header a{text-decoration:none}
+section{min-height:100svh;padding:0 40px;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:"Bodoni Moda";font-weight:400;line-height:.92;letter-spacing:-.035em}h1{font-size:clamp(64px,13vw,210px);display:flex;justify-content:space-between}h2{font-size:clamp(44px,5.6vw,88px)}
+.p{max-width:min(470px,40vw)}.p p{margin-top:22px;font-size:20px}.r{align-items:flex-end}
+#nt{display:grid;gap:4px;margin-top:20px}#nt button{border:0;background:none;text-align:left;padding:10px 0;font-family:"Bodoni Moda";font-style:italic;font-size:32px;border-bottom:1px solid #3a0f1c55}#nt [aria-pressed=true]{font-style:normal;padding-left:18px}
+.b{display:inline-block;margin-top:28px;background:#3a0f1c;color:#fff;padding:18px 34px;text-decoration:none;border:0;font-size:18px}
+footer{padding:20px 40px;text-align:center}@media(max-width:760px){.p{max-width:none;margin-top:auto;margin-bottom:12vh}section{padding:0 20px}h1{font-size:23vw;flex-direction:column;margin-top:auto;margin-bottom:9vh}h2{font-size:40px}header{padding:22px 20px}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas><header><a href="#">Maison Orrin</a><a href="#s">The bottle, $185</a></header><main>
+<section style="min-height:80svh"><h1><span>Nuit</span><span>d’Orrin</span></h1></section>
+<section><div class="p"><h2>A garden after everyone has gone home</h2><p>Warm stone, crushed fig leaf, the end of someone’s cigarette. It opens green and closes like a door.</p></div></section>
+<section class="r"><div class="p"><h2>Three hours, three rooms</h2><div id="nt"></div><p id="nd" aria-live="polite" style="min-height:5em"></p></div></section>
+<section id="s"><div class="p"><h2>Poured, stoppered, numbered</h2><p>50 ml of extrait in cast glass. Bring the bottle back and we refill it for $95, as often as you like.</p><button class="b" id="by">Reserve a bottle</button></div></section></main><footer>Sample fragrance and house, invented for this design.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+<script src="../lib/three.min.js"></script>
+<script>
+{
+const N=[['First, fig leaf','Green, milky and a little bitter. It lasts about twenty minutes.','#b9c79a','#8fae4a'],['Then, tuberose','White petals and warm skin. This is the part people lean in for.','#e9b9b4','#e58a2f'],['Late, smoke','Cedar, tobacco and salt. Still there on your scarf tomorrow.','#b79aa5','#7c2f3c']];
+const r=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true}),sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(30,1,.1,100);r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const bg=new THREE.Color('#e9b9b4'),tb=bg.clone(),li=new THREE.Color('#e58a2f'),tl=li.clone();sc.background=bg;
+/* studio: a small room of light panels, baked once for reflections */
+const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:'#6d4650',side:1})));[[-7,3,2,3,12],[7,2,-1,2,14],[0,9,0,10,3],[2,0,9,1.2,9],[-3,-2,-9,6,6]].forEach(a=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a[3],a[4]),new THREE.MeshBasicMaterial({color:new THREE.Color(5,4.8,4.6),side:2}));m.position.set(a[0],a[1],a[2]);m.lookAt(0,0,0);env.add(m)});sc.environment=new THREE.PMREMGenerator(r).fromScene(env,.03).texture;
+const rr=(w,h,q)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+q,y);s.lineTo(x+w-q,y);s.quadraticCurveTo(x+w,y,x+w,y+q);s.lineTo(x+w,y+h-q);s.quadraticCurveTo(x+w,y+h,x+w-q,y+h);s.lineTo(x+q,y+h);s.quadraticCurveTo(x,y+h,x,y+h-q);s.lineTo(x,y+q);s.quadraticCurveTo(x,y,x+q,y);return s},ex=(w,h,q,d,b)=>{const g=new THREE.ExtrudeGeometry(rr(w,h,q),{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:6,curveSegments:12});g.translate(0,0,-d/2);return g};
+const B=new THREE.Group();sc.add(B);const gl=new THREE.MeshPhysicalMaterial({color:'#fff4ef',roughness:.03,transparent:true,opacity:.3,clearcoat:1,envMapIntensity:1.5,depthWrite:false});
+const lq=new THREE.MeshPhysicalMaterial({color:li,roughness:.12,clearcoat:1,emissive:li,emissiveIntensity:.22});const L=new THREE.Mesh(ex(1.7,1.75,.16,.5,.05),lq);L.position.y=-.3;B.add(L);const O=new THREE.Mesh(ex(2.2,2.7,.24,.95,.1),gl);B.add(O);
+const gd=new THREE.MeshStandardMaterial({color:'#d9a86b',metalness:1,roughness:.22}),nk=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.36,48),gd);nk.position.y=1.6;B.add(nk);const st=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,1),new THREE.MeshPhysicalMaterial({color:'#3a0f1c',roughness:.08,clearcoat:1,flatShading:true}));st.position.y=2.28;B.add(st);
+const lc=document.createElement('canvas');lc.width=512;lc.height=384;const lx=lc.getContext('2d'),lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;const lb=()=>{lx.fillStyle='#fbeee9';lx.fillRect(0,0,512,384);lx.strokeStyle='#3a0f1c';lx.lineWidth=4;lx.strokeRect(20,20,472,344);lx.fillStyle='#3a0f1c';lx.textAlign='center';lx.font='92px "Bodoni Moda"';lx.fillText('Orrin',256,190);lx.font='34px Jost';lx.fillText('Nuit, extrait, 50 ml',256,270);lt.needsUpdate=true};lb();document.fonts.load('92px "Bodoni Moda"').then(lb);const lm=new THREE.Mesh(new THREE.PlaneGeometry(1.25,.94),new THREE.MeshStandardMaterial({map:lt,roughness:.7}));lm.position.set(0,-.25,.6);B.add(lm);
+const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.getContext('2d'),g=sx.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(58,15,28,.55)');g.addColorStop(1,'rgba(58,15,28,0)');sx.fillStyle=g;sx.fillRect(0,0,128,128);const sm=new THREE.Mesh(new THREE.PlaneGeometry(5,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true}));sm.rotation.x=-1.57;sm.position.y=-1.5;sc.add(sm);
+const kl=new THREE.DirectionalLight('#fff',1.6);kl.position.set(-3,5,5);sc.add(kl);let p=0,x=0,ry=0,mx=0;jobs.push(()=>p=clamp(scrollY/(document.documentElement.scrollHeight-innerHeight||1)));
+addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);const fit=()=>{r.setSize(innerWidth,innerHeight,false);cm.aspect=innerWidth/innerHeight;cm.position.set(0,1,innerWidth<760?17:10.5);cm.lookAt(0,innerWidth<760?-1.35:.35,0);cm.updateProjectionMatrix()};fit();addEventListener('resize',fit);
+const f=()=>{const w=innerWidth<760?0:1,X=[0,1.75,-1.75,1.75],i=Math.min(2,p*3|0),t=p*3-i,e=t*t*(3-2*t);x+=(mix(X[i],X[i+1],e)*w-x)*.12;ry+=(p*Math.PI*4+.45+mx*.7-ry)*.1;B.position.x=sm.position.x=x;B.rotation.y=ry;st.position.y=2.28+clamp((p-.75)*4)*.5;bg.lerp(tb,.06);lq.color.lerp(tl,.06);lq.emissive.copy(lq.color);r.render(sc,cm);requestAnimationFrame(f)};f();
+$('#nt').innerHTML=N.map(n=>`<button>${n[0]}</button>`).join('');const pk=i=>{$$('#nt button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#nd').textContent=N[i][1];tb.set(N[i][2]);tl.set(N[i][3])};$$('#nt button').forEach((b,i)=>b.onclick=()=>pk(i));pk(1);$('#by').onclick=e=>e.target.textContent='Reserved (demo)';
+}
+</script>
+</body>
+</html>

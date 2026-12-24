@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halden Rao Architects</title>
+<meta name="claude:search" content="A sample website design for Halden Rao Architects, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Instrument Sans";color:#161616;background:#fff}
+#walk{height:620vh;position:relative}.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#pl{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px 32px;font-weight:600}
+header a{text-decoration:none;padding:10px 0}header nav{display:flex;gap:26px}
+#cap{position:absolute;z-index:3;left:0;bottom:84px;width:min(490px,100%);background:#fff;padding:22px 28px 14px 32px}
+#cap h1{font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.04em;font-weight:500}
+#cap p{margin-top:18px;max-width:34ch;font-size:19px}
+.rm{fill:#fff;transition:fill .4s}.rm.on{fill:#ffd31a}
+#work{padding:18vh 0 10vh}#work li{display:grid;grid-template-columns:1fr 1fr 110px 90px;gap:20px;border-top:2px solid;padding:22px 0;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.02em;align-items:baseline}
+#work li:hover{background:#ffd31a}#work li span:nth-child(n+3){font-size:17px;letter-spacing:0;text-align:right}
+footer{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;padding-top:12vh;font-size:19px}footer a{font-size:clamp(28px,5vw,64px);letter-spacing:-.04em}
+@media(max-width:720px){header{padding:10px 20px;background:#fff}#cap{padding:18px 20px 10px}#work li{grid-template-columns:1fr auto}#work li span:nth-child(2),#work li span:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<section id="walk"><div class="st">
+<header><a href="#">Halden Rao</a><nav><a href="#work">Houses</a><a href="#call">Contact</a></nav></header>
+<svg id="pl" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Floor plan of the Courtyard House"></svg>
+<div id="cap" aria-live="polite"><h1></h1><p></p></div></div></section>
+<section id="work" class="in"><ul>
+<li><span>Courtyard House</span><span>Built around one maple</span><span>212 m²</span><span>2025</span></li>
+<li><span>Row on Finch Lane</span><span>Four homes, one garden</span><span>640 m²</span><span>2024</span></li>
+<li><span>Boat Shed</span><span>Winter store, summer studio</span><span>88 m²</span><span>2023</span></li>
+<li><span>Long Library</span><span>A reading room 40 metres deep</span><span>510 m²</span><span>2021</span></li>
+<li><span>House with No Hall</span><span>Every room opens to another</span><span>164 m²</span><span>2019</span></li></ul></section>
+<footer id="call" class="in"><div><p>Bring a site plan and a list of what annoys you at home.</p><a href="mailto:hello@haldenrao.example">hello@haldenrao.example</a></div><p>Studio 4, Quay Row<br>Open Tuesday to Friday</p></footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const R=[['study',80,80,240,220],['bed',80,300,240,220],['entry',80,520,240,200],['court',320,80,360,360],['kitchen',320,440,360,280],['bath',680,80,200,220],['store',880,80,240,220],['living',680,300,440,420]];
+const door=(x,y,v,f=1)=>v?`<path d="M${x} ${y}v70" stroke="#fff" stroke-width="16"/><path d="M${x} ${y}h${70*f}A70 70 0 0 ${f>0?1:0} ${x} ${y+70}" fill="none" stroke="#161616" stroke-width="2"/>`:`<path d="M${x} ${y}h70" stroke="#fff" stroke-width="16"/><path d="M${x} ${y}v${70*f}A70 70 0 0 ${f>0?0:1} ${x+70} ${y}" fill="none" stroke="#161616" stroke-width="2"/>`;
+let tree='';for(let i=0;i<26;i++){const a=i/26*6.283,r=95+18*Math.sin(i*5);tree+=`<path d="M500 250L${500+r*Math.cos(a)} ${250+r*Math.sin(a)}"/><circle cx="${500+r*Math.cos(a)}" cy="${250+r*Math.sin(a)}" r="12"/>`}
+$('#pl').innerHTML=R.map(r=>`<rect class="rm" id="r-${r[0]}" x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}"/>`).join('')
++`<g stroke="#161616" stroke-width="1.5" fill="none">${Array.from({length:17},(_,i)=>`<path d="M${340+i*20} 90v340" opacity=".12"/>`).join('')}${tree}
+<rect x="400" y="560" width="200" height="60"/><circle cx="430" cy="590" r="13"/><circle cx="470" cy="590" r="13"/><path d="M330 450h340v40H330z"/>
+<rect x="960" y="380" width="70" height="230" rx="10"/><rect x="800" y="440" width="110" height="110" rx="55"/><path d="M700 640h300v60H700z"/>
+<rect x="100" y="330" width="130" height="160"/><path d="M100 375h130M105 335h55v34h-55zM170 335h55v34h-55z"/><rect x="100" y="100" width="60" height="180"/><circle cx="200" cy="190" r="24"/>
+<rect x="700" y="100" width="80" height="170" rx="30"/><circle cx="840" cy="120" r="18"/>${[0,1,2,3,4,5].map(i=>`<path d="M${900+i*36} 90v60"/>`).join('')}</g>`
++`<g fill="none" stroke="#161616" stroke-width="13">${R.map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}"/>`).join('')}</g>`
++`<path d="M1120 340v340M690 720h400M320 100v300" stroke="#fff" stroke-width="6"/>`
++door(150,720,0,-1)+door(320,600,1)+door(440,440,0,-1)+door(680,500,1)+door(320,200,1,-1)+door(240,300,0)+door(760,300,0,-1)+door(960,300,0,-1)
++`<path id="tr" d="M185 800V640H480V440L500 340H380V235H200" fill="none" stroke="#161616" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/><circle id="me" r="13" fill="#161616"/>`;
+const S=[[null,'A house is a walk.','Scroll to walk through the Courtyard House, from the street door to the desk at the back.'],
+['entry','Come in out of the rain.','Low ceiling, stone floor, one long bench. Nothing else happens here.'],
+['kitchen','Everyone ends up here.','So we put it in the middle and gave it the morning light.'],
+['court','One maple, four rooms.','The tree was here first. Every main room looks at it and none looks at the road.'],
+['living','West light until ten.','The glass runs nine metres and slides away into the wall.'],
+['study','The quiet end.','A desk, a door that shuts and a window at eye level when you sit.']];
+const at=[0,.16,.36,.58,.72,1],box=id=>{const w=innerWidth<720,r=R.find(r=>r[0]===id);if(!r)return w?[-80,-60,1360,1900]:[-900,-90,2160,1010];const [,x,y,W,H]=r;return w?[x-60,y-140,W+120,(W+120)*1.9]:[x-W*1.5-120,y-90,W*2.7+190,H+300]};
+let last=-1;const tr=$('#tr'),len=tr.getTotalLength();
+pin($('#walk'),p=>{const f=p*(S.length-1),i=Math.min(S.length-2,f|0),t=clamp((f-i-.35)/.65),e=t*t*(3-2*t),a=box(S[i][0]),b=box(S[i+1][0]);
+$('#pl').setAttribute('viewBox',a.map((v,k)=>mix(v,b[k],e)).join(' '));const q=tr.getPointAtLength(len*mix(at[i],at[i+1],e));$('#me').setAttribute('cx',q.x);$('#me').setAttribute('cy',q.y);
+const n=Math.round(i+t);if(n!==last){last=n;$('#cap h1').textContent=S[n][1];$('#cap p').textContent=S[n][2];$$('.rm').forEach(r=>r.classList.toggle('on',r.id==='r-'+S[n][0]))}});
+}
+</script>
+</body>
+</html>

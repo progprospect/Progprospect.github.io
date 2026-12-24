@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moon Shop</title>
+<meta name="claude:search" content="A sample website design for The Moon Shop, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Fraunces,serif;color:#1c2250;background:#1c2250}
+#h{height:260vh}.st{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1000px;background:#141842}
+.l{position:absolute;inset:-6% -8%;will-change:transform}.l svg{width:100%;height:100%;max-width:none;filter:drop-shadow(0 14px 10px #0a0d2b88)}
+header{position:absolute;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px 30px;color:#fff6df;font-weight:600;font-size:19px}header a{text-decoration:none}
+h1{position:absolute;z-index:20;left:0;right:0;bottom:12vh;text-align:center;font-family:"Caveat Brush";font-weight:400;font-size:clamp(50px,8.6vw,136px);line-height:.8;color:#fff6df;text-shadow:0 5px 0 #b3354a}
+#bk{background:#fff6df;padding:14vh 0}h2{font-family:"Caveat Brush";font-weight:400;font-size:clamp(42px,6vw,92px);line-height:.88}#bs{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px;perspective:1400px}.bo{position:relative;border:0;background:none;padding:0;text-align:left;aspect-ratio:3/4;transform-style:preserve-3d}.bo>span{position:absolute;inset:0;padding:20px;background:#fff;font-size:17px;line-height:1.45;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 24px #1c225033}.bo>svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,.1,.2,1);backface-visibility:visible}.bo:hover>svg,.bo:focus-visible>svg,.bo.on>svg{transform:rotateY(-118deg)}
+#hw{background:#b3354a;color:#fff6df;padding:13vh 0}#hw .in{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw}#hw p{font-size:clamp(20px,2vw,28px);line-height:1.35;margin-bottom:18px}footer{background:#b3354a;color:#fff6df;padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:860px){#bs{grid-template-columns:1fr 1fr;gap:16px}#hw .in{grid-template-columns:1fr}.bo>span{font-size:14px;padding:12px}}
+</style>
+</head>
+<body>
+<section id="h"><div class="st"><header><a href="#">The Moon Shop</a><a href="#bk">Books</a></header><h1>Closed by day, obviously</h1></div></section>
+<section id="bk"><div class="in"><h2>Open one</h2><div id="bs"></div></div></section>
+<section id="hw"><div class="in"><h2>Your child is in it</h2><div><p>Tell us their name, their fear and their favourite snack. We cut, paint and print one book that nobody else has.</p><p>It takes three weeks. $48, with a spare page for them to draw the ending.</p><p><a href="mailto:lamp@moonshop.example">lamp@moonshop.example</a></p></div></div></section><footer>Sample shop. The moon is not for sale.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const st=$('.st'),arch=(r,c)=>`<path fill="${c}" fill-rule="evenodd" d="M0 0H1200V800H0ZM${600-r*1.35} 800C${600-r*1.5} ${640-r*.5} ${600-r*1.3} ${430-r} ${600-r*.5} ${440-r}Q600 ${360-r} ${600+r*.5} ${440-r}C${600+r*1.3} ${430-r} ${600+r*1.5} ${640-r*.5} ${600+r*1.35} 800Z"/>`;
+const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0L-4 -110H4L7 0Z" fill="${d}"/><path d="M0 -290L42 -200H24L58 -130H34L72 -50H-72L-34 -130H-58L-24 -200H-42Z" fill="${c}"/></g>`,hs=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 0V-90L0 -150L70 -90V0Z" fill="#e8743b"/><path d="M-84 -82L0 -160L84 -82L72 -70L0 -136L-72 -70Z" fill="#fff6df"/><path d="M-16 0V-46Q0 -64 16 -46V0Z" fill="#1c2250"/><path d="M-50 -66h26v26h-26zM24 -66h26v26H24z" fill="#ffd45e"/><path d="M34 -150v-34h20v52" fill="#e8743b"/></g>`;
+let stars='';for(let i=0;i<46;i++){const x=(i*271)%1200,y=(i*149)%470,s=3+i%5;stars+=`<path fill="#ffd45e" d="M${x} ${y-s*2}L${x+s*.6} ${y-s*.6}L${x+s*2} ${y}L${x+s*.6} ${y+s*.6}L${x} ${y+s*2}L${x-s*.6} ${y+s*.6}L${x-s*2} ${y}L${x-s*.6} ${y-s*.6}Z"/>`}
+const L=[stars,`<circle cx="600" cy="300" r="170" fill="#fff6df"/><circle cx="540" cy="250" r="26" fill="#eeddb4"/><circle cx="650" cy="350" r="38" fill="#eeddb4"/><circle cx="665" cy="225" r="16" fill="#eeddb4"/><path d="M470 330Q560 410 700 380" stroke="#eeddb4" stroke-width="10" fill="none"/>`,`<path d="${ridge(1,560,60,1200,800)}" fill="#4a56a8"/>`+tree(300,560,.7,'#38438f','#2c3576')+tree(880,540,.8,'#38438f','#2c3576'),`<path d="${ridge(3.4,640,50,1200,800)}" fill="#35408c"/>`+hs(690,630,.9)+hs(500,650,.6)+tree(390,640,1,'#26306f','#1c2250')+tree(830,650,1.1,'#26306f','#1c2250'),`<path d="${ridge(5.2,740,40,1200,800)}" fill="#232c68"/>`+tree(230,760,1.7,'#1c2456','#141a45')+tree(980,770,1.8,'#1c2456','#141a45')+`<g transform="translate(600 730)"><path d="M-36 0Q-40 -50 -10 -58L-14 -84L4 -66L22 -84L20 -56Q44 -46 36 0Z" fill="#e8743b"/><path d="M36 -8Q84 -14 70 -56Q64 -24 32 -26Z" fill="#fff6df"/></g>`,arch(330,'#b3354a'),arch(420,'#8c2540')];
+st.insertAdjacentHTML('afterbegin',L.map((s,i)=>`<div class="l"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg></div>`).join(''));const l=$$('.l');let p=0,m=[0,0],q=[0,0],on=0;const d=()=>{q[0]+=(m[0]-q[0])*.1;q[1]+=(m[1]-q[1])*.1;l.forEach((e,i)=>{const k=i-2;e.style.transform=`translate3d(${-q[0]*k*16}px,${-q[1]*k*9-(i===1?p*90:0)}px,0) scale(${1+p*Math.pow(i/6,2)*1.5})`});$('h1').style.opacity=1-p*2.2;if(Math.abs(m[0]-q[0])+Math.abs(m[1]-q[1])>.002)requestAnimationFrame(d);else on=0},go=()=>{if(!on){on=1;d()}};pin($('#h'),v=>{p=v;go()});addEventListener('pointermove',e=>{m=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1];go()});
+const B=[['The Bear Who Was Late','For ages 3 to 6. A bear, a bus stop and the end of winter.','#2f7f79',`<circle cx="150" cy="250" r="78" fill="#7a4a2c"/><circle cx="96" cy="180" r="28" fill="#7a4a2c"/><circle cx="204" cy="180" r="28" fill="#7a4a2c"/><ellipse cx="150" cy="276" rx="36" ry="28" fill="#e9c79d"/><circle cx="122" cy="236" r="7"/><circle cx="178" cy="236" r="7"/><circle cx="150" cy="264" r="10"/>`],['Soup for a Giant','Ages 4 to 7. Everyone brings an onion. Nobody brings a big enough spoon.','#e8743b',`<path d="M50 230H250Q246 340 150 340T50 230Z" fill="#1c2250"/><ellipse cx="150" cy="230" rx="100" ry="24" fill="#ffd45e"/><path d="M190 226L252 110" stroke="#fff6df" stroke-width="14" stroke-linecap="round"/><circle cx="110" cy="228" r="11" fill="#b3354a"/>`],['Under the Stairs','Ages 5 to 8. It is only the hoover. It is never only the hoover.','#1c2250',`<path d="M40 350V290H90V240H140V190H190V140H260V350Z" fill="#4a56a8"/><circle cx="190" cy="280" r="13" fill="#ffd45e"/><circle cx="226" cy="280" r="13" fill="#ffd45e"/>`],['Goodnight, Lighthouse','Ages 2 to 5. Twelve lights go out, one page at a time.','#ffd45e',`<path d="M116 350L130 160H170L184 350Z" fill="#fff"/><path d="M124 250H177L180 290H121Z" fill="#b3354a"/><rect x="124" y="128" width="52" height="34" fill="#1c2250"/><path d="M118 130L150 98L182 130Z" fill="#b3354a"/><path d="M124 140L10 110V180Z" fill="#fff" opacity=".7"/>`]];
+$('#bs').innerHTML=B.map(b=>`<button class="bo"><span>${b[1]}<b>$18</b></span><svg viewBox="0 0 300 400" preserveAspectRatio="none"><rect width="300" height="400" fill="${b[2]}"/>${b[3]}<text x="150" y="58" text-anchor="middle" font-family="Caveat Brush" font-size="31" fill="${b[2]==='#ffd45e'?'#1c2250':'#fff6df'}">${b[0]}</text><rect width="12" height="400" opacity=".18"/></svg></button>`).join('');$$('.bo').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+}
+</script>
+</body>
+</html>

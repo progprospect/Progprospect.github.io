@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold and Fern</title>
+<meta name="claude:search" content="A sample website design for Fold and Fern, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Wix Madefor Display";font-weight:500;color:#2b1d14;background:#e3dccf}
+#h{display:grid;grid-template-columns:1fr 380px;height:100svh;min-height:680px}#vw{position:relative;overflow:hidden;background:#d6e0d2}#cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+header{position:absolute;z-index:2;inset:0 0 auto;padding:22px 26px;font-weight:750;font-size:20px}header a{text-decoration:none}h1{position:absolute;left:26px;top:66px;font-weight:750;font-size:clamp(32px,3.8vw,58px);line-height:.96;letter-spacing:-.05em;max-width:11ch;pointer-events:none}
+#op{background:#fff;padding:26px 26px 96px;display:flex;flex-direction:column;gap:18px;overflow:auto}#op label{font-weight:650;display:block}#op input{width:100%;display:block}.sw{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.sw button{flex:1 1 44%;height:50px;border:2px solid #2b1d1433;background:var(--c,#fff);color:var(--t,#2b1d14);font-weight:650}.sw [aria-pressed=true]{border-color:#2b1d14;box-shadow:inset 0 0 0 2px #2b1d14}
+#pr{margin-top:auto;border-top:2px solid;padding-top:14px}#pr b{font-size:54px;letter-spacing:-.05em;line-height:1;display:block}#ad{height:58px;border:0;background:#1f5a3c;color:#fff;font-weight:700;font-size:18px}
+#m{padding:12vh 0;display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}h2{font-weight:750;font-size:clamp(32px,4vw,58px);line-height:.98;letter-spacing:-.05em}#m li{padding:17px 0;border-top:2px solid;font-size:20px}footer{padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:860px){#h{grid-template-columns:1fr;height:auto}#vw{height:56svh}#m{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="h"><div id="vw"><canvas id="cv" role="img" aria-label="Your shelf in 3D. Drag to turn it"></canvas><header><a href="#">Fold and Fern</a></header><h1>Build the shelf your wall wants</h1></div><div id="op"><label for="w">Width: <span id="wv"></span><input id="w" type="range" min="1" max="6" value="4"></label><label for="t">Height: <span id="tv"></span><input id="t" type="range" min="1" max="6" value="4"></label><div><b>Wood</b><div class="sw" id="wd"></div></div><div><b>Layout</b><div class="sw" id="ly"><button>Open</button><button>Some doors</button><button>Shuffled</button></div></div><div id="pr" aria-live="polite"><b id="p"></b><span id="ps"></span></div><button id="ad">Add to basket</button></div></section>
+<section id="m" class="in"><h2>Six pieces, no tools</h2><ul><li>Panels slot together and lock with a wooden key.</li><li>Move house? It folds flat and fits in a small car.</li><li>Add a row in five years. The size will not change.</li><li>If a part breaks, we post you that part.</li></ul></section><footer>Sample furniture brand. Prices are examples.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+<script src="../lib/three.min.js"></script>
+<script>
+{
+const WD=[['Oak','#d2a468','#2b1d14',1],['Walnut','#6b4127','#fff',1.35],['Fern green','#2f6b4a','#fff',1.1],['Chalk','#efece4','#2b1d14',1]];let w=4,h=4,wd=0,ly=2;
+const r=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(30,1,.1,100);r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;s.background=new THREE.Color('#d6e0d2');
+const L=new THREE.DirectionalLight('#fff4e0',2.6);L.position.set(-5,8,7);L.castShadow=true;L.shadow.mapSize.set(2048,2048);L.shadow.camera.left=L.shadow.camera.bottom=-7;L.shadow.camera.right=L.shadow.camera.top=7;L.shadow.bias=-.0006;L.shadow.radius=5;s.add(L,new THREE.HemisphereLight('#ffffff','#a89880',1.7));
+const wl=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:'#d6e0d2',roughness:1}));wl.position.z=-.6;wl.receiveShadow=true;const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,20),new THREE.MeshStandardMaterial({color:'#c9a27a',roughness:.8}));fl.rotation.x=-Math.PI/2;fl.position.z=9.4;fl.receiveShadow=true;s.add(wl,fl);
+let G=new THREE.Group();s.add(G);const bx=(a,b,d,x,y,z,m)=>{const e=new THREE.Mesh(new THREE.BoxGeometry(a,b,d),m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;G.add(e);return e},mt=(q,o={})=>new THREE.MeshStandardMaterial({color:q,roughness:.65,...o}),rn=n=>{const a=Math.sin(n*91.7)*43758.5;return a-Math.floor(a)};
+const grain=q=>{const v=document.createElement('canvas');v.width=512;v.height=64;const x=v.getContext('2d');x.fillStyle=q;x.fillRect(0,0,512,64);for(let i=0;i<60;i++){x.strokeStyle=`rgba(${i%2?'40,15,0':'255,240,210'},${.04+rn(i)*.1})`;x.beginPath();x.moveTo(0,rn(i)*64);x.bezierCurveTo(170,rn(i)*64+6,340,rn(i)*64-6,512,rn(i+1)*64);x.stroke()}const t=new THREE.CanvasTexture(v);t.colorSpace=THREE.SRGBColorSpace;return t};
+const bd=()=>{G.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});s.remove(G);G=new THREE.Group();s.add(G);const S=.78,D=.72,T=.055,M=new THREE.MeshStandardMaterial({map:wd<2?grain(WD[wd][1]):null,color:wd<2?'#fff':WD[wd][1],roughness:.6}),B=mt('#'+new THREE.Color(WD[wd][1]).multiplyScalar(.62).getHexString()),X=i=>(i-w/2)*S;const P=['#c8442b','#f2b134','#2b4c7e','#f3ede0','#7b8f6a','#d98aa0'];
+for(let j=0;j<=h;j++)bx(w*S+T,T,D,0,j*S+.12,0,M);for(let j=0;j<h;j++)for(let i=0;i<=w;i++){const o=ly===2&&i&&i<w?(rn(i*3+j*7)-.5)*.34:0;bx(T,S-T,D-.02,X(i)+o,(j+.5)*S+.12,0,M)}bx(w*S,h*S,.03,0,h*S/2+.12,-D/2,B);[-1,1].forEach(q=>bx(.07,.12,.5,q*(w*S/2-.12),.06,0,mt('#2b1d14')));
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=rn(i*5.3+j*11.1+2),x=X(i)+S/2,y=j*S+.12+T/2,dr=ly===1?(i+j)%2===0:ly===2?k>.76:false;if(dr){bx(S-T-.02,S-T-.02,.04,x,y+S/2-T/2,D/2-.02,ly===2?mt(P[(i+j)%2*2]):M);bx(.05,.05,.05,x+S*.3,y+S/2,D/2+.02,mt('#2b1d14'));continue}if(k<.42){let a=x-S*.32,n=3+k*9|0;for(let q=0;q<n;q++){const e=.05+rn(q+i*7+j)*.045,z=.36+rn(q*3+i+j)*.24;bx(e*.92,z,.4,a+e/2,y+z/2,.02,mt(P[(q+i+j)%6]));a+=e}}else if(k<.56){const e=new THREE.Mesh(new THREE.CylinderGeometry(.13,.1,.2,24),mt('#c8442b'));e.position.set(x,y+.1,.05);e.castShadow=true;G.add(e);for(let q=0;q<9;q++){const f=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),mt('#3f8a4f'));f.scale.set(.5,1.8,.25);f.position.set(x+Math.cos(q*.7)*.1,y+.32,.05+Math.sin(q*.7)*.1);f.rotation.set(Math.sin(q*.7)*.7,0,-Math.cos(q*.7)*.7);f.castShadow=true;G.add(f)}}else if(k<.68){const e=new THREE.Mesh(new THREE.LatheGeometry([[.02,0],[.12,0],[.19,.14],[.17,.28],[.07,.38],[.09,.44]].map(q=>new THREE.Vector2(...q)),32),mt('#f3ede0',{roughness:.3,side:2}));e.position.set(x,y,.04);e.castShadow=true;G.add(e)}else if(k<.76){bx(.4,.16,.4,x,y+.08,0,mt('#f2b134'));bx(.34,.12,.34,x,y+.22,0,mt('#2b4c7e'))}}
+$('#wv').textContent=w*38+' cm';$('#tv').textContent=h*38+8+' cm';$('#p').textContent=money((60+w*h*34+(ly?w*h*9:0))*WD[wd][3]);$('#ps').textContent=`${w*h} compartments, ships in ${Math.ceil(w*h/8)} ${w*h>8?'boxes':'box'}`;$('#ad').textContent='Add to basket'};
+let ry=-.42,dn=null,vis=true;const fit=()=>{const a=$('#vw').clientWidth,b=$('#vw').clientHeight;r.setSize(a,b,false);c.aspect=a/b;c.updateProjectionMatrix()};fit();addEventListener('resize',fit);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('#vw'));$('#cv').onpointerdown=e=>dn=e.clientX;addEventListener('pointermove',e=>{if(dn!=null){ry=clamp(ry-(e.clientX-dn)*.005,-1.1,1.1);dn=e.clientX}});addEventListener('pointerup',()=>dn=null);let Rq=12,Cy=1.5;
+const f=()=>{requestAnimationFrame(f);if(!vis)return;const H=h*.78,W=w*.78,z=Math.max(H*3.1+4.4,(W*2.3+3.6)/Math.min(1.1,c.aspect));Rq+=(z-Rq)*.1;Cy+=(H*.5+.35-Cy)*.1;c.position.set(Math.sin(ry)*Rq,Cy+Rq*.13,Math.cos(ry)*Rq);c.lookAt(0,Cy,0);r.render(s,c)};
+$('#w').oninput=e=>{w=+e.target.value;bd()};$('#t').oninput=e=>{h=+e.target.value;bd()};$('#wd').innerHTML=WD.map(q=>`<button style="--c:${q[1]};--t:${q[2]}">${q[0]}</button>`).join('');const pk=(id,fn)=>{const b=$$(id+' button'),q=i=>{b.forEach((e,j)=>e.setAttribute('aria-pressed',j===i));fn(i);bd()};b.forEach((e,i)=>e.onclick=()=>q(i));return q};pk('#wd',i=>wd=i)(0);pk('#ly',i=>ly=i)(2);$('#ad').onclick=e=>e.target.textContent='In your basket (demo)';f();
+}
+</script>
+</body>
+</html>

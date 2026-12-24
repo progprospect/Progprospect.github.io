@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Crack Coffee</title>
+<meta name="claude:search" content="A sample website design for Second Crack Coffee, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Gabarito;--b:#cbd58f;--t:#2b2208;--k:#93a05a;background:var(--b);color:var(--t)}
+header{display:flex;justify-content:space-between;padding:22px 0;font-weight:700;font-size:20px}header a{text-decoration:none}
+#h .in{min-height:100svh;display:flex;flex-direction:column}#m{flex:1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:30px}
+h1{font-weight:800;font-size:clamp(50px,7vw,112px);line-height:.86;letter-spacing:-.045em}#m p{font-size:22px;max-width:28ch;margin-top:22px;min-height:4.6em}
+#bn{width:100%;max-height:66svh}
+#sl{padding:8px 0 104px}#sl input{width:100%;height:44px;appearance:none;background:none}#sl input::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#a9b86a,#d2a45c,#9b5a2b,#5a2d17,#26130c);box-shadow:0 0 0 2px var(--t)}#sl input::-moz-range-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#a9b86a,#d2a45c,#9b5a2b,#5a2d17,#26130c)}#sl input::-webkit-slider-thumb{appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:#fff;border:6px solid #000}#sl input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #000}
+#sl div{display:flex;justify-content:space-between;font-weight:700;font-size:19px}
+#bx{background:var(--t);color:var(--b);padding:13vh 0}h2{font-weight:800;font-size:clamp(38px,5.6vw,84px);letter-spacing:-.04em;line-height:.92}#bx .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}.op{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 24px}.op button{height:54px;padding:0 22px;border-radius:27px;border:2px solid;background:none;font-weight:700;font-size:18px}.op [aria-pressed=true]{background:var(--b);color:var(--t)}#go{height:64px;width:100%;border:0;border-radius:32px;background:var(--b);color:var(--t);font-weight:800;font-size:22px}
+#st{padding:13vh 0}#st li{display:grid;grid-template-columns:90px 1fr;font-size:clamp(22px,2.6vw,36px);line-height:1.15;padding:18px 0;border-bottom:2px solid;font-weight:600;letter-spacing:-.02em}footer{padding:10px 0}
+@media(max-width:800px){#m,#bx .g{grid-template-columns:1fr}#bn{max-height:36svh}#m p{min-height:0}}
+</style>
+</head>
+<body>
+<section id="h"><div class="in"><header><a href="#">Second Crack</a><a href="#bx">Build a box</a></header><div id="m"><div><h1 id="n"></h1><p id="d" aria-live="polite"></p></div><svg id="bn" viewBox="0 0 640 520" role="img" aria-label="A coffee bean, darkening with the roast"></svg></div>
+<div id="sl"><input id="r" type="range" min="0" max="100" value="46" aria-label="Roast level"><div><span id="tp"></span><span id="mn"></span></div></div></div></section>
+<section id="bx"><div class="in g"><h2 id="bh"></h2><div><b>How much?</b><div class="op" data-k="q"><button>250 g</button><button>500 g</button><button>1 kg</button></div><b>How often?</b><div class="op" data-k="f"><button>Weekly</button><button>Every 2 weeks</button><button>Monthly</button></div><button id="go"></button></div></div></section>
+<section id="st" class="in"><ol><li><span>Mon</span>Your order closes at noon.</li><li><span>Tue</span>We roast it, and only it.</li><li><span>Wed</span>It rests. Fresh coffee needs a day to calm down.</li><li><span>Thu</span>Through your letterbox, ground or whole.</li></ol></section><footer class="in">Sample roastery. Prices are examples.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const S=[[0,'Still green','Grassy and hard as gravel. Please do not drink this.','#a9b86a','#d7deaa','#2b2f0c'],[25,'Blonde','Lemon, hay and honey. Drink it black, in a big cup.','#c9984f','#f3d59a','#3d2508'],[50,'First crack','Toffee, red apple, a little cocoa. The one most people keep.','#93542a','#e0a06a','#321504'],[75,'Second crack','Dark chocolate and toast. Built for milk.','#54290f','#6d3a20','#ffe6cc'],[100,'Too far','Smoke, tar, regret. We stop well before here.','#1d0e09','#1b0f0b','#ffb27a']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mc=(a,b,t)=>{a=hx(a);b=hx(b);return`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],t)))})`};
+$('#bn').innerHTML='<defs><radialGradient id="g" cx=".35" cy=".25" r=".9"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><g transform="rotate(-24 320 260)"><ellipse cx="320" cy="260" rx="290" ry="196" fill="var(--k)"/><ellipse cx="320" cy="260" rx="290" ry="196" fill="url(#g)"/><path id="cr" fill="#000" opacity=".62"/><g id="ck" stroke="#000" stroke-width="4" fill="none" opacity=".5"><path d="M130 180l40 26 22-14 30 30M420 120l-14 34 28 18-10 36M470 340l30-30-6-30 34-24M210 380l26-28 34 10 20-24"/></g></g><g id="sm" fill="none" stroke="var(--t)" stroke-width="7" stroke-linecap="round"><path d="M250 60q-26-26 0-50M330 44q-26-26 0-50M410 60q-26-26 0-50"/></g>';
+let nm='';const B=document.body.style,up=()=>{const v=+$('#r').value,i=Math.min(3,v/25|0),t=(v-i*25)/25,a=S[i],b=S[i+1],n=S[Math.round(v/25)];B.setProperty('--b',mc(a[4],b[4],t));B.setProperty('--k',mc(a[3],b[3],t));B.setProperty('--t',v<66?mc(S[Math.min(i,2)][5],S[Math.min(i+1,2)][5],t):'#ffe3c4');nm=n[1];$('#n').textContent=n[1];$('#d').textContent=n[2];$('#tp').textContent=Math.round(mix(25,240,Math.pow(v/100,.55)))+' °C';$('#mn').textContent=(v*.14).toFixed(1)+' min in the drum';const o=v*.34;$('#cr').setAttribute('d',`M34 262C150 ${232-o} 240 ${300-o} 330 ${258-o}S500 ${222-o} 606 250C500 ${240+o} 420 ${304+o*.6} 326 ${276+o}S150 ${258+o} 34 262Z`);$('#ck').style.opacity=clamp((v-45)/40)*.6;$('#sm').style.opacity=clamp((v-60)/40);$('#bh').textContent=v<13||v>88?'Pick a roast we would sell you':`${n[1]}, to your door`;sum()};
+const o={q:0,f:1};function sum(){$('#go').textContent=`Start for $${[11,20,37][o.q]} a box`}$$('.op').forEach(g=>{const bs=$$('button',g),s=i=>{o[g.dataset.k]=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));sum()};bs.forEach((b,i)=>b.onclick=()=>s(i));s(o[g.dataset.k])});$('#go').onclick=()=>$('#go').textContent='Box started (demo)';$('#r').oninput=up;up();
+}
+</script>
+</body>
+</html>

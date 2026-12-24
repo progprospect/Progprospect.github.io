@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Octave Music School</title>
+<meta name="claude:search" content="A sample website design for Octave Music School, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Figtree;font-weight:500;color:#1b1464;background:#ff6f61}
+header{display:flex;justify-content:space-between;padding:20px 26px;font-weight:750;font-size:20px}header a{text-decoration:none}
+#h{min-height:100svh;display:flex;flex-direction:column}h1{font-weight:850;font-size:clamp(42px,8.4vw,130px);line-height:.86;letter-spacing:-.065em;padding:0 26px;color:#fff}
+#vz{flex:1;width:100%;min-height:130px;height:0}#ct{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 16px;align-items:center}#ct button{height:50px;border:0;border-radius:25px;padding:0 20px;background:#1b1464;color:#fff;font-weight:650}#ct button.w{background:#ffd23f;color:#1b1464}#ct span{font-size:18px}
+#kb{position:relative;height:min(38svh,340px);display:flex;touch-action:none;user-select:none;padding:0 0 0}#kb .w{flex:1;background:#fff;border:0;border-left:3px solid #1b1464;border-radius:0 0 14px 14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-weight:700;color:#1b146499;transition:background .1s}#kb .k{position:absolute;top:0;height:60%;width:4.4%;background:#1b1464;border:0;border-radius:0 0 10px 10px;color:#fff9;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-weight:700;z-index:2}#kb .on{background:var(--c)!important;color:#1b1464}#kb .nx{box-shadow:inset 0 -14px #ffd23f}
+#ls{background:#1b1464;color:#fff;padding:12vh 0 13vh}h2{font-weight:850;font-size:clamp(34px,5vw,74px);line-height:.92;letter-spacing:-.055em}#ls table{width:100%;border-collapse:collapse;font-size:20px;margin-top:40px}#ls td{padding:18px 10px 18px 0;border-top:2px solid #ffffff44}#ls td:first-child{font-weight:750;font-size:26px}#ls td:last-child{text-align:right}
+#fr{background:#ffd23f;padding:12vh 0}#fr form{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}#fr input,#fr select{height:58px;border:3px solid;background:#fff;padding:0 16px;flex:1 1 200px}#fr button{height:58px;border:0;background:#1b1464;color:#fff;padding:0 28px;font-weight:700}footer{background:#ffd23f;padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:700px){#kb .w:nth-of-type(n+11),#kb .k[data-n="18"],#kb .k[data-n="20"],#kb .k[data-n="22"]{display:none}#kb .k{width:7%}#ls td:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<section id="h"><header><a href="#">Octave</a><a href="#fr">Free first lesson</a></header><h1>You already know one song</h1><canvas id="vz" aria-hidden="true"></canvas><div id="ct"><button class="w" id="tu">Teach me a tune</button><button id="sn">Sound: piano</button><span id="ms" aria-live="polite">Tap the keys, or use A to L on a keyboard.</span></div><div id="kb" role="group" aria-label="Piano"></div></section>
+<section id="ls"><div class="in"><h2>Eleven teachers who still play in bands</h2><table><tr><td>Piano</td><td>From age 5</td><td>$32 a lesson</td></tr><tr><td>Strings</td><td>Half-size violins to borrow</td><td>$34 a lesson</td></tr><tr><td>Drums</td><td>In the basement, thankfully</td><td>$30 a lesson</td></tr><tr><td>Voice</td><td>Showers welcome</td><td>$30 a lesson</td></tr><tr><td>Grown-up beginners</td><td>Tuesday nights, eight per group</td><td>$18 a night</td></tr></table></div></section>
+<section id="fr"><div class="in"><h2>First lesson free</h2><form data-done="Thanks. This demo sends nothing, but yours would."><input id="nm" aria-label="Name" placeholder="Name" required><select id="is" aria-label="Instrument"><option>Piano<option>Strings<option>Drums<option>Voice</select><button>Ask for a time</button></form></div></section><footer>Sample school.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const W=[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24],K=[1,3,6,8,10,13,15,18,20,22],nm=['C','','D','','E','F','','G','','A','','B'],col=['#ff6f61','#ffd23f','#3ddbd9','#a78bfa','#7ae582','#ff9f1c','#ff70a6'],kc={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14};
+const cnt=()=>innerWidth<=700?10:15;$('#kb').innerHTML=W.map(n=>`<button class="w" data-n="${n}" style="--c:${col[n%7]}" aria-label="${nm[n%12]}">${nm[n%12]}</button>`).join('')+K.map(n=>`<button class="k" data-n="${n}" style="--c:${col[n%7]}" aria-label="black key"></button>`).join('');const pos=()=>$$('.k').forEach(k=>{const b=W.filter(w=>w<+k.dataset.n).length;k.style.left=`calc(${b/cnt()*100}% - ${innerWidth<=700?3.5:2.2}%)`});pos();addEventListener('resize',pos);
+let ac,so=0,q=null,ps=[];const S=['piano','organ','toy'],hit=(n)=>{const e=$(`[data-n="${n}"]`);if(!e)return;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),220);const b=e.getBoundingClientRect();ps.push({x:b.left+b.width/2,y:1,r:14+Math.random()*14,c:col[n%7],n});go();try{ac=ac||new AudioContext();ac.resume();const f=261.63*2**(n/12),t=ac.currentTime,H=[[[1,.3],[2,.12],[3,.05],[4,.02]],[[1,.16],[2,.12],[4,.08],[6,.04]],[[1,.2],[5.4,.07]]][so];H.forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=so===2?'triangle':'sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+(so===1?.9:1.5)/Math.sqrt(m));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.6)})}catch{}
+if(q&&n===T[q.i]){q.i++;if(q.i>=T.length){$('#ms').textContent='That was Ode to Joy. You are in.';q=null;nx()}else nx()}};
+const T=[4,4,5,7,7,5,4,2,0,0,2,4,4,2,2],nx=()=>{$$('.nx').forEach(e=>e.classList.remove('nx'));if(q)$(`[data-n="${T[q.i]}"]`).classList.add('nx')};$('#tu').onclick=()=>{q={i:0};nx();$('#ms').textContent='Follow the yellow key.'};$('#sn').onclick=e=>{so=(so+1)%3;e.target.textContent='Sound: '+S[so]};
+let last=null;const kb=$('#kb'),pt=e=>{const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#kb button');if(b&&b!==last){last=b;hit(+b.dataset.n)}};kb.onpointerdown=e=>{e.preventDefault();last=null;pt(e)};kb.onpointermove=e=>{if(e.buttons)pt(e)};kb.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.n){e.preventDefault();hit(+e.target.dataset.n)}};addEventListener('keydown',e=>{if(!e.repeat&&!/INPUT|SELECT/.test(e.target.tagName)&&e.key in kc&&!e.metaKey&&!e.ctrlKey)hit(kc[e.key])});
+const c=$('#vz'),x=c.getContext('2d');let run=0;const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight;seed()},f=()=>{x.clearRect(0,0,c.width,c.height);let mv=0;ps.forEach(p=>{if(!p.s){p.y+=2.6;mv=1}x.fillStyle=p.c==='#ff6f61'?'#fff':p.c;x.beginPath();const y=c.height-p.y;x.ellipse(p.x,y,p.r*1.2,p.r*.9,-.35,0,7);x.fill();x.fillRect(p.x+p.r,y-p.r*4,4,p.r*3.8)});ps=ps.filter(p=>p.y<c.height+120);if(mv)requestAnimationFrame(f);else run=0},go=()=>{if(!run){run=1;f()}},seed=()=>{ps=T.map((n,i)=>({x:(i+.7)/15.4*c.width,y:18+n/7*c.height*.55,r:innerWidth<700?9:16,c:col[n%7],s:1}));go()};fit();addEventListener('resize',fit);
+}
+</script>
+</body>
+</html>

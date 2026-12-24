@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brandt Precision</title>
+<meta name="claude:search" content="A sample website design for Brandt Precision, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Archivo;color:#111417;background:#c9ced1}
+#x{height:480vh}.st{position:sticky;top:0;height:100svh;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px 28px;font-weight:700;font-size:19px}header a{text-decoration:none}
+.c{position:absolute;z-index:2;left:28px;bottom:92px;max-width:min(460px,86vw)}.c h1{font-weight:800;font-stretch:78%;font-size:clamp(44px,6.4vw,96px);line-height:.88;letter-spacing:-.03em}.c p{font-size:19px;margin-top:14px;min-height:3em}
+#fi{background:#ffd400;padding:12vh 0}h2{font-weight:800;font-stretch:78%;font-size:clamp(38px,5.4vw,80px);line-height:.9;letter-spacing:-.025em}.fd{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:44px}.fd label{display:block;font-weight:650;margin-bottom:24px}.fd input{width:100%}
+table{width:100%;border-collapse:collapse;font-size:18px}td,th{text-align:left;padding:13px 8px 13px 0;border-bottom:2px solid #111417}tr.no{opacity:.28}
+#fa{background:#111417;color:#fff;padding:12vh 0}#fa .in{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}#fa h2{grid-column:1/-1}#fa b{display:block;font-size:24px}footer{background:#111417;color:#fff;padding:20px max(20px,calc(50vw - 620px))}
+@media(max-width:760px){.fd,#fa .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="x"><div class="st"><canvas id="cv" role="img" aria-label="A ball bearing that separates into its parts"></canvas><header><a href="#">Brandt Precision</a><a href="#fi">Find a bearing</a></header><div class="c"><h1 id="n"></h1><p id="d" aria-live="polite"></p></div></div></section>
+<section id="fi"><div class="in"><h2>Find yours by the shaft</h2><div class="fd"><div><label for="b">Shaft diameter: <span id="bv"></span> mm<input id="b" type="range" min="10" max="60" step="5" value="25"></label><label for="s">Speed needed: <span id="sv"></span> rpm<input id="s" type="range" min="1000" max="24000" step="1000" value="9000"></label></div><table><thead><tr><th>Part</th><th>Bore</th><th>Max rpm</th><th>Load</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+<section id="fa"><div class="in"><h2>Made in one building since 1961</h2><p><b>Steel in on Monday</b>Every bar is tested before it is cut.</p><p><b>Two microns</b>The most a ring may be out of round. A hair is about seventy.</p><p><b>Samples in 5 days</b>Two pieces, free, with the test sheet.</p></div></section><footer>Sample manufacturer. Values are for illustration.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+<script src="../lib/three.min.js"></script>
+<script>
+{
+const S=[['It spins for years','Then nobody thinks about it again. Scroll to take one apart.'],['Outer ring','Ground, then honed, until the groove reflects like a mirror.'],['Nine balls','Matched to each other within a quarter of a micron.'],['Cage','Pressed brass. It keeps the balls apart and stays quiet.'],['Inner ring','The part your shaft meets. Heated once, pressed on, done.']];
+const r=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true,alpha:true}),sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(32,1,.1,100);r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;
+const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:'#4b5358',side:1})));[[-9,5,3,4,16],[8,8,2,7,3],[0,12,0,14,4],[6,-3,9,2,12],[0,0,13,10,1.5]].forEach(a=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a[3],a[4]),new THREE.MeshBasicMaterial({color:new THREE.Color(7,7,7),side:2}));m.position.set(a[0],a[1],a[2]);m.lookAt(0,0,0);env.add(m)});sc.environment=new THREE.PMREMGenerator(r).fromScene(env,.02).texture;
+const V=(a)=>a.map(p=>new THREE.Vector2(...p)),lat=(a,m)=>{const e=new THREE.Mesh(new THREE.LatheGeometry(V(a),128),m);e.rotation.x=Math.PI/2;return e},stl=new THREE.MeshStandardMaterial({color:'#e4e8ea',metalness:1,roughness:.16,side:2}),br=new THREE.MeshStandardMaterial({color:'#d9a441',metalness:1,roughness:.25,side:2}),arc=(cx,s,q)=>Array.from({length:17},(_,i)=>{const t=(i/16-.5)*2,y=t*.36*s;return[cx+q*Math.sqrt(.44*.44-y*y),y]});
+const R=1.7,G=new THREE.Group();sc.add(G);
+const o=lat([[2.02,.52],[2.62,.52],[2.7,.44],[2.7,-.44],[2.62,-.52],[2.02,-.52],[1.98,-.4],...arc(R,1,1),[1.98,.4],[2.02,.52]],stl),inn=lat([[.92,.52],[1.38,.52],[1.42,.4],...arc(R,1,-1).reverse(),[1.42,-.4],[1.38,-.52],[.92,-.52],[.86,-.44],[.86,.44],[.92,.52]],stl),bl=new THREE.Group(),ba=new THREE.SphereGeometry(.42,40,28);for(let i=0;i<9;i++){const m=new THREE.Mesh(ba,stl),a=i/9*Math.PI*2;m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);bl.add(m)}
+const cg=new THREE.Group();for(const z of[.2,-.2]){const m=new THREE.Mesh(new THREE.RingGeometry(R-.13,R+.13,128),br);m.position.z=z;cg.add(m)}for(let i=0;i<9;i++){const a=(i+.5)/9*Math.PI*2,m=new THREE.Mesh(new THREE.BoxGeometry(.2,.16,.4),br);m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);m.rotation.z=a;cg.add(m);for(const z of[.21,-.21]){const t=new THREE.Mesh(new THREE.TorusGeometry(.45,.05,10,40),br);t.position.set(Math.cos(i/9*6.283)*R,Math.sin(i/9*6.283)*R,z);cg.add(t)}}
+G.add(o,bl,cg,inn);let p=0,sp=0,last=-1,vis=true;pin($('#x'),q=>{p=q;const i=Math.min(4,Math.floor(q*4.99));if(i!==last){last=i;$('#n').textContent=S[i][0];$('#d').textContent=S[i][1]}});new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('#x'));
+const fit=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};fit();addEventListener('resize',fit);let s=0;
+const f=()=>{requestAnimationFrame(f);if(!vis)return;s+=(p-s)*.12;const e=clamp(s*1.5-.12),q=e*e*(3-2*e),nr=innerWidth<760;sp+=.02*(1-q*.8);bl.rotation.z=cg.rotation.z=sp*.4;inn.rotation.y=sp;o.position.z=-2.6*q;bl.position.z=-.7*q;cg.position.z=1*q;inn.position.z=2.7*q;G.rotation.y=-.55-q*.62-s*.25;G.rotation.x=.28+q*.05;G.position.set(nr?0:1.35-q*.6,nr?.9:.1,0);cm.position.set(0,.1,(nr?17:10.5)+q*(nr?11:2.6));cm.lookAt(0,0,0);r.render(sc,cm)};f();
+const B=[];[10,15,20,25,30,35,40,45,50,55,60].forEach(b=>B.push([`BP 60${String(b/5).padStart(2,'0')}`,b,Math.round(330000/(b+9)/500)*500,(b*.42+1.2).toFixed(1)],[`BP 63${String(b/5).padStart(2,'0')}`,b,Math.round(230000/(b+9)/500)*500,(b*.86+3).toFixed(1)]));const u=()=>{const b=+$('#b').value,n=+$('#s').value;$('#bv').textContent=b;$('#sv').textContent=n.toLocaleString('en-US');$('#tb').innerHTML=B.filter(x=>Math.abs(x[1]-b)<=5).map(x=>`<tr class="${x[1]===b&&x[2]>=n?'':'no'}"><td><strong>${x[0]}</strong></td><td>${x[1]} mm</td><td>${x[2].toLocaleString('en-US')}</td><td>${x[3]} kN</td></tr>`).join('')};$('#b').oninput=$('#s').oninput=u;u();
+}
+</script>
+</body>
+</html>

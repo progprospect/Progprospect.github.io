@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linden Dental</title>
+<meta name="claude:search" content="A sample website design for Linden Dental, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:Figtree;color:#0d2b45;background:#b9ecdf}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:700;font-size:19px}header a{text-decoration:none}
+#bk{min-height:100svh;overflow:hidden}
+h1{text-align:center;font-weight:800;font-size:clamp(38px,5.4vw,78px);line-height:1;letter-spacing:-.045em;margin-top:2vh;text-wrap:balance}
+#days{display:flex;justify-content:center;gap:8px;margin:26px 0 4px;flex-wrap:wrap}#days button{border:0;background:#fff8;border-radius:12px;height:52px;padding:0 18px;font-weight:600}#days [aria-pressed=true]{background:#0d2b45;color:#fff}
+#mouth{width:min(1080px,100%);max-height:50svh;margin:auto;overflow:visible}.th{cursor:pointer;transition:transform .3s;transform-box:fill-box;transform-origin:50% 0}.th:hover{transform:translateY(8px)}.th.on path{fill:#ff6a55}.th.on text{fill:#0d2b45}.th.no{pointer-events:none}.th.no path{fill:#e99aa0}.th.no text{opacity:0}
+.th text{font:700 20px Figtree;text-anchor:middle;fill:#0d2b45}
+#ok{text-align:center;position:relative;margin-top:-6px;padding-bottom:100px}#ok p{font-size:20px;font-weight:600;margin-bottom:14px}#ok button{background:#ff6a55;border:0;border-radius:14px;height:60px;padding:0 34px;font-weight:750;font-size:19px}
+#pr{background:#fff;padding:13vh 0;border-radius:60px 60px 0 0}#pr .in{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw}h2{font-size:clamp(30px,3.6vw,48px);line-height:1.04;letter-spacing:-.04em;font-weight:800}
+dl{display:grid;grid-template-columns:1fr auto;font-size:21px}dl>*{padding:16px 0;border-bottom:2px solid #b9ecdf}dd{font-weight:750}
+#nv{background:#0d2b45;color:#fff;padding:12vh 0}#nv .in{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}#nv h3{font-size:25px;letter-spacing:-.02em;margin-bottom:8px}#nv h2{grid-column:1/-1}
+footer{background:#0d2b45;color:#fff;padding:20px max(20px,calc(50vw - 620px))}
+@media(max-width:800px){#pr .in,#nv .in{grid-template-columns:1fr}.th text{font-size:23px}}
+</style>
+</head>
+<body>
+<section id="bk"><div class="in"><header><a href="#">Linden Dental</a><a href="tel:+15550177">555 0177</a></header><h1>Pick a tooth, get a time</h1><div id="days" role="group" aria-label="Day"></div>
+<svg id="mouth" viewBox="0 0 1080 450" role="group" aria-label="Free appointment times"></svg><div id="ok" aria-live="polite"><p id="msg"></p><button id="go">Book this visit</button></div></div></section>
+<section id="pr"><div class="in"><h2>Prices you see before you sit down</h2><dl><dt>Check-up and clean</dt><dd>$85</dd><dt>White filling</dt><dd>$140</dd><dt>Root canal</dt><dd>$620</dd><dt>Crown</dt><dd>$780</dd><dt>Children under 12</dt><dd>Free check-up</dd></dl></div></section>
+<section id="nv"><div class="in"><h2>If you hate the dentist</h2><div><h3>Raise a hand</h3><p>We stop. Every time, no questions, for as long as you like.</p></div><div><h3>Bring headphones</h3><p>Or borrow ours. The long appointments come with a film.</p></div><div><h3>Come just to look</h3><p>The first visit can be a chat in the chair with nothing switched on.</p></div></div></section>
+<footer>Sample clinic, 28 Linden Street. Open Monday to Saturday.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const D=['Mon 11','Tue 12','Wed 13','Thu 14','Fri 15'],T=['8:30','9:00','9:30','10:00','10:30','11:30','12:00','14:00','14:30','15:30','16:00','17:00'];let d=1,k=4;
+$('#days').innerHTML=D.map(x=>`<button>${x}</button>`).join('');
+const free=i=>(i*7+d*5)%4!==0,draw=()=>{let s='<path d="M20 20C140 40 300 60 540 60S940 40 1060 20C1010 300 800 440 540 440S70 300 20 20Z" fill="#c8323f"/><path d="M300 380C380 300 700 300 780 380C710 425 630 440 540 440S370 425 300 380Z" fill="#f27f86"/>';
+T.forEach((t,i)=>{const u=(i-5.5)/5.5,x=540+u*445,w=88-14*Math.abs(u),h=150-60*u*u,y=52-22*u*u;s+=`<g class="th ${free(i)?'':'no'} ${i===k?'on':''}" data-i="${i}" ${free(i)?`tabindex="0" role="button" aria-label="${t}"`:''}><path d="M${x-w/2} ${y}h${w}l-3 ${h-34}c-1 ${26} -12 34 -${w/2-3} 34s-${w/2-4} -8 -${w/2-3} -34Z" fill="#fff" stroke="#c8323f" stroke-width="4"/><text x="${x}" y="${y+h*.55}">${t}</text></g>`});
+s+='<path d="M20 20C140 40 300 60 540 60S940 40 1060 20C1010 300 800 440 540 440S70 300 20 20Z" fill="none" stroke="#ff6a55" stroke-width="26" stroke-linejoin="round"/>';$('#mouth').innerHTML=s;$$('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',i===d));$('#msg').textContent=`${D[d]} at ${T[k]} with Dr Amara Lindgren`;$('#go').textContent='Book this visit'};
+$$('#days button').forEach((b,i)=>b.onclick=()=>{d=i;while(!free(k))k=(k+1)%12;draw()});const pk=e=>{const t=e.target.closest('.th');if(t&&(e.type==='click'||e.key==='Enter')){k=+t.dataset.i;draw()}};$('#mouth').onclick=pk;$('#mouth').onkeydown=pk;$('#go').onclick=()=>{$('#go').textContent='Booked (demo)';};draw();
+}
+</script>
+</body>
+</html>

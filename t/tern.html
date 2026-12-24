@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Energy</title>
+<meta name="claude:search" content="A sample website design for Tern Energy, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Red Hat Display";color:#052d3e;background:#fff;font-weight:500}
+#h{height:100svh;min-height:640px;position:relative;overflow:hidden;background:linear-gradient(#59b7e6,#d8f0fa 78%)}#sc{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;display:flex;justify-content:space-between;padding:22px 0;font-weight:750;font-size:20px}header a{text-decoration:none}
+h1{position:relative;font-weight:800;font-size:clamp(40px,6.4vw,100px);line-height:.92;letter-spacing:-.055em;max-width:10ch;margin-top:1vh}
+#pn{position:absolute;left:0;right:0;bottom:0;background:#052d3e;color:#fff;padding:22px 0 92px}#pn .in{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;align-items:end}#pn b{display:block;font-size:clamp(28px,3.4vw,50px);font-weight:800;letter-spacing:-.045em;line-height:1}#pn input{width:100%;accent-color:#ffd23e}
+#yr{padding:13vh 0}h2{font-weight:800;font-size:clamp(32px,4.2vw,62px);line-height:.98;letter-spacing:-.05em;max-width:17ch}#mo{display:flex;align-items:flex-end;gap:1.2%;height:300px;margin-top:50px}#mo div{flex:1;background:#59b7e6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:750;font-size:15px}
+#ow{background:#ffd23e;padding:13vh 0}#ow .in{display:grid;grid-template-columns:1fr 1fr;gap:6vw}#ow p{font-size:21px;margin-bottom:16px}footer{background:#ffd23e;padding:10px max(20px,calc(50vw - 620px))}
+@media(max-width:760px){#pn .in{grid-template-columns:repeat(3,1fr);gap:14px}#pn label{grid-column:1/-1}#pn{font-size:15px}#ow .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="h"><svg id="sc" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in"><header><a href="#">Tern Energy</a><a href="#ow">Own a share</a></header><h1>What can this wind do?</h1></div><div id="pn"><div class="in" aria-live="polite"><label for="w">Wind: <span id="wv"></span><input id="w" type="range" min="0" max="30" value="9"></label><p><b id="mw"></b>megawatts</p><p><b id="hm"></b>homes supplied</p><p><b id="st"></b>turbines now</p></div></div></section>
+<section id="yr" class="in"><h2>Winter does most of the work</h2><div id="mo"></div><p style="margin-top:16px">Share of a year’s output by month at our Skerry Bank site.</p></section>
+<section id="ow"><div class="in"><h2>The village owns a fifth of it</h2><div><p>Every site we build is offered first to the people who can see it. Shares start at $50.</p><p>Last year’s payment bought a minibus, a new hall roof and one very large Christmas tree.</p><a href="mailto:shares@tern.example">shares@tern.example</a></div></div></section><footer>Sample company. Output uses a simple 8 MW turbine curve.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const N=[[180,690,.55],[330,650,.36],[520,700,.74],[700,655,.4],[840,690,.6],[1010,705,.95],[1130,650,.38]];
+$('#sc').innerHTML=`<g id="cl" fill="#fff" opacity=".85">${[[120,190,1],[560,130,.7],[900,240,1.2]].map(c=>`<path transform="translate(${c[0]} ${c[1]}) scale(${c[2]})" d="M0 40Q-30 40 -26 16Q-10 -4 14 6Q30 -28 64 -14Q86 -30 104 -2Q136 0 130 40Z"/>`).join('')}</g><path d="${ridge(2,640,30)}" fill="#2f8f9d"/>`+N.map((n,i)=>`<g transform="translate(${n[0]} ${n[1]}) scale(${n[2]})"><path d="M-9 60L-5 -400H5L9 60Z" fill="#fff"/><g transform="translate(0 -404)"><g class="ro" data-o="${i*37}">${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M-4 0Q-15 -60 -5 -220Q0 -232 4 -220Q9 -80 5 0Z" fill="#fff"/>`).join('')}</g><circle r="11" fill="#052d3e"/></g></g>`).join('')+`<g id="se"></g>`;
+let v=9,a=0,t=0;const pw=w=>w<3||w>25?0:Math.min(8,8*Math.pow((w-2)/10.5,2.4)),nm=w=>w<1?'dead calm':w<6?'a light breeze':w<11?'flags fly straight':w<17?'hard to walk':w<=25?'a full gale':'a storm';
+const up=()=>{v=+$('#w').value;const m=pw(v)*42;$('#wv').textContent=`${v} m/s, ${nm(v)}`;$('#mw').textContent=Math.round(m);$('#hm').textContent=Math.round(m*820).toLocaleString('en-US');$('#st').textContent=v<3?'Waiting':v>25?'Parked safe':m>330?'Flat out':'Turning'};$('#w').oninput=up;up();
+const f=()=>{const q=v<3||v>25?0:Math.min(3.4,.3+v*.22);a+=q;t+=v*.004+.004;$$('.ro').forEach(r=>r.setAttribute('transform',`rotate(${a+ +r.dataset.o})`));$('#cl').setAttribute('transform',`translate(${(t*30)%1500-250} 0)`);$('#se').innerHTML=[['#1f7a94',690,1],['#12607d',735,1.7],['#052d3e',775,2.6]].map(([c,y,s])=>{let d=`M0 800`;for(let x=0;x<=1200;x+=24)d+=`L${x} ${(y+Math.sin(x*.018*s+t*s)*(2+v*.6)).toFixed(1)}`;return`<path d="${d}L1200 800Z" fill="${c}"/>`}).join('');if(!calm)requestAnimationFrame(f)};f();
+$('#mo').innerHTML=[13,11,10,8,6,4,4,5,8,10,11,10].map((m,i)=>`<div style="height:${m/13*100}%;${m>9?'background:#052d3e;color:#fff':''}">${'JFMAMJJASOND'[i]}</div>`).join('');
+}
+</script>
+</body>
+</html>

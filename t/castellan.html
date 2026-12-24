@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Castellan</title>
+<meta name="claude:search" content="A sample website design for Castellan, one of thirty-five templates in the ProgProspect gallery. All names, prices and figures on it are sample content.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+body{font-family:"Hanken Grotesk";color:#04282b;background:#fff}
+header{display:flex;justify-content:space-between;padding:22px 0;font-weight:650;font-size:19px}header a{text-decoration:none}
+h1,h2{font-family:Literata,serif;font-weight:400;letter-spacing:-.03em;line-height:1.05}h1{font-size:clamp(34px,4.7vw,70px);max-width:19ch;margin:3vh 0 34px}
+.tb{display:flex;gap:0;flex-wrap:wrap;border-bottom:3px solid #04484c}.tb button{border:0;background:none;padding:14px 22px 14px 0;margin-right:14px;font-weight:600;font-size:18px;opacity:.65}.tb [aria-pressed=true]{opacity:1;box-shadow:inset 0 -5px #04484c}
+#fd{display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;padding:34px 0 8vh;align-items:center}#fd h2{font-size:clamp(28px,3vw,44px);margin-bottom:16px}#fd details{margin-top:20px;border-top:1px solid #04282b44;padding-top:14px}summary{font-weight:650;cursor:pointer;min-height:44px}
+#ch{width:100%;overflow:visible}#ch text{font:600 17px "Hanken Grotesk"}
+#ho{background:#04484c;color:#fff;padding:14vh 0}#ho h2{font-size:clamp(32px,4.2vw,62px);max-width:20ch}#ho ol{display:grid;grid-template-columns:2fr 5fr 3fr 2fr;margin-top:8vh}#ho li{padding:18px 18px 22px;border-top:12px solid var(--c)}#ho b{display:block;font-size:22px;margin-bottom:6px}
+#pe{padding:13vh 0;display:grid;grid-template-columns:1fr 1fr;gap:6vw}#pe h2{font-size:clamp(30px,3.6vw,52px)}#pe p{font-size:20px;margin-bottom:18px}#pe a{font-weight:650}footer{padding:10px 0}
+@media(max-width:800px){#fd,#pe{grid-template-columns:1fr}#ho ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="in"><header><a href="#">Castellan</a><a href="#pe">Put a question to us</a></header><h1>Here is what we found. Then we will tell you who we are.</h1><div class="tb" role="group" aria-label="Findings"></div><section id="fd" aria-live="polite"><div id="tx"></div><svg id="ch" viewBox="0 0 640 400" role="img"></svg></section></div>
+<section id="ho"><div class="in"><h2>Twelve weeks, and most of it spent on your floor, not in our office</h2><ol><li style="--c:#f5b700"><b>Weeks 1 and 2</b>Read everything. Ask the night shift.</li><li style="--c:#e4572e"><b>Weeks 3 to 7</b>Count it ourselves. Your numbers are checked, never assumed.</li><li style="--c:#76c7b7"><b>Weeks 8 to 10</b>Try the fix on one site.</li><li style="--c:#fff"><b>Weeks 11 and 12</b>Hand it over. Leave.</li></ol></div></section>
+<section id="pe" class="in"><h2>Thirty-one people. No juniors sent in your place.</h2><div><p>The partner who answers your first call does the work and signs the report. If we cannot help, we say so on that call.</p><p><a href="mailto:question@castellan.example">question@castellan.example</a></p></div></section><footer class="in">Sample firm. Findings and figures are invented.</footer>
+<script src="../data.js"></script>
+<script src="../kit.js"></script>
+
+<script>
+{
+const F=[['Warehousing','Half the delay happens before anything moves','Orders sat for nine hours on average before anyone touched them. Faster trucks would have saved forty minutes. A second release each day saved seven hours.','We timed 1,140 orders over three weeks on two sites, from payment to doorstep, and split each into six steps.'],['Retail','Longer opening hours moved sales, not grew them','Late opening added 11% after 6 pm and removed 10% before noon. The wage bill rose by a tenth.','Twenty shops opened late for eight weeks. Twenty similar shops did not. We compared the two groups hour by hour.'],['Hospitals','Beds were free. Nobody knew.','On a normal day 14 beds stood empty for more than three hours, because the news travelled by phone.','Two people with stopwatches, four wards, ten days, checked against the cleaning log.']];
+const T=(x,y,t,a='start',f='#04282b')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${f}">${t}</text>`;
+const G=[()=>[['Waiting for release',9,1],['Picking',1.6],['Packing',.9],['Waiting for truck',2.1],['On the road',3.4],['Doorstep',.4]].map((r,i)=>T(0,38+i*64,r[0])+`<rect x="190" y="${16+i*64}" width="${r[1]*42}" height="36" fill="${r[2]?'#e4572e':'#a9cfc9'}"/>`+T(200+r[1]*42,40+i*64,r[1]+' h')).join(''),
+()=>{const A=[60,82,96,110,118,108,92,70,30,10],B=[50,71,85,98,112,108,96,84,62,46],X=i=>20+i*66,Y=v=>350-v*2.5,l=a=>a.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('');return `<path d="${l(A)}L${X(9)} ${Y(B[9])}${B.map((v,i)=>[X(i),Y(v)]).reverse().map(p=>'L'+p.join(' ')).join('')}Z" fill="#f5b700" opacity=".35"/><path d="${l(A)}" fill="none" stroke="#7da9a5" stroke-width="5"/><path d="${l(B)}" fill="none" stroke="#e4572e" stroke-width="6"/><path d="M0 352H640" stroke="#04282b" stroke-width="2"/>`+['9:00','12:00','15:00','18:00'].map((t,i)=>T(X(i*3),382,t,i?'middle':'start')).join('')+T(410,150,'Late opening','start','#b83a15')+T(455,335,'Usual hours','end','#3f7470')},
+()=>Array.from({length:96},(_,i)=>{const e=[5,11,17,23,29,34,41,48,55,61,68,77,84,90].includes(i);return`<rect x="${(i%16)*40}" y="${(i/16|0)*56}" width="30" height="44" rx="4" fill="${e?'#e4572e':'#a9cfc9'}"/>`}).join('')+`<rect y="352" width="22" height="22" fill="#e4572e"/>`+T(32,370,'Empty over three hours')+`<rect x="290" y="352" width="22" height="22" fill="#a9cfc9"/>`+T(322,370,'In use')];
+$('.tb').innerHTML=F.map(f=>`<button>${f[0]}</button>`).join('');const s=i=>{$$('.tb button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#tx').innerHTML=`<h2>${F[i][1]}</h2><p style="font-size:19px">${F[i][2]}</p><details><summary>How we know</summary><p>${F[i][3]}</p></details>`;$('#ch').innerHTML=G[i]();$('#ch').setAttribute('aria-label',F[i][1])};$$('.tb button').forEach((b,i)=>b.onclick=()=>s(i));s(0);
+}
+</script>
+</body>
+</html>
