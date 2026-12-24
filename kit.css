@@ -1,0 +1,21 @@
+@import url(fonts.css);
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;line-height:1.5;font-size:17px}
+svg,canvas,img{display:block;max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input[type=range]{accent-color:currentColor;min-height:32px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+footer{padding-bottom:104px!important}
+/* dock: the small bar that takes a visitor back to the gallery */
+#dock{position:fixed;z-index:999;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:16px;background:#050713;color:#fff;font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;box-shadow:0 0 0 1px #3a4bff66,0 10px 30px #0006;width:max-content;max-width:calc(100vw - 12px)}
+#dock a{display:flex;align-items:center;height:44px;padding:0 13px;border-radius:11px;text-decoration:none;white-space:nowrap}
+#dock a:hover{background:#ffffff1f}
+#dock a.use{background:linear-gradient(100deg,#16bdf0,#2b63f6 55%,#6a45ee);font-weight:650}
+#dock svg{width:20px;height:20px}
+#dock a{flex:none}#dock .note{padding:0 10px;color:#aeb6d8;font-size:13px;white-space:nowrap}
+@media(max-width:720px){#dock .note{display:none}#dock a{padding:0 10px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

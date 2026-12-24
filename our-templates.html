@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProgProspect website portfolio</title>
+<meta name="claude:search" content="Portfolio site for ProgProspect web design. It opens on a 3D logo tile you can spin, then scrolling flies the camera through it into a tunnel of website screens. Below are 35 full website templates in seven groups (minimalist, professional, modern, premium, corporate, creative, interactive), each opening full page, plus a custom website builder that writes a brief. Template gallery, agency showcase.">
+<style>
+@import url(fonts.css);
+/* The logo is the site: its rim gradient is the outside, its dark tile is the inside. */
+:root{--ink:#050713;--in:#0d1130;--cy:#17bdf0;--bl:#2b63f6;--vi:#6a45ee;--soft:#b9c3ee;--field:linear-gradient(125deg,#17bdf0,#2b63f6 48%,#6a45ee)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:#fff;font:450 17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:122%;font-weight:800;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+ul,ol{list-style:none;padding:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.in{width:min(1320px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:14px;border:0;font-weight:700;text-decoration:none;background:#fff;color:var(--ink)}
+.btn.d{background:var(--ink);color:#fff}.btn:hover{outline:3px solid #ffffff80;outline-offset:2px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;z-index:40;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:14px max(20px,calc(50vw - 660px));transition:background .3s}
+.top.k{background:#050713f5}
+.top .lg{display:flex;align-items:center;gap:12px;margin-right:auto;font:800 19px/1 Archivo;font-stretch:115%;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.top svg{width:40px;height:40px;flex:none}.top a:not(.lg){white-space:nowrap;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;text-decoration:none}.top a:not(.lg):hover{background:#ffffff26}
+#dive{height:640vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--field)}
+.stage.dark{background:var(--ink)}#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}#gl.hit{cursor:pointer}
+#veil{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+.hi{position:absolute;left:max(20px,calc(50vw - 660px));bottom:clamp(40px,11vh,120px);width:min(660px,100% - 40px);pointer-events:none}
+.hi a{pointer-events:auto}.hi h1{font-size:clamp(46px,7vw,106px);line-height:.88;letter-spacing:-.05em;color:#fff}
+.hi p{font-size:20px;margin:22px 0 26px;max-width:33em;font-weight:550}.hi div{display:flex;gap:10px;flex-wrap:wrap}
+#cap{position:absolute;left:max(20px,calc(50vw - 660px));bottom:clamp(30px,8vh,80px);opacity:0;transition:opacity .3s;pointer-events:none;max-width:min(620px,calc(100% - 40px));background:var(--ink);border-radius:20px;padding:22px 26px 20px}
+#cap b{display:block;font:800 clamp(36px,5vw,76px)/.92 Archivo;font-stretch:122%;letter-spacing:-.045em}#cap span{font-size:19px;display:block;margin-top:10px;max-width:30em;color:#e4e9ff}
+#skip{position:absolute;right:max(20px,calc(50vw - 660px));bottom:clamp(30px,8vh,80px);opacity:0;pointer-events:none;transition:opacity .3s}
+.in3 #cap,.in3 #skip{opacity:1}.in3 #skip{pointer-events:auto}
+.nogl .hi{bottom:auto;top:24vh}.nogl#dive{height:100svh}
+@media(max-width:760px){.top .opt{display:none!important}.top .lg{font-size:17px;gap:9px}.hi{bottom:34px}.hi p{font-size:17px;margin:14px 0 18px}.hi h1{font-size:13.4vw}#skip{bottom:auto;top:80px}.top a:not(.lg){padding:0 12px}}
+</style>
+<header class="top" id="top"><a class="lg" href="#dive"><svg viewBox="0 0 768 768" aria-hidden="true"><defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1fc3ee"/><stop offset=".5" stop-color="#2b63f6"/><stop offset="1" stop-color="#6a45ee"/></linearGradient></defs><rect width="768" height="768" rx="170" fill="url(#lf)"/><rect x="26" y="26" width="716" height="716" rx="146" fill="#050713"/><path fill="url(#lf)" fill-rule="evenodd" d="M190 200H465A160 160 0 0 1 465 520H335V572H190ZM325 325V395H455A35 35 0 0 0 455 325Z"/><path fill="#17d6f0" d="M190 572H335V625H190Z"/></svg>ProgProspect</a><a href="#templates">Templates</a><a href="#custom">Custom<span class="opt">&nbsp;build</span></a><a class="opt" href="#about">About</a></header>
+<main>
+<section id="dive"><div class="stage" id="stage">
+<canvas id="gl" role="img" aria-label="The ProgProspect logo as a 3D object. Drag to spin it. Scroll to fly through it into a tunnel of website designs."></canvas><div id="veil"></div>
+<div class="hi" id="hi"><h1>Step inside 35 websites</h1><p>Drag the P to spin it. Scroll to go through it.</p><div><a class="btn" href="#templates">Go straight to the templates</a><a class="btn d" href="#custom">Build a custom one</a></div></div>
+<div id="cap" aria-hidden="true"><b></b><span></span></div><a class="btn" id="skip" href="#templates" tabindex="-1">Skip the flight</a>
+</div></section>
+
+<style>
+#templates{padding:12vh 0 4vh}#templates>.in>h2{font-size:clamp(36px,5.4vw,80px);max-width:15ch}#templates>.in>p{font-size:19px;color:var(--soft);margin:18px 0 26px;max-width:38em}
+#chips{position:sticky;top:68px;z-index:20;background:var(--ink);padding:10px 0;overflow-x:auto;scrollbar-width:none}#chips .in{display:flex;gap:6px}#chips a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:650;text-decoration:none;background:var(--in)}#chips a:hover{background:#1c2456}#chips a.on{background:var(--field)}
+.cat{padding:9vh 0 3vh;scroll-margin-top:-12px}.cat header{display:grid;grid-template-columns:1fr minmax(0,430px);gap:24px;align-items:end;margin-bottom:34px}.cat h3{font-size:clamp(40px,7.4vw,112px);line-height:.86;letter-spacing:-.05em}.cat header p{color:var(--soft);font-size:18px}
+.gd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 26px;perspective:1700px}
+.cd{grid-column:span var(--s);display:flex;flex-direction:column;text-decoration:none;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(var(--rx,0deg)) translateY(var(--ty,0px))}
+.sc{position:relative;flex:1;border-radius:16px;overflow:hidden;background:#1a2050;transition:transform .35s cubic-bezier(.2,.8,.3,1);transform:rotateX(var(--ax,0deg)) rotateY(var(--ay,0deg)) translateZ(var(--z,0px));aspect-ratio:16/10}
+.sc img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;position:absolute;inset:0}
+.sc::after{content:"Open full page";position:absolute;right:14px;bottom:14px;background:var(--ink);color:#fff;padding:11px 17px;border-radius:11px;font-weight:650;opacity:0;transform:translateY(8px);transition:.2s}.cd:hover .sc::after,.cd:focus-visible .sc::after{opacity:1;transform:none}
+.cd:focus-visible{outline:0}.cd:focus-visible .sc{outline:4px solid #fff;outline-offset:4px}
+.ct{display:flex;justify-content:space-between;gap:16px;padding-top:14px;align-items:baseline}.ct b{font:750 21px/1.2 Archivo;font-stretch:110%;letter-spacing:-.02em}.ct span{color:var(--soft);text-align:right;font-size:16px;line-height:1.35}
+@media(max-width:860px){.cd{grid-column:span 12}.cat header{grid-template-columns:1fr;gap:14px}.gd{gap:28px}#chips .in{width:max-content;margin:0;padding:0 20px}}
+</style>
+<section id="templates"><div class="in"><h2>Pick one and walk around in it</h2><p>Every design opens as a complete page you can scroll, click and play with. The businesses, prices and figures inside are samples, ready to be swapped for yours.</p></div><nav id="chips" aria-label="Template styles"><div class="in"></div></nav><div id="cats"></div></section>
+
+<style>
+#custom{background:var(--field);margin-top:12vh;padding:12vh 0 13vh;scroll-margin-top:0}#custom h2{font-size:clamp(40px,6.6vw,100px);line-height:.88;letter-spacing:-.05em;max-width:13ch}#custom .in>p{font-size:20px;margin:20px 0 44px;max-width:34em;font-weight:550}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.pn{background:var(--ink);border-radius:22px;padding:clamp(20px,2.6vw,34px);display:grid;gap:26px}.pn label,.pn legend{font-weight:700;display:block;margin-bottom:9px;padding:0}.pn fieldset{border:0;padding:0}
+.pn input[type=text],.pn select,.pn textarea{width:100%;min-height:52px;border-radius:12px;border:2px solid #323c7a;background:var(--in);padding:10px 14px;font-size:17px}.pn textarea{min-height:92px;resize:vertical}.pn option{background:var(--in)}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg label{margin:0;font-weight:600;cursor:pointer}.tg input{position:absolute;opacity:0;width:1px;height:1px}.tg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--in);border:2px solid #323c7a}.tg input:checked+span{background:#fff;color:var(--ink);border-color:#fff}.tg input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.tg.co span{width:64px;padding:0;background:linear-gradient(110deg,var(--a) 50%,var(--b) 0);border-color:transparent}.tg.co input:checked+span{background:linear-gradient(110deg,var(--a) 50%,var(--b) 0);outline:3px solid #fff;outline-offset:3px;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pv{position:sticky;top:90px;height:min(720px,calc(100svh - 110px));perspective:1600px;touch-action:pan-y}
+#iso{position:absolute;left:50%;top:50%;width:340px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.lay{position:absolute;left:0;width:340px;transform-style:preserve-3d;transition:top .5s cubic-bezier(.2,.8,.3,1);}.lay svg{display:block;width:100%;height:100%;border-radius:5px;transform:translateZ(var(--l,16px));animation:ld .55s cubic-bezier(.2,1.2,.4,1)}@keyframes ld{from{transform:translateZ(340px);opacity:0}}
+.lay::before{content:"";position:absolute;inset:0;background:#05071366;filter:blur(7px);border-radius:8px}
+#bs{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:650;font-size:18px}
+#out{border-top:2px solid #323c7a;padding-top:22px}#out pre{white-space:pre-wrap;font:500 16px/1.5 "Hanken Grotesk";color:#dbe2ff;max-height:240px;overflow:auto;margin-bottom:16px}#out div{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:940px){.bd{grid-template-columns:1fr}.pv{position:relative;top:0;height:480px;order:-1}.two{grid-template-columns:1fr}}
+</style>
+<section id="custom"><div class="in"><h2>Or start from nothing</h2><p>Choose the parts and watch the page stack up. You finish with a clear brief to send.</p>
+<div class="bd"><form class="pn" id="bf" autocomplete="off">
+<div class="two"><div><label for="biz">Business or project name</label><input type="text" id="biz" maxlength="60"></div><div><label for="kind">What is it for?</label><select id="kind"><option>A business website<option>An online shop<option>A personal portfolio<option>Bookings and appointments<option>A web app or dashboard<option>An event or launch</select></div></div>
+<div class="two"><div><label for="style">Style</label><select id="style"></select></div><div><label for="base">Start from a template</label><select id="base"></select></div></div>
+<fieldset><legend>Sections on the page</legend><div class="tg" id="secs"></div></fieldset>
+<fieldset><legend>Colours</legend><div class="tg co" id="cols"></div></fieldset>
+<fieldset><legend>Extra work</legend><div class="tg" id="ext"></div></fieldset>
+<div><label for="note">Anything else we should know?</label><textarea id="note" maxlength="600"></textarea></div>
+<div class="two"><div><label for="who">Your name</label><input type="text" id="who" maxlength="60"></div><div><label for="reach">Phone or email</label><input type="text" id="reach" maxlength="80"></div></div>
+<div id="out"><label>Your brief</label><pre id="brief"></pre><div id="send"><button type="button" class="btn" id="copy">Copy the brief</button><button type="button" class="btn d" id="reset">Start again</button></div><p id="to" hidden style="margin-top:14px;color:var(--soft)"></p></div>
+</form><div class="pv" id="pv"><div id="iso" role="img" aria-label="Live 3D preview of your page"></div><p id="bs" aria-live="polite"></p></div></div></div></section>
+
+<style>
+#about{background:#fff;color:var(--ink);padding:13vh 0}#about .in{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw}#about h2{font-size:clamp(34px,4.8vw,72px)}#about p{font-size:20px;margin-top:22px;max-width:32em}
+#about li{padding:20px 0;border-top:3px solid var(--ink)}#about li b{display:block;font:750 25px/1.15 Archivo;font-stretch:112%;letter-spacing:-.02em;margin-bottom:4px}
+.ft{padding:9vh 0 5vh}.ft h2{font-size:clamp(44px,10.6vw,168px);line-height:.84;letter-spacing:-.06em}.ft .in div{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;align-items:center;margin-top:6vh}.ft a{min-height:44px;display:inline-flex;align-items:center;margin-right:20px}
+@media(max-width:860px){#about .in{grid-template-columns:1fr}}
+#view{position:fixed;inset:0;z-index:90;display:none}#view.on{display:block}#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s;background:#fff}#view iframe.ok{opacity:1}
+#zoom{position:absolute;overflow:hidden;background:#1a2050;background-size:cover;background-position:50% 0;transform-origin:0 0}
+</style>
+<section id="about"><div class="in"><div><h2>ProgProspect team builds these by hand</h2><p>We are the ProgProspect team. ProgProspect is where we design and build websites, shops and web apps for people who would like theirs to be remembered.</p><p>Choose a template and we fit it to your business, or send a brief and we start from an empty page.</p><p>Write to us at <a href="mailto:progprospectacademy@gmail.com" style="font-weight:700;overflow-wrap:anywhere">progprospectacademy@gmail.com</a></p></div><ul><li><b>Dugenix</b>An online shop, designed and built end to end. <a href="https://dugenix.in" target="_blank" rel="noopener">dugenix.in</a></li><li><b>Hospital management app</b>Patients, invoices and WhatsApp updates in one place.</li><li><b>Clinic booking site</b>Appointments online, confirmed on WhatsApp.</li></ul></div></section>
+</main>
+<footer class="ft"><div class="in"><h2>ProgProspect</h2><div><nav aria-label="Footer"><a href="#templates">Templates</a><a href="#custom">Custom build</a><a href="#about">About</a></nav><a href="mailto:progprospectacademy@gmail.com">progprospectacademy@gmail.com</a><a href="#dive">Back to the P</a></div></div></footer>
+<div id="view" role="dialog" aria-modal="true" aria-label="Template, full page"></div>
+
+<script src="data.js"></script>
+<script>
+{
+/* gallery */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LAY=[[6,6,4,4,4],[4,4,4,6,6]];
+$('#chips .in').innerHTML=CATS.map(c=>`<a href="#c-${c.id}">${c.name}</a>`).join('');
+$('#cats').innerHTML=CATS.map((c,k)=>`<section class="cat in" id="c-${c.id}"><header><h3>${c.name}</h3><p>${c.line}</p></header><div class="gd">${TEMPLATES.filter(t=>t.cat===c.id).map((t,i)=>{const s=LAY[k%2][i];return`<a class="cd" style="--s:${s}" href="t/${t.id}.html" data-id="${t.id}"><div class="sc"><img src="thumb/${t.id}.webp" alt="" loading="lazy" width="1000" height="625"></div><div class="ct"><b>${t.name}</b><span>${s===4?t.kind:t.hook}</span></div></a>`}).join('')}</div></section>`).join('');
+const cards=$$('.cd'),chips=$$('#chips a'),cats=$$('.cat');
+/* screens lie flat below the fold and stand up as they are scrolled in */
+let q=false;const rise=()=>{q=false;const H=innerHeight;if(!calm)cards.forEach(c=>{const g=c.parentNode._t??=0,y=c._y-scrollY,t=clamp((H*1.02-y)/(H*.5)),e=1-Math.pow(1-t,3);if(c._e!==e){c._e=e;c.style.setProperty('--rx',(1-e)*-62+'deg');c.style.setProperty('--ty',(1-e)*90+'px')}});
+let on=0;cats.forEach((s,i)=>{if(s._y-scrollY<H*.45)on=i});if(chips._o!==on){chips._o=on;chips.forEach((c,i)=>c.classList.toggle('on',i===on));const p=$('#chips');if(p.scrollWidth>p.clientWidth)p.scrollTo({left:chips[on].offsetLeft-60,behavior:'smooth'})}
+$('#top').classList.toggle('k',scrollY>($('#dive').offsetHeight-innerHeight)*.27)};
+const off=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y},meas=()=>{cards.forEach(c=>c._y=off(c));cats.forEach(c=>c._y=off(c));rise()};
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(rise)}},{passive:true});new ResizeObserver(meas).observe(document.body);meas();
+if(matchMedia('(hover:hover)').matches&&!calm)cards.forEach(c=>{const s=$('.sc',c);c.onpointermove=e=>{const r=c.getBoundingClientRect();s.style.setProperty('--ay',((e.clientX-r.left)/r.width-.5)*14+'deg');s.style.setProperty('--ax',(.5-(e.clientY-r.top)/r.height)*11+'deg');s.style.setProperty('--z','34px')};c.onpointerleave=()=>['--ay','--ax','--z'].forEach(k=>s.style.removeProperty(k))});
+
+/* full-page viewer: each template is its own page, shown edge to edge, with its own address (#id) */
+const view=$('#view'),byId=id=>TEMPLATES.find(t=>t.id===id);let open=null,back=null;
+const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch{}};
+const show=(id,from)=>{open=id;window.PAUSE=true;document.documentElement.style.overflow='hidden';view.classList.add('on');view.innerHTML='';
+if(from&&!calm){const r=from.getBoundingClientRect(),z=document.createElement('div');z.id='zoom';z.style.cssText=`left:0;top:0;width:100%;height:100%;background-image:url(thumb/${id}.webp)`;view.append(z);z.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${r.width/innerWidth},${r.height/innerHeight})`,borderRadius:'40px'},{transform:'none',borderRadius:'0'}],{duration:520,easing:'cubic-bezier(.6,0,.1,1)'})}
+const f=document.createElement('iframe');f.name='pp-view';f.title=byId(id).name+', full page';f.allow='autoplay; fullscreen';const s=()=>f.classList.add('ok');f.onload=()=>{setTimeout(s,from&&!calm?430:0);try{f.contentWindow.focus()}catch{}};setTimeout(s,3500);f.src=`t/${id}.html`;view.append(f)};
+const close=()=>{if(!open)return;const c=$(`.cd[data-id="${open}"]`);open=null;window.PAUSE=false;view.classList.remove('on');view.innerHTML='';document.documentElement.style.overflow='';(back||c)?.focus?.({preventScroll:!!back});back=null};
+window.openTemplate=(id,el)=>{back=el||null;show(id,el);try{location.hash=id}catch{}};
+$('#cats').onclick=e=>{const a=e.target.closest('.cd');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const s=$('.sc',a);show(a.dataset.id,s);back=a;location.hash=a.dataset.id};
+const route=()=>{let h=location.hash.slice(1);if(byId(h)){if(open!==h)show(h);return}close();if(h.startsWith('build-')&&byId(h.slice(6))){pick(h.slice(6));$('#custom').scrollIntoView()}};
+addEventListener('hashchange',route);
+addEventListener('message',e=>{const d=e.data;if(!d||!d.pp||!open||e.source!==$('#view iframe')?.contentWindow)return;if(d.pp==='close'){close();setHash('templates')}else if(d.pp==='use'){const id=open;back=null;close();pick(id);setHash('build-'+id);$('#custom').scrollIntoView({behavior:'instant'})}else if(byId(d.pp)){show(d.pp);setHash(d.pp);back=null}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open){close();setHash('templates')}});
+
+/* custom builder */
+const B=(h,s)=>({h,s}),ln=(x,y,w,c,h=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`;
+const SEC={
+'Opening screen':B(150,(a,b)=>`<rect width="340" height="150" fill="${a}"/>${ln(18,14,40,'#fff')}${ln(238,14,24,'#fff')}${ln(270,14,24,'#fff')}${ln(300,14,24,'#fff')}${ln(18,56,150,'#fff',15)}${ln(18,78,110,'#fff',15)}<rect x="18" y="108" width="66" height="20" rx="6" fill="${b}"/><circle cx="258" cy="88" r="46" fill="${b}"/><rect x="226" y="70" width="80" height="54" rx="8" fill="#fff" opacity=".85"/>`),
+'About':B(84,(a,b)=>`<rect width="340" height="84" fill="#fff"/><circle cx="58" cy="42" r="28" fill="${b}"/>${ln(108,20,120,a,11)}${ln(108,40,206,'#c6cbe0')}${ln(108,52,190,'#c6cbe0')}${ln(108,64,130,'#c6cbe0')}`),
+'Services':B(92,(a,b)=>`<rect width="340" height="92" fill="#e9ecfa"/>${[0,1,2].map(i=>`<rect x="${18+i*104}" y="16" width="${96}" height="60" rx="7" fill="${i===1?a:'#fff'}"/><circle cx="${36+i*104}" cy="34" r="8" fill="${b}"/>${ln(28+i*104,52,60,i===1?'#fff':a)}${ln(28+i*104,63,44,'#c6cbe0',5)}`).join('')}`),
+'Photo gallery':B(120,(a,b)=>`<rect width="340" height="120" fill="#fff"/><rect x="16" y="14" width="150" height="92" rx="6" fill="${a}"/><path d="M16 106V84L60 50L96 82L122 62L166 92V106Z" fill="${b}"/><rect x="174" y="14" width="72" height="42" rx="6" fill="${b}"/><rect x="252" y="14" width="72" height="42" rx="6" fill="#c6cbe0"/><rect x="174" y="63" width="150" height="43" rx="6" fill="${a}" opacity=".55"/>`),
+'Shop':B(112,(a,b)=>`<rect width="340" height="112" fill="#f3f4fb"/>${[0,1,2,3].map(i=>`<rect x="${16+i*78}" y="14" width="70" height="60" rx="6" fill="${i%2?b:'#fff'}"/><path d="M${36+i*78} 34h30l-4 30h-22zM${43+i*78} 34q8 -20 16 0" fill="${i%2?'#fff':a}" stroke="${i%2?'#fff':a}" stroke-width="2" fill-opacity=".9"/>${ln(16+i*78,82,46,a)}${ln(16+i*78,94,26,b)}`).join('')}`),
+'Booking calendar':B(100,(a,b)=>`<rect width="340" height="100" fill="${a}"/>${ln(18,24,90,'#fff',12)}${ln(18,46,110,'#ffffff99')}<rect x="18" y="64" width="62" height="18" rx="6" fill="${b}"/><rect x="164" y="10" width="160" height="80" rx="7" fill="#fff"/>${Array.from({length:21},(_,i)=>`<rect x="${174+(i%7)*21}" y="${20+(i/7|0)*22}" width="15" height="16" rx="4" fill="${[4,9,17].includes(i)?b:'#e1e5f6'}"/>`).join('')}`),
+'Prices':B(96,(a,b)=>`<rect width="340" height="96" fill="#fff"/>${[0,1,2].map(i=>`<rect x="${18+i*104}" y="${i===1?8:18}" width="96" height="${i===1?80:62}" rx="7" fill="${i===1?b:'#e9ecfa'}"/>${ln(30+i*104,30,38,i===1?'#fff':a,14)}${ln(30+i*104,54,62,i===1?'#ffffffaa':'#c6cbe0',5)}${ln(30+i*104,64,50,i===1?'#ffffffaa':'#c6cbe0',5)}`).join('')}`),
+'Customer reviews':B(74,(a,b)=>`<rect width="340" height="74" fill="${b}"/>${[0,1].map(i=>`<path d="M${18+i*156} 14h146v36h-116l-14 12v-12h-16z" fill="#fff"/>${ln(30+i*156,24,110,a)}${ln(30+i*156,36,78,'#c6cbe0')}`).join('')}`),
+'Blog or news':B(86,(a,b)=>`<rect width="340" height="86" fill="#fff"/>${[0,1].map(i=>`<rect x="18" y="${12+i*34}" width="50" height="27" rx="5" fill="${i?a:b}"/>${ln(80,17+i*34,150,a)}${ln(80,29+i*34,210,'#c6cbe0',5)}`).join('')}`),
+'3D scene':B(130,(a,b)=>`<rect width="340" height="130" fill="#050713"/><path d="M170 18L218 44V92L170 118L122 92V44Z" fill="${a}"/><path d="M170 18L218 44L170 70L122 44Z" fill="${b}"/><path d="M170 70V118L122 92V44Z" fill="#fff" opacity=".28"/><ellipse cx="170" cy="68" rx="112" ry="28" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(-12 170 68)"/>`),
+'Customer login':B(74,(a,b)=>`<rect width="340" height="74" fill="#e9ecfa"/>${ln(18,22,96,a,12)}${ln(18,44,120,'#a9b1d2')}<rect x="180" y="12" width="144" height="21" rx="6" fill="#fff"/><rect x="180" y="39" width="92" height="21" rx="6" fill="#fff"/><rect x="278" y="39" width="46" height="21" rx="6" fill="${b}"/>`),
+'Map and contact':B(88,(a,b)=>`<rect width="340" height="88" fill="${a}"/><rect x="164" width="176" height="88" fill="#dfe6f5"/><path d="M164 30L340 58M220 0L250 88M164 70L300 0" stroke="#fff" stroke-width="7"/><path d="M262 58C246 40 246 22 262 22S278 40 262 58Z" fill="${b}"/>${ln(18,22,84,'#fff',12)}${ln(18,46,110,'#ffffff99')}${ln(18,58,88,'#ffffff99')}`)};
+const COL=[['Logo blue and cyan','#2b63f6','#17bdf0'],['Forest and lime','#14532d','#a3d65c'],['Wine and blush','#6b1230','#ffb3c4'],['Navy and gold','#14213d','#fca311'],['Violet and coral','#5b2be0','#ff7a66'],['Charcoal and red','#22252b','#f2402f'],['Teal and sand','#0f6a6a','#f0cf94']],EXT=['Logo design','Writing the words','Photos','WhatsApp messages','Online payments','Telugu or another language','Google listing','Monthly care'];
+const chk=(n,v,i,t='checkbox',on=false,st='')=>`<label style="${st}"><input type="${t}" name="${n}" value="${v}" id="${n}-${i}" ${on?'checked':''} ${n==='col'?`aria-label="${v}"`:''}><span ${n==='col'?`title="${v}"`:''}>${n==='col'?'':v}</span></label>`;
+$('#secs').innerHTML=Object.keys(SEC).map((s,i)=>chk('sec',s,i,'checkbox',[0,2,3,11].includes(i))).join('');$('#cols').innerHTML=COL.map((c,i)=>chk('col',c[0],i,'radio',i===4,`--a:${c[1]};--b:${c[2]}`)).join('');$('#ext').innerHTML=EXT.map((c,i)=>chk('ext',c,i)).join('');
+$('#style').innerHTML='<option>Not sure yet</option>'+CATS.map(c=>`<option>${c.name}</option>`).join('');$('#base').innerHTML='<option value="">None, start fresh</option>'+CATS.map(c=>`<optgroup label="${c.name}">${TEMPLATES.filter(t=>t.cat===c.id).map(t=>`<option value="${t.id}">${t.name}, ${t.kind.toLowerCase()}</option>`).join('')}</optgroup>`).join('');
+const F=$('#bf'),iso=$('#iso'),got=n=>$$(`input[name=${n}]:checked`).map(i=>i.value);let ks='',rot=[0,0];
+const turn=()=>{const H=Math.max(160,iso._h||160),k=Math.min(1.7,$('#pv').clientHeight/(H*.5+250),$('#pv').clientWidth/(300+H*.6));iso.style.height=H+'px';iso.style.transform=`translate(-50%,-50%) scale(${k}) rotateX(${54+rot[1]}deg) rotateZ(${-36+rot[0]}deg)`};
+const draw=()=>{const S=got('sec'),c=COL.find(c=>c[0]===got('col')[0])||COL[0];let y=0;const H=S.reduce((a,s)=>a+SEC[s].h+8,0);iso._h=H;$$('.lay').forEach(l=>{if(!S.includes(l.dataset.s))l.remove()});S.forEach((s,i)=>{let l=$(`.lay[data-s="${s}"]`);const h=SEC[s].h;if(!l){l=document.createElement('div');l.className='lay';l.dataset.s=s;iso.append(l)}if(l._c!==c){l._c=c;l.innerHTML=`<svg viewBox="0 0 340 ${h}">${SEC[s].s(c[1],c[2])}</svg>`}l.style.cssText=`top:${y}px;height:${h}px;--l:${16+(i%3)*13}px`;y+=h+8});turn();$('#bs').textContent=S.length?`${S.length} ${S.length===1?'section':'sections'} on the page`:'Choose a section to begin';
+const t=byId($('#base').value),v=i=>$(i).value.trim();$('#brief').textContent=[`Website brief${v('#biz')?' for '+v('#biz'):''}`,`Type: ${v('#kind')}`,`Style: ${v('#style')}`,t&&`Start from: ${t.name} (${t.kind.toLowerCase()})`,`Sections: ${S.join(', ')||'to decide'}`,`Colours: ${c[0]}`,got('ext').length&&`Extra work: ${got('ext').join(', ')}`,v('#note')&&`Notes: ${v('#note')}`,(v('#who')||v('#reach'))&&`Contact: ${[v('#who'),v('#reach')].filter(Boolean).join(', ')}`].filter(Boolean).join('\n');
+const m=encodeURIComponent($('#brief').textContent);$$('#send a').forEach(a=>a.href=a.dataset.w?`https://wa.me/${CONTACT.whatsapp}?text=${m}`:`mailto:${CONTACT.email}?subject=Website%20brief&body=${m}`);
+try{localStorage.ppbrief=JSON.stringify([...$$('input,select,textarea',F)].map(e=>[e.id,/check|radio/.test(e.type)?e.checked:e.value]))}catch{}};
+if(CONTACT.email){$('#to').hidden=false;$('#to').textContent=`If your email app does not open, copy the brief and send it to ${CONTACT.email}`}if(CONTACT.email)$('#send').insertAdjacentHTML('afterbegin','<a class="btn">Email it</a>');if(CONTACT.whatsapp)$('#send').insertAdjacentHTML('afterbegin','<a class="btn" data-w="1" target="_blank" rel="noopener">Send on WhatsApp</a>');
+function pick(id){const t=byId(id);$('#base').value=id;$('#style').value=CATS.find(c=>c.id===t.cat).name;draw()}
+try{JSON.parse(localStorage.ppbrief||'[]').forEach(([i,v])=>{const e=document.getElementById(i);if(e)typeof v==='boolean'?e.checked=v:e.value=v})}catch{}
+F.oninput=draw;$('#base').onchange=e=>e.target.value&&pick(e.target.value);F.onsubmit=e=>e.preventDefault();$('#reset').onclick=()=>{F.reset();draw()};
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#brief').textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#brief'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now press copy'}setTimeout(()=>b.textContent='Copy the brief',2200)};
+$('#pv').onpointermove=e=>{const r=$('#pv').getBoundingClientRect();rot=[((e.clientX-r.left)/r.width-.5)*26,(.5-(e.clientY-r.top)/r.height)*16];turn()};new ResizeObserver(turn).observe($('#pv'));draw();route();
+}
+</script>
+<script src="thumb/all.js"></script>
+<script src="lib/three.min.js"></script>
+<script>
+{
+/* the opening: the logo tile in 3D, then a flight through the hole in the P */
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>t*t*(3-2*t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('#gl'),dive=$('#dive'),stage=$('#stage');
+try{
+const T=THREE,r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;
+const s=new T.Scene(),c=new T.PerspectiveCamera(38,1,.05,120);
+const room=new T.Scene();room.add(new T.Mesh(new T.BoxGeometry(30,30,30),new T.MeshBasicMaterial({color:'#2a3f9c',side:1})));[[-10,6,6,3,14,6],[8,9,5,8,2,7],[0,13,0,12,5,4],[11,-3,6,2,10,3],[0,-12,4,12,3,1.6]].forEach(a=>{const m=new T.Mesh(new T.PlaneGeometry(a[3],a[4]),new T.MeshBasicMaterial({color:new T.Color(a[5],a[5],a[5]),side:2}));m.position.set(a[0],a[1],a[2]);m.lookAt(0,0,0);room.add(m)});s.environment=new T.PMREMGenerator(r).fromScene(room,.03).texture;
+/* shapes traced from the logo, 1 unit = 100 logo pixels */
+const X=x=>(x-384)/100,Y=y=>(384-y)/100,rr=(P,h,q)=>{P.moveTo(-h+q,-h);P.lineTo(h-q,-h);P.absarc(h-q,-h+q,q,-Math.PI/2,0);P.lineTo(h,h-q);P.absarc(h-q,h-q,q,0,Math.PI/2);P.lineTo(-h+q,h);P.absarc(-h+q,h-q,q,Math.PI/2,Math.PI);P.lineTo(-h,-h+q);P.absarc(-h+q,-h+q,q,Math.PI,Math.PI*1.5);return P};
+const ps=new T.Shape();ps.moveTo(X(190),Y(200));ps.lineTo(X(465),Y(200));ps.absarc(X(465),Y(360),1.6,Math.PI/2,-Math.PI/2,true);ps.lineTo(X(335),Y(520));ps.lineTo(X(335),Y(572));ps.lineTo(X(190),Y(572));ps.closePath();const ph=new T.Path();ph.moveTo(X(325),Y(325));ph.lineTo(X(325),Y(395));ph.lineTo(X(455),Y(395));ph.absarc(X(455),Y(360),.35,-Math.PI/2,Math.PI/2,false);ph.closePath();ps.holes.push(ph);
+const ft=new T.Shape();ft.moveTo(X(190),Y(572));ft.lineTo(X(335),Y(572));ft.lineTo(X(335),Y(625));ft.lineTo(X(190),Y(625));ft.closePath();
+const ex=(sh,d,b)=>new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelOffset:-b,bevelSegments:4,curveSegments:40}),st=[[0,'#16c8f2'],[.42,'#2463f8'],[.72,'#3f4ff2'],[1,'#7440f0']].map(q=>[q[0],new T.Color(q[1])]),tint=(g,k)=>{const p=g.attributes.position,o=[],cc=new T.Color();for(let i=0;i<p.count;i++){const t=clamp((p.getX(i)*.62-p.getY(i)*.38)/k+.5);let j=0;while(j<2&&t>st[j+1][0])j++;cc.copy(st[j][1]).lerp(st[j+1][1],clamp((t-st[j][0])/(st[j+1][0]-st[j][0])));o.push(cc.r,cc.g,cc.b)}g.setAttribute('color',new T.Float32BufferAttribute(o,3));return g};
+const lit=o=>new T.MeshPhysicalMaterial({vertexColors:true,metalness:.35,roughness:.24,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.15,...o}),L=new T.Group();s.add(L);
+const rim=rr(new T.Shape(),3.84,1.7);rim.holes.push(rr(new T.Path(),3.56,1.46));const rimG=tint(ex(rim,.78,.05),7),rimM=new T.Mesh(rimG,lit());rimM.position.z=-.46;L.add(rimM);
+const slab=new T.Mesh(ex(rr(new T.Shape(),3.6,1.48),.42,.04),new T.MeshPhysicalMaterial({color:'#02030b',roughness:.3,clearcoat:.5,clearcoatRoughness:.35,envMapIntensity:.3}));slab.position.z=-.5;L.add(slab);
+const P3=new T.Group();P3.position.z=.02;L.add(P3);P3.add(new T.Mesh(tint(ex(ps,1.02,.07),4.4),lit()));P3.add(new T.Mesh(ex(ft,1.02,.05),new T.MeshPhysicalMaterial({color:'#17e0f6',emissive:'#0fa6c8',emissiveIntensity:.55,roughness:.2,clearcoat:1})));
+const k1=new T.DirectionalLight('#fff',1.7);k1.position.set(-4,6,8);const k2=new T.PointLight('#8a5bff',60);k2.position.set(5,-4,4);s.add(k1,k2);
+/* soft shadow under the tile */
+const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d'),sg=sx.createRadialGradient(64,64,6,64,64,64);sg.addColorStop(0,'rgba(5,7,30,.6)');sg.addColorStop(1,'rgba(5,7,30,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,128);const sh=new T.Mesh(new T.PlaneGeometry(11,3.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.position.set(0,-4.9,-.6);s.add(sh);
+/* the tunnel */
+const W=new T.Group();W.visible=false;s.add(W);const tx=new T.TextureLoader().load(ATLAS);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;const GAP=9,scr=[],gm=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),gate=(()=>{const g=rr(new T.Shape(),3.84,1.7);g.holes.push(rr(new T.Path(),3.7,1.57));return tint(ex(g,.3,.03),7)})();
+CATS.forEach((ct,g)=>{const m=new T.Mesh(gate,gm);m.position.z=-g*GAP-3;m.scale.setScalar(1.12);W.add(m);TEMPLATES.forEach((t,n)=>{if(t.cat!==ct.id)return;const i=scr.filter(x=>x.userData.g===g).length,sh=new T.Shape(),w=1.5,h=.94,q=.09;sh.moveTo(-w+q,-h);sh.lineTo(w-q,-h);sh.absarc(w-q,-h+q,q,-Math.PI/2,0);sh.lineTo(w,h-q);sh.absarc(w-q,h-q,q,0,Math.PI/2);sh.lineTo(-w+q,h);sh.absarc(-w+q,h-q,q,Math.PI/2,Math.PI);sh.lineTo(-w,-h+q);sh.absarc(-w+q,-h+q,q,Math.PI,Math.PI*1.5);const ge=new T.ShapeGeometry(sh,6),p=ge.attributes.position,u=ge.attributes.uv;for(let k=0;k<p.count;k++)u.setXY(k,(n%7+.002+(p.getX(k)/w+1)/2*.996)/7,1-((n/7|0)+.002+(1-(p.getY(k)/h+1)/2)*.996)/5);const e=new T.Mesh(ge,new T.MeshBasicMaterial({map:tx,toneMapped:false,side:2}));const a=g*.9+i*Math.PI*2/5+.3;e.position.set(Math.cos(a)*2.75,Math.sin(a)*1.75,-g*GAP-3.6-i*1.25);e.lookAt(e.position.x*.25,e.position.y*.25,e.position.z+4.4);e.userData={g,id:t.id,b:e.position.clone(),a};W.add(e);scr.push(e)})});
+const fog=new T.Fog('#050713',9,24);
+let p=0,sp=0,ry=-.5,rx=.16,vy=0,dn=null,m=[0,0],t0=performance.now(),vis=true,lastC=-1,nar=false;
+const read=()=>{const b=dive.getBoundingClientRect();p=clamp(-b.top/(b.height-innerHeight))};addEventListener('scroll',read,{passive:true});read();sp=p;
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);c.aspect=w/h;nar=w<h*1.05;c.updateProjectionMatrix()};new ResizeObserver(fit).observe(stage);fit();new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+const ray=new T.Raycaster(),hit=e=>{if(!W.visible)return null;const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),c);return ray.intersectObjects(scr)[0]?.object};let mv=0;
+cv.addEventListener('pointerdown',e=>{dn=e.clientX;mv=0});addEventListener('pointermove',e=>{m=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1];if(dn!=null){const d=e.clientX-dn;mv+=Math.abs(d);if(!W.visible){ry+=d*.009;vy=d*.009}dn=e.clientX}else if(W.visible&&e.target===cv)cv.classList.toggle('hit',!!hit(e))});addEventListener('pointerup',()=>dn=null);
+cv.addEventListener('click',e=>{const o=mv<8&&hit(e);if(o)window.openTemplate(o.userData.id)});
+const D=.27,cap=$('#cap'),hv=new T.Vector3((455+325)/2/100-3.84+.1,.24,0);
+const frame=n=>{requestAnimationFrame(frame);if(!vis||window.PAUSE)return;sp+=(p-sp)*(calm?1:.14);const t=(n-t0)/1000;
+if(sp<D){const a=ez(clamp(sp/D/.55)),b=ez(clamp((sp/D-.3)/.7)),i=calm?1:ez(clamp(t/1.5)),i2=calm?1:1-Math.pow(1-clamp((t-.7)/1.1),4);W.visible=false;L.visible=sh.visible=true;s.fog=null;
+if(dn==null){vy*=.95;ry+=vy;const home=-.5+Math.round((ry+.5)/(Math.PI*2))*Math.PI*2;ry+=(home-ry)*.03*(Math.abs(vy)<.004?1:0)}
+const base=ry-Math.round(ry/(Math.PI*2))*Math.PI*2;L.rotation.y=(base+m[0]*.22+(calm?0:Math.sin(t*.6)*.05)+(1-i)*-2.6)*(1-a);L.rotation.x=(rx+m[1]*.12)*(1-a);P3.scale.z=.03+i2*.97;P3.children[1].position.y=-(1-i2)*1.4;
+const ox=nar?0:3.35,oy=nar?2.9:.15,z0=nar?29:17.4;L.position.set(ox*(1-a),oy*(1-a)+(calm?0:Math.sin(t*.9)*.08*(1-a)),0);sh.position.x=L.position.x;sh.position.y=-4.75+oy;sh.material.opacity=1-a;c.position.set(hv.x*b,hv.y*b,z0+(.42-z0)*Math.pow(b,.8));c.rotation.set(0,0,0);$('#veil').style.opacity=clamp((sp/D-.86)/.12);stage.classList.remove('dark','in3');$('#hi').style.opacity=1-clamp(sp/D*4);$('#hi').style.visibility=sp/D>.26?'hidden':''}
+else{const q=(sp-D)/(1-D),z=3-q*(CATS.length*GAP+3.4);W.visible=true;L.visible=sh.visible=false;s.fog=fog;stage.classList.add('dark');stage.classList.toggle('in3',q<.955);$('#hi').style.visibility='hidden';$('#veil').style.opacity=Math.max(1-q*14,clamp((q-.965)*28));c.position.set(m[0]*.35,-m[1]*.22,z);c.lookAt(m[0]*.9,-m[1]*.5,z-7);if(nar)W.scale.set(.62,1.15,1);else W.scale.set(1,1,1);W.rotation.z=(q-.5)*.55;
+scr.forEach(e=>{const d=z-e.position.z,o=ez(clamp((9.5-d)/5));e.position.x=e.userData.b.x*(1.0+(1-o)*-.55);e.position.y=e.userData.b.y*(1+(1-o)*-.55)});
+const g=clamp(Math.round((-z+.9)/GAP),0,CATS.length-1);if(g!==lastC){lastC=g;cap.firstChild.textContent=CATS[g].name;cap.lastChild.textContent=CATS[g].line}}
+r.render(s,c)};requestAnimationFrame(frame);
+}catch(e){console.warn('3D opening is off:',e.message);dive.classList.add('nogl');dive.style.height='100svh'}
+}
+</script>
+</body>
+</html>
